@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="build" content="20261130-1320">
+<script>
+/* always show the latest published version: if the server has a newer build than this cached copy, reload once */
+(function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
+fetch(location.pathname+"?build-check="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){
+var x=t.match(/<meta name="build" content="([^"]+)"/);if(x&&x[1]!==b){var k="reloaded-"+x[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,"1")}catch(e){}location.reload()}}).catch(function(){})}catch(e){}})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Research — Fran Mondaca</title>
+<link rel="icon" href="../favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="../favicon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="description" content="Fran Mondaca's doctoral research at UPC: the impact of AI and change on the future of work, talent management, learning, performance and the work of HR.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Fran Mondaca">
+<meta property="og:title" content="Research — Fran Mondaca">
+<meta property="og:description" content="AI, change and the future of work: doctoral research at UPC on talent density, second brains, careers and leadership with AI agents.">
+<meta property="og:url" content="https://franmdkso.github.io/Profile/research/">
+<meta property="og:image" content="https://franmdkso.github.io/Profile/og-fran.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://franmdkso.github.io/Profile/og-fran.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+
+:root{
+  --paper:#F5F2EC;--surface:#FFFFFF;--ink:#1C2430;--muted:#5E6673;--rule:#DDD7CC;
+  --signal:#0E7C6B;--signal-soft:#DDEFEA;--warm:#A8572A;--warm-soft:#F6E6DA;
+  --blob1:#BFE3DA;--blob2:#F1D9C4;
+  --display:"Fraunces",Georgia,serif;
+  --body:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#11161D;--surface:#19202A;--ink:#ECE8E1;--muted:#A3AAB5;--rule:#2C3542;
+    --signal:#4CC7B0;--signal-soft:#16332E;--warm:#E39A6B;--warm-soft:#3A2A1E;
+    --blob1:#123C35;--blob2:#3A2A1E;color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#11161D;--surface:#19202A;--ink:#ECE8E1;--muted:#A3AAB5;--rule:#2C3542;
+  --signal:#4CC7B0;--signal-soft:#16332E;--warm:#E39A6B;--warm-soft:#3A2A1E;
+  --blob1:#123C35;--blob2:#3A2A1E;color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:960px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));position:relative;z-index:1}
+a{color:inherit;text-decoration-color:var(--signal);text-underline-offset:3px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500!important;margin:0;line-height:1.12;letter-spacing:0!important;text-wrap:balance}
+p{margin:0}
+button,select{font:inherit}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--signal);display:inline-block;box-shadow:0 0 0 4px var(--signal-soft);margin-right:8px;vertical-align:1px}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:color-mix(in srgb,var(--paper) 78%,transparent);border-bottom:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:62px}
+.brand{font-family:var(--display);font-weight:800;font-size:20px;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.brand i{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:inline-grid;place-items:center;font-style:normal;font-size:14px;letter-spacing:.02em}
+.tools{display:flex;align-items:center;gap:6px}
+.navlink{font-weight:600;font-size:14.5px;color:var(--muted);text-decoration:none;padding:8px 12px;border-radius:999px;transition:color .2s,background .2s}
+.navlink:hover{color:var(--signal);background:var(--signal-soft)}
+.navlink[aria-current="page"]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--signal);text-decoration-thickness:2px;text-underline-offset:6px}
+.theme{width:34px;height:34px;display:inline-grid;place-items:center;font:500 15px var(--mono);background:transparent;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:0;cursor:pointer;margin-left:4px}
+@media (max-width:560px){.brand span{display:none}.navlink{padding:8px 9px;font-size:14px}}
+
+/* ---------- background (same as profile, no portrait) ---------- */
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.35;transition:opacity .6s ease}
+body.is-home #net{opacity:1}
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ambient i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
+.ambient i:nth-child(1){width:46vmax;height:46vmax;background:var(--blob1);top:-12vmax;left:-10vmax}
+.ambient i:nth-child(2){width:38vmax;height:38vmax;background:var(--blob2);bottom:-14vmax;right:-8vmax}
+@media (prefers-reduced-motion:no-preference){
+  .ambient i:nth-child(1){animation:drift1 26s ease-in-out infinite alternate}
+  .ambient i:nth-child(2){animation:drift2 32s ease-in-out infinite alternate}
+}
+@keyframes drift1{to{transform:translate(14vmax,10vmax) scale(1.1)}}
+@keyframes drift2{to{transform:translate(-12vmax,-8vmax) scale(1.15)}}
+body:not(.is-home) .ambient{opacity:.35}
+
+/* ---------- languages, share links, toast ---------- */
+.switch{display:inline-flex;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:3px;margin-left:4px}
+.switch button{border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:999px;cursor:pointer;font-weight:600;font-size:12.5px;font-family:var(--mono)}
+.switch button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (max-width:560px){.switch button{padding:5px 7px;font-size:11.5px}.navlink[data-nav]{display:none}}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-left:10px;vertical-align:middle;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--muted);cursor:pointer;opacity:.7;transition:opacity .2s,color .2s,border-color .2s}
+.share-btn:hover,.share-btn:focus-visible{opacity:1;color:var(--signal);border-color:var(--signal)}
+.choice-wrap,.path-wrap{position:relative;display:flex}
+.choice-wrap > .choice,.path-wrap > .path{flex:1}
+.card-share,.path-wrap > .share-btn{position:absolute;top:16px;right:16px;margin:0}
+.aname .share-btn{width:34px;height:34px;vertical-align:.35em}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font:600 13.5px var(--body);padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+
+.brand i.lg{background:none;overflow:hidden;padding:0}.brand i.lg img{width:100%;height:100%;display:block;border-radius:50%}
+@media (max-width:560px){.topbar .brand span{display:none}.tools{gap:2px}.switch{padding:2px}.switch button{padding:4px 6px}.theme{width:34px;height:34px}}
+main{position:relative;z-index:1}
+.hero{padding:64px 0 24px;max-width:860px}
+.hero .label{color:var(--signal)}
+.hero h1{font-size:clamp(36px,5.6vw,60px);margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hero h1 .share-btn{margin:0}
+.hero .tg{font-family:var(--display);color:var(--signal);font-size:clamp(19px,2.2vw,24px);margin-top:12px}
+.hero p.d{color:var(--muted);font-size:18px;margin-top:16px;max-width:680px}
+.uni{display:flex;align-items:center;gap:14px;margin-top:26px;padding:12px 18px 12px 12px;border:1px solid var(--rule);border-radius:16px;background:var(--surface);width:fit-content;max-width:100%}
+.uni img{width:48px;height:48px;flex:none}
+.uni b{display:block;font-size:15px}.uni span{color:var(--muted);font-size:13.5px}
+h2.s{font-size:clamp(26px,3.2vw,34px);margin:48px 0 6px}
+h2.s+p{color:var(--muted);margin-bottom:18px;max-width:720px}
+.th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.th div{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:18px}
+.th .n{font-family:var(--mono);font-size:12px;color:var(--signal)}
+.th h3{font-size:20px;margin:8px 0 6px;line-height:1.2}.th p{color:var(--muted);font-size:15px}
+.pubs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pub{border:1px dashed var(--rule);border-radius:16px;padding:20px;background:color-mix(in srgb,var(--surface) 85%,transparent)}
+.pub .tag{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rule);border-radius:999px;padding:3px 9px;color:var(--muted)}
+.pub p{color:var(--muted);font-size:15px;margin-top:14px}
+.acts{margin:40px 0 0;display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;font-weight:600;border-radius:999px;background:var(--signal);color:#fff;font-size:15px;padding:10px 20px;text-decoration:none;display:inline-flex}
+:root[data-theme="dark"] .btn:not(.ghost){color:#0B1A17}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn:not(.ghost){color:#0B1A17}}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.btn.ghost:hover{border-color:var(--signal);color:var(--signal)}
+.copy{margin:40px 0 30px;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+@media (max-width:900px){.th{grid-template-columns:1fr 1fr}.pubs{grid-template-columns:1fr}}
+@media (max-width:560px){.th{grid-template-columns:1fr}.hero{padding-top:40px}}
+
+/* ---------- unified section bar ---------- */
+.mainnav{display:inline-flex;align-items:center;gap:2px;margin-right:6px}
+.nv{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font:600 14px/1 var(--body, inherit);padding:8px 10px;border-radius:999px;border:0;background:none;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+.nv:hover{color:var(--ink);background:var(--signal-soft)}
+.nv[aria-current="page"],.nv[aria-pressed="true"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.nv[aria-current="page"] svg,.nv[aria-pressed="true"] svg{color:var(--signal)}
+@media (max-width:1080px){.nv span{display:none}.nv{padding:8px}}
+@media (max-width:560px){.mainnav{gap:0;margin-right:2px}.nv{padding:7px 6px}}
+
+</style>
+<script>/* ---------- isolated mode (?solo): hide links to the other sections, keep links inside this one ---------- */
+(function(){
+  var SOLO=/[?&]solo(=|&|$)/.test(location.search); if(!SOLO) return;
+  var root=document.documentElement; root.classList.add("solo");
+  function sec(u){
+    if(u.origin!==location.origin && u.hostname!=="franmdkso.github.io") return null;
+    var p=u.pathname;
+    if(!/\/Profile\//.test(p) && !/^\/(maturity|playbooks|research|learning-studio)?\/?/.test(p)) return null;
+    if(/\/research\//.test(p)) return "research";
+    if(/\/playbooks\//.test(p)) return "playbooks";
+    if(/\/maturity\//.test(p)) return "assessments";
+    if(/\/learning-studio\//.test(p)) return null;
+    var h=u.hash||""; if(/^#profile/.test(h)) return "profile"; if(/^#ask/.test(h)) return "ask";
+    if(/\.(png|ico|pdf|jpg|webp|svg)$/i.test(p)) return null;
+    return "home";
+  }
+  var CUR=sec(new URL(location.href)); if(CUR==="home"){CUR="ask"}
+  function keep(u){ if(!/[?&]solo(=|&|$)/.test(u.search)){u.search=(u.search?u.search+"&":"?")+"solo"} return u.href }
+  function fix(scope){
+    (scope||document).querySelectorAll("a[href]").forEach(function(a){
+      if(a.dataset.soloDone) return; a.dataset.soloDone="1";
+      var raw=a.getAttribute("href"); if(!raw||/^(mailto:|tel:|javascript:)/.test(raw)) return;
+      var u; try{u=new URL(raw,location.href)}catch(e){return}
+      var s=sec(u); if(s===null) return;
+      if(raw.charAt(0)==="#" && CUR!=="ask" && CUR!=="profile") return;
+      if(s===CUR || (CUR==="assessments"&&s==="assessments")) { if(raw.charAt(0)!=="#") a.setAttribute("href",keep(u)) }
+      else a.classList.add("solo-hide");
+    });
+    (scope||document).querySelectorAll("[data-mode],[data-goto]").forEach(function(b){
+      var m=b.getAttribute("data-mode")||b.getAttribute("data-goto");
+      if((CUR==="ask"||CUR==="profile") && m!==CUR) b.classList.add("solo-hide");
+    });
+  }
+  var st=document.createElement("style");
+  st.textContent=".solo .mainnav,.solo .solo-hide{display:none!important}.solo .brand{pointer-events:none}";
+  document.head.appendChild(st);
+  function start(){ fix(); new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){fix(n.parentNode||n)}})})}).observe(document.body,{childList:true,subtree:true}) }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+  /* copied links stay isolated */
+  try{ var cw=navigator.clipboard&&navigator.clipboard.writeText&&navigator.clipboard.writeText.bind(navigator.clipboard);
+    if(cw) navigator.clipboard.writeText=function(t){ try{ if(/^https?:\/\/[^ ]+$/.test(t)){var u=new URL(t); if(sec(u)!==null) t=keep(u)} }catch(e){} return cw(t) } }catch(e){}
+  window.SOLO_SECTION=CUR;
+})();
+</script>
+</head>
+<body class="is-home">
+<div class="ambient" aria-hidden="true"><i></i><i></i></div>
+<canvas id="net" aria-hidden="true"></canvas>
+<div class="topbar"><div class="wrap">
+  <a class="brand" href="../" aria-label="Fran Mondaca"><i class="lg"><img src="../favicon-192.png" alt="" width="34" height="34"></i><span>Fran Mondaca</span></a>
+  <nav class="tools" aria-label="Main">
+    <nav class="mainnav" aria-label="Sections"><a class="nv" href="../#ask" data-nav-k="ask" title="Ask Me"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Ask Me</span></a><a class="nv" href="../#profile" data-nav-k="profile" title="Profile"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Profile</span></a><a class="nv" href="../maturity/" data-nav-k="assessments" title="Assessments"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg><span>Assessments</span></a><a class="nv" href="../playbooks/" data-nav-k="playbooks" title="Playbooks"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Playbooks</span></a><a class="nv" href="./" data-nav-k="research" aria-current="page" title="Research"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>Research</span></a></nav>
+    <div class="switch" role="group" aria-label="Language">
+      <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
+      <button type="button" data-lang-btn="es" aria-pressed="false" lang="es">ES</button>
+      <button type="button" data-lang-btn="ca" aria-pressed="false" lang="ca">CA</button>
+    </div>
+    <button class="theme" id="theme" type="button" aria-label="Toggle light or dark mode">☾</button>
+  </nav>
+</div></div>
+<main class="wrap" id="main"></main>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia("(prefers-reduced-motion: reduce)");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const UI={"en": {"tag": "Research · PhD in progress", "h1": "AI, change and the future of work", "tg": "How AI is transforming talent, learning and performance, and the work of HR itself.", "d": "My doctoral research studies the impact of artificial intelligence and change on the future of work, focusing on how talent management, learning and performance are being transformed in corporate settings, and how HR work itself is changing.", "uni2": "PhD candidate · Business Organisation · Barcelona", "fH": "Research focus", "fL": "Four lines that connect the research with practice.", "f": [["01 · Talent management", "Talent density at the speed of business", "How to build talent density as fast as the business needs it, through co-intelligence between people and AI."], ["02 · Learning", "Knowledge management and second brains", "The real connection between knowledge management and second brains built on LLM-wiki logic."], ["03 · Performance", "Careers when people and AI work together", "How career pathways and talent mobility change when people and AI share the work."], ["04 · The role of HR", "Leadership for people and AI agents", "Rethinking leadership when employees and AI agents work side by side."]], "pH": "Publications", "pL": "The first two papers and their abstracts will be published here soon.", "soon": "Coming soon", "abs": "Abstract to be published.", "ask": "Ask me about my research →", "pb": "See the Change in the AI era playbook →", "copyLink": "Copy link", "linkCopied": "Link copied", "light": "Light mode", "dark": "Dark mode", "copy": "© 2026 Fran Mondaca · All rights reserved. Content and design may not be reproduced without permission.", "title": "Research — Fran Mondaca"}, "es": {"tag": "Research · Doctorado en curso", "h1": "IA, cambio y el futuro del trabajo", "tg": "Cómo la IA está transformando el talento, el aprendizaje y el desempeño, y el propio trabajo de RR. HH.", "d": "Mi investigación doctoral estudia el impacto de la inteligencia artificial y el cambio en el futuro del trabajo, centrándose en cómo se transforman la gestión del talento, el aprendizaje y el desempeño en el ámbito corporativo, y cómo cambia el propio trabajo de recursos humanos.", "uni2": "Doctorando · Organización de Empresas · Barcelona", "fH": "Líneas de investigación", "fL": "Cuatro líneas que conectan la investigación con la práctica.", "f": [["01 · Gestión del talento", "Densidad de talento a la velocidad del negocio", "Cómo generar densidad de talento tan rápido como lo necesita el negocio, gracias a la co-inteligencia entre personas e IA."], ["02 · Aprendizaje", "Gestión del conocimiento y second brains", "La conexión real entre la gestión del conocimiento y los second brains con lógica LLM-wiki."], ["03 · Desempeño", "Carreras cuando personas e IA trabajan juntas", "Cómo cambian los itinerarios de carrera y la movilidad del talento cuando personas e IA comparten el trabajo."], ["04 · El papel de RR. HH.", "Liderazgo para personas y agentes de IA", "Repensar el liderazgo cuando empleados y agentes de IA trabajan codo con codo."]], "pH": "Publicaciones", "pL": "Los dos primeros trabajos y sus abstracts se publicarán aquí pronto.", "soon": "Próximamente", "abs": "Abstract pendiente de publicación.", "ask": "Pregúntame por mi investigación →", "pb": "Ver el playbook Change in the AI era →", "copyLink": "Copiar enlace", "linkCopied": "Enlace copiado", "light": "Modo claro", "dark": "Modo oscuro", "copy": "© 2026 Fran Mondaca · Todos los derechos reservados. No se permite reproducir el contenido ni el diseño sin autorización.", "title": "Research — Fran Mondaca"}, "ca": {"tag": "Research · Doctorat en curs", "h1": "IA, canvi i el futur del treball", "tg": "Com la IA està transformant el talent, l'aprenentatge i el rendiment, i la mateixa feina de RH.", "d": "La meva recerca doctoral estudia l'impacte de la intel·ligència artificial i el canvi en el futur del treball, centrant-se en com es transformen la gestió del talent, l'aprenentatge i el rendiment a l'àmbit corporatiu, i com canvia la mateixa feina de recursos humans.", "uni2": "Doctorand · Organització d'Empreses · Barcelona", "fH": "Línies de recerca", "fL": "Quatre línies que connecten la recerca amb la pràctica.", "f": [["01 · Gestió del talent", "Densitat de talent a la velocitat del negoci", "Com generar densitat de talent tan ràpid com ho necessita el negoci, gràcies a la co-intel·ligència entre persones i IA."], ["02 · Aprenentatge", "Gestió del coneixement i second brains", "La connexió real entre la gestió del coneixement i els second brains amb lògica LLM-wiki."], ["03 · Rendiment", "Carreres quan persones i IA treballen juntes", "Com canvien els itineraris de carrera i la mobilitat del talent quan persones i IA comparteixen la feina."], ["04 · El paper de RH", "Lideratge per a persones i agents d'IA", "Repensar el lideratge quan empleats i agents d'IA treballen colze a colze."]], "pH": "Publicacions", "pL": "Els dos primers treballs i els seus abstracts es publicaran aquí aviat.", "soon": "Properament", "abs": "Abstract pendent de publicació.", "ask": "Pregunta'm per la meva recerca →", "pb": "Veure el playbook Change in the AI era →", "copyLink": "Copia l'enllaç", "linkCopied": "Enllaç copiat", "light": "Mode clar", "dark": "Mode fosc", "copy": "© 2026 Fran Mondaca · Tots els drets reservats. No es permet reproduir el contingut ni el disseny sense autorització.", "title": "Research — Fran Mondaca"}};
+let lang="en";
+try{const s=localStorage.getItem("lang"); if(s&&UI[s]) lang=s}catch(e){}
+try{const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase().slice(0,2); if(UI[q]){lang=q; localStorage.setItem("lang",q)}}catch(e){}
+const t=k=>UI[lang][k];
+const LINK_SVG='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg>';
+function shareURL(){const base=/github\.io$/.test(location.hostname)?location.origin+location.pathname:"https://franmdkso.github.io/Profile/research/"; return base+"?lang="+lang}
+let toastT=0; function toast(m){const el=$("#toast"); el.textContent=m; el.classList.add("on"); clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("on"),1800)}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-share]"); if(!b) return; e.preventDefault();
+  const url=shareURL(); try{await navigator.clipboard.writeText(url)}catch(_){} toast(t("linkCopied"))});
+function render(){
+  $("#main").innerHTML=`<section class="hero"><p class="label"><span><i class="dot"></i>${esc(t("tag"))}</span></p>
+   <h1>${esc(t("h1"))} <button class="share-btn" type="button" data-share title="${esc(t("copyLink"))}" aria-label="${esc(t("copyLink"))}">${LINK_SVG}</button></h1>
+   <p class="tg">${esc(t("tg"))}</p><p class="d">${esc(t("d"))}</p>
+   <div class="uni"><img src="upc-logo.png" alt="UPC" width="48" height="48"><div><b>Universitat Politècnica de Catalunya · UPC</b><span>${esc(t("uni2"))}</span></div></div></section>
+   <h2 class="s">${esc(t("fH"))}</h2><p>${esc(t("fL"))}</p>
+   <div class="th">${t("f").map(x=>`<div><span class="n">${esc(x[0])}</span><h3>${esc(x[1])}</h3><p>${esc(x[2])}</p></div>`).join("")}</div>
+   <h2 class="s">${esc(t("pH"))}</h2><p>${esc(t("pL"))}</p>
+   <div class="pubs"><div class="pub"><span class="tag">${esc(t("soon"))}</span><p>${esc(t("abs"))}</p></div></div>
+   <p class="acts"><a class="btn" href="../?lang=${lang}&q=research#ask">${esc(t("ask"))}</a><a class="btn ghost" href="../playbooks/?lang=${lang}#ai-era">${esc(t("pb"))}</a></p>
+   <p class="copy">${esc(t("copy"))}</p>`;
+}
+const root=document.documentElement,tb=$("#theme");
+function cur(){return root.dataset.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}
+function tlabel(){tb.textContent=cur()==="dark"?"☀":"☾"; tb.title=cur()==="dark"?t("light"):t("dark")}
+try{const s=localStorage.getItem("theme");if(s)root.dataset.theme=s}catch(e){}
+tb.addEventListener("click",()=>{root.dataset.theme=cur()==="dark"?"light":"dark";try{localStorage.setItem("theme",root.dataset.theme)}catch(e){}tlabel()});
+/* landing network background: "second brain" graph (Obsidian-style) */
+let netRun=()=>{};
+(function(){
+  const c=document.getElementById("net"); if(!c) return; const x=c.getContext("2d");
+  let w,h,N=[],E=[],homes=[],on=false,raf=0,mx=-1e4,my=-1e4,hot=-1,glow=0,visible=false;
+  const R=Math.random;
+  function rgb(v){const s=getComputedStyle(document.documentElement).getPropertyValue(v).trim().replace("#","");return[0,2,4].map(i=>parseInt(s.substr(i,2),16)).join(",")}
+  function link(i,j){if(i===j||N[i].nb.has(j))return; N[i].nb.add(j);N[j].nb.add(i);E.push([i,j])}
+  function build(){
+    N=[];E=[];homes=[];
+    const n=Math.max(50,Math.min(150,Math.round(w*h/9500))), k0=Math.max(4,Math.min(9,Math.round(n/17)));
+    const cols=Math.max(1,Math.round(Math.sqrt(k0*w/h))), rows=Math.max(1,Math.ceil(k0/cols)), k=cols*rows;
+    for(let i=0;i<k;i++){const cx=(i%cols+.5)/cols, cy=(Math.floor(i/cols)+.5)/rows;
+      homes.push({x:w*(.04+.92*cx)+(R()-.5)*w/cols*.5, y:h*(.1+.86*cy)+(R()-.5)*h/rows*.5, p:R()*6.28})}
+    homes.forEach((hm,i)=>N.push({x:hm.x,y:hm.y,vx:0,vy:0,c:i,nb:new Set()}));
+    const mem=homes.map((_,i)=>[i]);
+    for(let i=k;i<n;i++){const cl=Math.floor(R()*k), hm=homes[cl];
+      N.push({x:hm.x+(R()-.5)*80,y:hm.y+(R()-.5)*80,vx:0,vy:0,c:cl,nb:new Set()});
+      const m=mem[cl]; link(i, R()<.45?cl:m[Math.floor(R()*m.length)]);
+      if(R()<.22) link(i,m[Math.floor(R()*m.length)]);
+      m.push(i)}
+    for(let i=0;i<k;i++){const d=homes.map((o,j)=>[Math.hypot(o.x-homes[i].x,o.y-homes[i].y),j]).sort((a,b)=>a[0]-b[0]); if(d[1])link(i,d[1][1]); if(d[2]&&R()<.5)link(i,d[2][1])}
+    for(let q=0;q<Math.round(k*1.6);q++){const a=k+Math.floor(R()*(n-k)),b=k+Math.floor(R()*(n-k)); if(N[a].c!==N[b].c) link(a,b)}
+    N.forEach(o=>{o.d=o.nb.size; o.r=1.3+Math.sqrt(o.d)*1.15});
+    for(let i=0;i<220;i++) step(0);
+  }
+  function step(t){
+    const n=N.length;
+    for(let i=0;i<n;i++){const A=N[i];
+      for(let j=i+1;j<n;j++){const B=N[j]; let dx=A.x-B.x,dy=A.y-B.y,d2=dx*dx+dy*dy; if(d2>16000)continue; if(d2<1)d2=1;
+        const f=Math.min(1.2,520/d2), d=Math.sqrt(d2); dx/=d;dy/=d; A.vx+=dx*f;A.vy+=dy*f;B.vx-=dx*f;B.vy-=dy*f}}
+    for(const [i,j] of E){const A=N[i],B=N[j],dx=B.x-A.x,dy=B.y-A.y,d=Math.hypot(dx,dy)||1, X=A.c!==B.c, L=X?d:26+5*Math.sqrt(Math.min(A.d,B.d)), f=X?0:(d-L)*.006;
+      A.vx+=dx/d*f;A.vy+=dy/d*f;B.vx-=dx/d*f;B.vy-=dy/d*f}
+    for(const o of N){const hm=homes[o.c], hx=hm.x+Math.sin(t*.00011+hm.p)*26, hy=hm.y+Math.cos(t*.00009+hm.p)*20;
+      o.vx+=(hx-o.x)*.0022+(R()-.5)*.03; o.vy+=(hy-o.y)*.0022+(R()-.5)*.03;
+      if(o.x<20)o.vx+=.05; if(o.x>w-20)o.vx-=.05; if(o.y<20)o.vy+=.05; if(o.y>h-20)o.vy-=.05;
+      o.vx*=.86;o.vy*=.86;o.x+=o.vx;o.y+=o.vy}
+  }
+  function draw(){
+    const S=rgb("--signal"),I=rgb("--ink"); x.clearRect(0,0,w,h);
+    hot=-1; let best=1600; N.forEach((o,i)=>{const d=(o.x-mx)**2+(o.y-my)**2; if(d<best){best=d;hot=i}});
+    glow+=((hot>=0?1:0)-glow)*.12; const H=hot>=0?N[hot]:null;
+    x.lineWidth=1;
+    for(const [i,j] of E){const A=N[i],B=N[j], lit=H&&(i===hot||j===hot);
+      x.strokeStyle="rgba("+S+","+(lit?.75:(.24-.12*glow)).toFixed(3)+")"; x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke()}
+    N.forEach((o,i)=>{const lit=H&&(i===hot||H.nb.has(i)), hub=o.d>=6;
+      x.fillStyle=lit||hub?"rgba("+S+","+(lit?1:.9)+")":"rgba("+I+","+(.38-.18*glow).toFixed(3)+")";
+      x.beginPath();x.arc(o.x,o.y,o.r+(i===hot?2:0),0,7);x.fill()});
+  }
+  function loop(t){step(t);draw(); if(on) raf=requestAnimationFrame(loop)}
+  function size(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*d;c.height=h*d;x.setTransform(d,0,0,d,0,0);build()}
+  size();
+  let rt; addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{size(); if(visible&&!on) draw()},150)});
+  addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return; mx=e.clientX;my=e.clientY},{passive:true});
+  document.addEventListener("pointerleave",()=>{mx=my=-1e4});
+  netRun=run=>{visible=run; on=run&&!reduce.matches; cancelAnimationFrame(raf); if(run){ if(on) raf=requestAnimationFrame(loop); else draw() }};
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change",()=>{if(visible&&!on) draw()});
+  new MutationObserver(()=>{if(visible&&!on) draw()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+})();
+
+
+
+
+
+function applyLang(){
+  root.lang=lang==="en"?"en-GB":lang;
+  $$("[data-lang-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.langBtn===lang)));
+  render(); tlabel(); netRun(true);
+}
+$$("[data-lang-btn]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.langBtn; try{localStorage.setItem("lang",lang)}catch(e){}
+  try{const u=new URL(location.href); if(u.searchParams.has("lang")){u.searchParams.set("lang",lang); history.replaceState(null,"",u.href.replace(/solo=(&|$|#)/,"solo$1"))}}catch(e){} applyLang()}));
+applyLang();
+</script>
+<script>
+/* ---------- section bar: carry the current language ---------- */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".mainnav a.nv"); if(!a) return;
+  var l=(document.documentElement.lang||"en").slice(0,2); if(l==="en"&&!/[?&]lang=/.test(location.search)) return;
+  try{var u=new URL(a.getAttribute("href"),location.href); if(u.pathname===location.pathname&&u.hash&&!a.dataset.navK.match(/ask|profile/)) return; u.searchParams.set("lang",l);
+    if(/[?&]solo(=|&|$)/.test(location.search)) u.searchParams.set("solo","");
+    a.href=u.href.replace("solo=&","solo&").replace(/solo=$/,"solo").replace("solo=#","solo#")}catch(_){}},true);
+</script>
+</body>
+</html>

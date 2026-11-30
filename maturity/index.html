@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261124-1327">
+<meta name="build" content="20261130-1318">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -272,7 +272,60 @@ details.others p{margin-top:8px;color:var(--muted);font-size:15.5px}
 .btn.small{font-size:14px;padding:7px 14px}
 @media (max-width:720px){.am-head{display:none}.am-in{grid-template-columns:1fr 1fr 1fr 30px}.am-in input{grid-column:1/-1}}
 .brand i.lg{background:none;overflow:hidden;padding:0}.brand i.lg img{width:100%;height:100%;display:block;border-radius:50%}
+
+/* ---------- unified section bar ---------- */
+.mainnav{display:inline-flex;align-items:center;gap:2px;margin-right:6px}
+.nv{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font:600 14px/1 var(--body, inherit);padding:8px 10px;border-radius:999px;border:0;background:none;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+.nv:hover{color:var(--ink);background:var(--signal-soft)}
+.nv[aria-current="page"],.nv[aria-pressed="true"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.nv[aria-current="page"] svg,.nv[aria-pressed="true"] svg{color:var(--signal)}
+@media (max-width:1080px){.nv span{display:none}.nv{padding:8px}}
+@media (max-width:560px){.mainnav{gap:0;margin-right:2px}.nv{padding:7px 6px}}
 </style>
+<script>/* ---------- isolated mode (?solo): hide links to the other sections, keep links inside this one ---------- */
+(function(){
+  var SOLO=/[?&]solo(=|&|$)/.test(location.search); if(!SOLO) return;
+  var root=document.documentElement; root.classList.add("solo");
+  function sec(u){
+    if(u.origin!==location.origin && u.hostname!=="franmdkso.github.io") return null;
+    var p=u.pathname;
+    if(!/\/Profile\//.test(p) && !/^\/(maturity|playbooks|research|learning-studio)?\/?/.test(p)) return null;
+    if(/\/research\//.test(p)) return "research";
+    if(/\/playbooks\//.test(p)) return "playbooks";
+    if(/\/maturity\//.test(p)) return "assessments";
+    if(/\/learning-studio\//.test(p)) return null;
+    var h=u.hash||""; if(/^#profile/.test(h)) return "profile"; if(/^#ask/.test(h)) return "ask";
+    if(/\.(png|ico|pdf|jpg|webp|svg)$/i.test(p)) return null;
+    return "home";
+  }
+  var CUR=sec(new URL(location.href)); if(CUR==="home"){CUR="ask"}
+  function keep(u){ if(!/[?&]solo(=|&|$)/.test(u.search)){u.search=(u.search?u.search+"&":"?")+"solo"} return u.href }
+  function fix(scope){
+    (scope||document).querySelectorAll("a[href]").forEach(function(a){
+      if(a.dataset.soloDone) return; a.dataset.soloDone="1";
+      var raw=a.getAttribute("href"); if(!raw||/^(mailto:|tel:|javascript:)/.test(raw)) return;
+      var u; try{u=new URL(raw,location.href)}catch(e){return}
+      var s=sec(u); if(s===null) return;
+      if(raw.charAt(0)==="#" && CUR!=="ask" && CUR!=="profile") return;
+      if(s===CUR || (CUR==="assessments"&&s==="assessments")) { if(raw.charAt(0)!=="#") a.setAttribute("href",keep(u)) }
+      else a.classList.add("solo-hide");
+    });
+    (scope||document).querySelectorAll("[data-mode],[data-goto]").forEach(function(b){
+      var m=b.getAttribute("data-mode")||b.getAttribute("data-goto");
+      if((CUR==="ask"||CUR==="profile") && m!==CUR) b.classList.add("solo-hide");
+    });
+  }
+  var st=document.createElement("style");
+  st.textContent=".solo .mainnav,.solo .solo-hide{display:none!important}.solo .brand{pointer-events:none}";
+  document.head.appendChild(st);
+  function start(){ fix(); new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){fix(n.parentNode||n)}})})}).observe(document.body,{childList:true,subtree:true}) }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+  /* copied links stay isolated */
+  try{ var cw=navigator.clipboard&&navigator.clipboard.writeText&&navigator.clipboard.writeText.bind(navigator.clipboard);
+    if(cw) navigator.clipboard.writeText=function(t){ try{ if(/^https?:\/\/[^ ]+$/.test(t)){var u=new URL(t); if(sec(u)!==null) t=keep(u)} }catch(e){} return cw(t) } }catch(e){}
+  window.SOLO_SECTION=CUR;
+})();
+</script>
 </head>
 <body class="is-home">
 <div class="ambient" aria-hidden="true"><i></i><i></i></div>
@@ -282,9 +335,7 @@ details.others p{margin-top:8px;color:var(--muted);font-size:15.5px}
   <div class="wrap">
     <a class="brand" href="../" aria-label="Fran Mondaca"><i class="lg"><img src="../favicon-192.png" alt="" width="34" height="34"></i><span>Fran Mondaca</span></a>
     <nav class="tools" aria-label="Main">
-      <a class="navlink" href="#home" data-nav="home" data-i18n="assess">Assessments</a>
-      <a class="navlink" href="../playbooks/" id="to-playbooks">Playbooks</a>
-      <a class="navlink" href="../#profile" id="to-profile" data-i18n="profile">Profile</a>
+      <nav class="mainnav" aria-label="Sections"><a class="nv" href="../#ask" data-nav-k="ask" title="Ask Me"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Ask Me</span></a><a class="nv" href="../#profile" data-nav-k="profile" id="to-profile" title="Profile"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Profile</span></a><a class="nv" href="#home" data-nav-k="assessments" aria-current="page" data-nav="home" title="Assessments"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg><span>Assessments</span></a><a class="nv" href="../playbooks/" data-nav-k="playbooks" id="to-playbooks" title="Playbooks"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Playbooks</span></a><a class="nv" href="../research/" data-nav-k="research" title="Research"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>Research</span></a></nav>
       <div class="switch langs-switch" role="group" aria-label="Language">
         <button type="button" data-lang-btn="en" aria-pressed="true" lang="en">EN</button>
         <button type="button" data-lang-btn="es" aria-pressed="false" lang="es">ES</button>
@@ -1172,7 +1223,7 @@ function route(){
   VIEW=parseHash(); if(VIEW.as) A=VIEW.as;
   ["home","wiz","res"].forEach(k=>$("#view-"+k).hidden=k!==VIEW.view);
   document.body.classList.toggle("is-home",VIEW.view==="home");
-  const nav=document.querySelector('[data-nav="home"]'); if(VIEW.view==="home") nav.setAttribute("aria-current","page"); else nav.removeAttribute("aria-current");
+  const nav=document.querySelector('[data-nav="home"]'); if(nav) nav.setAttribute("aria-current","page");
   if(VIEW.view==="wiz"){ if(!keepStep&&(lastView!=="wiz"||VIEW.as!==lastAs)) S().i=0; keepStep=false; renderStep(); }
   if(VIEW.view==="res") renderResults();
   setTitle(); if(VIEW.view!=="wiz") window.scrollTo(0,0);
@@ -1268,6 +1319,14 @@ applyLang(); route();
 /* a shared link can open the short or full version directly: ?v=short | ?v=full */
 (function(){try{const v=new URLSearchParams(location.search).get("v"); if((v==="short"||v==="full")&&VIEW.view==="wiz"){
   begin(v); const u=new URL(location.href); u.searchParams.delete("v"); history.replaceState(null,"",u)}}catch(e){}})();
+</script>
+<script>
+/* ---------- section bar: carry the current language ---------- */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".mainnav a.nv"); if(!a) return;
+  var l=(document.documentElement.lang||"en").slice(0,2); if(l==="en"&&!/[?&]lang=/.test(location.search)) return;
+  try{var u=new URL(a.getAttribute("href"),location.href); if(u.pathname===location.pathname&&u.hash&&!a.dataset.navK.match(/ask|profile/)) return; u.searchParams.set("lang",l);
+    if(/[?&]solo(=|&|$)/.test(location.search)) u.searchParams.set("solo","");
+    a.href=u.href.replace("solo=&","solo&").replace(/solo=$/,"solo").replace("solo=#","solo#")}catch(_){}},true);
 </script>
 </body>
 </html>

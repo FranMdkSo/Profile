@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261124-1327">
+<meta name="build" content="20261130-1318">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -157,15 +157,68 @@ h3{font-family:var(--display);font-weight:500;font-size:21px;margin:34px 0 12px}
 @media (max-width:820px){.steps,.kp{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:1fr}.fam{grid-template-columns:130px 1fr 48px}.famd ul{grid-template-columns:1fr}.navlink.hide-m{display:none}}
 @media (prefers-reduced-motion:no-preference){.fade{animation:fade .35s ease-out}@keyframes fade{from{opacity:0;transform:translateY(6px)}}}
 .brand i.lg{background:none;overflow:hidden;padding:0}.brand i.lg img{width:100%;height:100%;display:block;border-radius:50%}
+
+@media (max-width:560px){.topbar .brand span{display:none}.tools{gap:2px}.switch{padding:2px}.switch button{padding:4px 6px}.theme{width:34px;height:34px}}
+/* ---------- unified section bar ---------- */
+.mainnav{display:inline-flex;align-items:center;gap:2px;margin-right:6px}
+.nv{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--muted);font:600 14px/1 var(--body, inherit);padding:8px 10px;border-radius:999px;border:0;background:none;cursor:pointer;white-space:nowrap;transition:color .2s,background .2s}
+.nv:hover{color:var(--ink);background:var(--signal-soft)}
+.nv[aria-current="page"],.nv[aria-pressed="true"]{color:var(--ink);background:var(--surface);box-shadow:inset 0 0 0 1px var(--rule)}
+.nv[aria-current="page"] svg,.nv[aria-pressed="true"] svg{color:var(--signal)}
+@media (max-width:1080px){.nv span{display:none}.nv{padding:8px}}
+@media (max-width:560px){.mainnav{gap:0;margin-right:2px}.nv{padding:7px 6px}}
 </style>
+<script>/* ---------- isolated mode (?solo): hide links to the other sections, keep links inside this one ---------- */
+(function(){
+  var SOLO=/[?&]solo(=|&|$)/.test(location.search); if(!SOLO) return;
+  var root=document.documentElement; root.classList.add("solo");
+  function sec(u){
+    if(u.origin!==location.origin && u.hostname!=="franmdkso.github.io") return null;
+    var p=u.pathname;
+    if(!/\/Profile\//.test(p) && !/^\/(maturity|playbooks|research|learning-studio)?\/?/.test(p)) return null;
+    if(/\/research\//.test(p)) return "research";
+    if(/\/playbooks\//.test(p)) return "playbooks";
+    if(/\/maturity\//.test(p)) return "assessments";
+    if(/\/learning-studio\//.test(p)) return null;
+    var h=u.hash||""; if(/^#profile/.test(h)) return "profile"; if(/^#ask/.test(h)) return "ask";
+    if(/\.(png|ico|pdf|jpg|webp|svg)$/i.test(p)) return null;
+    return "home";
+  }
+  var CUR=sec(new URL(location.href)); if(CUR==="home"){CUR="ask"}
+  function keep(u){ if(!/[?&]solo(=|&|$)/.test(u.search)){u.search=(u.search?u.search+"&":"?")+"solo"} return u.href }
+  function fix(scope){
+    (scope||document).querySelectorAll("a[href]").forEach(function(a){
+      if(a.dataset.soloDone) return; a.dataset.soloDone="1";
+      var raw=a.getAttribute("href"); if(!raw||/^(mailto:|tel:|javascript:)/.test(raw)) return;
+      var u; try{u=new URL(raw,location.href)}catch(e){return}
+      var s=sec(u); if(s===null) return;
+      if(raw.charAt(0)==="#" && CUR!=="ask" && CUR!=="profile") return;
+      if(s===CUR || (CUR==="assessments"&&s==="assessments")) { if(raw.charAt(0)!=="#") a.setAttribute("href",keep(u)) }
+      else a.classList.add("solo-hide");
+    });
+    (scope||document).querySelectorAll("[data-mode],[data-goto]").forEach(function(b){
+      var m=b.getAttribute("data-mode")||b.getAttribute("data-goto");
+      if((CUR==="ask"||CUR==="profile") && m!==CUR) b.classList.add("solo-hide");
+    });
+  }
+  var st=document.createElement("style");
+  st.textContent=".solo .mainnav,.solo .solo-hide{display:none!important}.solo .brand{pointer-events:none}";
+  document.head.appendChild(st);
+  function start(){ fix(); new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1){fix(n.parentNode||n)}})})}).observe(document.body,{childList:true,subtree:true}) }
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+  /* copied links stay isolated */
+  try{ var cw=navigator.clipboard&&navigator.clipboard.writeText&&navigator.clipboard.writeText.bind(navigator.clipboard);
+    if(cw) navigator.clipboard.writeText=function(t){ try{ if(/^https?:\/\/[^ ]+$/.test(t)){var u=new URL(t); if(sec(u)!==null) t=keep(u)} }catch(e){} return cw(t) } }catch(e){}
+  window.SOLO_SECTION=CUR;
+})();
+</script>
 </head>
 <body>
 <div class="ambient" aria-hidden="true"><i></i><i></i></div>
 <div class="topbar"><div class="wrap">
   <a class="brand" href="../../" aria-label="Fran Mondaca"><i class="lg"><img src="../../favicon-192.png" alt="" width="34" height="34"></i><span>Fran Mondaca</span></a>
   <nav class="tools" aria-label="Main">
-    <a class="navlink hide-m" id="to-assess" href="../">Assessments</a>
-    <a class="navlink hide-m" id="to-profile" href="../../#profile">Profile</a>
+    <nav class="mainnav" aria-label="Sections"><a class="nv" href="../../#ask" data-nav-k="ask" title="Ask Me"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>Ask Me</span></a><a class="nv" href="../../#profile" data-nav-k="profile" id="to-profile" title="Profile"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg><span>Profile</span></a><a class="nv" href="../" data-nav-k="assessments" id="to-assess" aria-current="page" title="Assessments"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg><span>Assessments</span></a><a class="nv" href="../../playbooks/" data-nav-k="playbooks" title="Playbooks"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Playbooks</span></a><a class="nv" href="../../research/" data-nav-k="research" title="Research"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg><span>Research</span></a></nav>
     <div class="switch" role="group" aria-label="Language">
       <button type="button" data-lang-btn="en" lang="en">EN</button><button type="button" data-lang-btn="es" lang="es">ES</button><button type="button" data-lang-btn="ca" lang="ca">CA</button>
     </div>
@@ -314,7 +367,7 @@ const app=$("#app");
 function view(){const h=(location.hash||"#home").slice(1); return h}
 function render(){
   const h=view(); document.documentElement.lang=lang==="en"?"en-GB":lang;
-  $("#to-assess").textContent=T().assess; $("#to-assess").href="../?lang="+lang; $("#to-profile").textContent=T().profile; $("#to-profile").href="../../?lang="+lang+"#profile";
+  $("#to-assess").href="../?lang="+lang; $("#to-profile").href="../../?lang="+lang+"#profile";
   document.querySelectorAll("[data-lang-btn]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.langBtn===lang?"true":"false"));
   if(h.startsWith("map")) renderMap(+h.slice(3)||0);
   else if(h.startsWith("rate")) renderRate(+h.slice(4)||0);
@@ -458,6 +511,14 @@ document.querySelectorAll("[data-lang-btn]").forEach(b=>b.onclick=()=>{lang=b.da
   $("#theme").onclick=()=>{const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches; r.dataset.theme=dark?"light":"dark"; try{localStorage.setItem("theme",r.dataset.theme)}catch(e){}}})();
 addEventListener("hashchange",()=>{if(view()!=="results"&&SHARED&&!new URLSearchParams(location.search).get("d")) SHARED=null; render(); scrollTo(0,0)});
 render();
+</script>
+<script>
+/* ---------- section bar: carry the current language ---------- */
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest(".mainnav a.nv"); if(!a) return;
+  var l=(document.documentElement.lang||"en").slice(0,2); if(l==="en"&&!/[?&]lang=/.test(location.search)) return;
+  try{var u=new URL(a.getAttribute("href"),location.href); if(u.pathname===location.pathname&&u.hash&&!a.dataset.navK.match(/ask|profile/)) return; u.searchParams.set("lang",l);
+    if(/[?&]solo(=|&|$)/.test(location.search)) u.searchParams.set("solo","");
+    a.href=u.href.replace("solo=&","solo&").replace(/solo=$/,"solo").replace("solo=#","solo#")}catch(_){}},true);
 </script>
 </body>
 </html>
