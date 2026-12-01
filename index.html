@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261201-1550">
+<meta name="build" content="20261201-1555">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -29,7 +29,7 @@ var x=t.match(/<meta name="build" content="([^"]+)"/);if(x&&x[1]!==b){var k="rel
 <meta name="twitter:image" content="https://franmdkso.github.io/Profile/og-fran.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,500;0,6..12,600;0,6..12,700;1,6..12,400&display=swap">
 <style>
 :root{
   --paper:#F5F2EC;--surface:#FFFFFF;--ink:#1C2430;--muted:#5E6673;--rule:#DDD7CC;
@@ -37,7 +37,7 @@ var x=t.match(/<meta name="build" content="([^"]+)"/);if(x&&x[1]!==b){var k="rel
   --blob1:#BFE3DA;--blob2:#F1D9C4;
   --display:"Merriweather",Georgia,serif;
   --body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --mono:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root:not([data-theme="light"]){
@@ -59,7 +59,7 @@ a{color:inherit;text-decoration-color:var(--signal);text-underline-offset:3px}
 h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1;text-wrap:balance}
 p{margin:0}
 button{font:inherit}
-.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.label{font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .stage-note{margin:6px 0 4px;font-family:var(--display);font-style:italic;font-size:17px;color:var(--signal)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--signal);display:inline-block;box-shadow:0 0 0 4px var(--signal-soft)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
