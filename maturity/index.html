@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261202-1230">
+<meta name="build" content="20261202-1300">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -20,7 +20,7 @@ var x=t.match(/<meta name="build" content="([^"]+)"/);if(x&&x[1]!==b){var k="rel
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Fran Mondaca">
 <meta property="og:title" content="Maturity Assessments — Fran Mondaca">
-<meta property="og:description" content="Where does your learning function stand? Four maturity assessments: LearnOps & Governance, Learning Partnership Landscape, Co-Intelligence AI Decision Making and Corporate Learning Culture.">
+<meta property="og:description" content="Where does your learning function stand? Five assessments: LearnOps & Governance, Learning Partnership Landscape, Co-Intelligence AI Decision Making, Corporate Learning Culture and Engagement as Adaptability Insights.">
 <meta property="og:url" content="https://franmdkso.github.io/Profile/maturity/">
 <meta property="og:image" content="https://franmdkso.github.io/Profile/og-fran.png">
 <meta property="og:image:width" content="1200">
@@ -396,13 +396,15 @@ details.others p{margin-top:8px;color:var(--muted);font-size:15.5px}
       <button class="share-btn card-share" type="button" data-share="culture"></button>
     </div>
     <div class="choice-wrap wide">
-      <div class="choice soon" aria-disabled="true">
-        <span class="tag" data-i18n="soon">Coming soon</span>
-        <b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span data-i18n="esName">Engagement Survey</span></b>
+      <a class="choice" href="#engagement">
+        <span class="tag" data-i18n="available">Available</span>
+        <b><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><span data-i18n="esName">Engagement as Adaptability Insights</span></b>
         <p class="tagline" data-i18n="esTag"></p>
         <p data-i18n="esDesc"></p>
-        <span class="go" data-i18n="inDev">In development</span>
-      </div>
+        <ul id="es-pills"></ul>
+        <span class="go" data-i18n="startAssess">Start assessment →</span>
+      </a>
+      <button class="share-btn card-share" type="button" data-share="engagement"></button>
     </div>
     </div>
     <p class="copy" data-i18n="copy"></p>
@@ -517,11 +519,11 @@ G10:["Govern de la IA i del contingut","Hi ha regles per a la IA generativa, la 
 
 /* ---------- interface text ---------- */
 const UI={
-en:{assess:"Assessments",homeH1x:"Four questions every people leader should be able to answer.",homeQs:["Does learning run well?", "Are our learning partners worth it?", "Who decides when AI is involved?", "Do people really learn?"], paName:"Learning Partnership Landscape", paTag:"Which partners to invest in, develop or review.", paDesc:"Map your learning partners across eight families, from strategy to technology, rate each one on value delivered and strategic fit, and see them all on one quadrant with gaps and duplications.", paPills:["8 families","50 categories","1 quadrant"],loTag:"Run learning like a business. Govern it like a network.",lcTag:"Declared or lived? Find out what your culture really does.",aiTag:"Fast where it's safe. Human where it matters.",lcPills:["Short: 8 statements","Full: 20 statements","2 lenses"],profile:"Profile",light:"Light mode",dark:"Dark mode",copyLink:"Copy link",linkCopied:"Link copied",
+en:{assess:"Assessments",homeH1x:"Five questions every people leader should be able to answer.",homeQs:["Does learning run well?", "Are our learning partners worth it?", "Who decides when AI is involved?", "Do people really learn?", "Is AI adding energy or friction to work?"], paName:"Learning Partnership Landscape", paTag:"Which partners to invest in, develop or review.", paDesc:"Map your learning partners across eight families, from strategy to technology, rate each one on value delivered and strategic fit, and see them all on one quadrant with gaps and duplications.", paPills:["8 families","50 categories","1 quadrant"],loTag:"Run learning like a business. Govern it like a network.",lcTag:"Declared or lived? Find out what your culture really does.",aiTag:"Fast where it's safe. Human where it matters.",lcPills:["Short: 8 statements","Full: 20 statements","2 lenses"],profile:"Profile",light:"Light mode",dark:"Dark mode",copyLink:"Copy link",linkCopied:"Link copied",
 copy:"© 2026 Fran Mondaca · All rights reserved. Content and design may not be reproduced without permission.",
 homeTag:"Maturity assessments",homeH1:"Where does your learning function stand?",
 homeLead:"Practical maturity models for learning and talent teams in global, federated organisations. Each one turns a vague sense of \"we could do better\" into a scored, evidence-based starting point.",
-esName:"Engagement Survey",esTag:"Listen at scale. Act where it matters.",esDesc:"Measure engagement and what drives it, then turn the results into action, team by team.",available:"Available",soon:"Coming soon",inDev:"In development",startAssess:"Start assessment →",
+esName:"Engagement as Adaptability Insights",esTag:"From opinion to friction and adaptability.",esDesc:"Map where AI adds flow or friction, whether people trust their judgement and see their future, and what that does to engagement.",esPills:["Short: 10 statements","Full: 24 statements","AI adoption, reach and value"],available:"Available",soon:"Coming soon",inDev:"In development",startAssess:"Start assessment →",
 loName:"LearnOps & Governance",loDesc:"How well learning runs, and how well it is governed across the centre, regions, businesses and countries. Two lenses, scored separately.",
 loPills:["Short: 8 questions","Full: 21 questions","2 lenses"],
 lcName:"Corporate Learning Culture",lcDesc:"How far learning is part of everyday work: leaders who teach, safety to experiment, time to learn, and knowledge that is shared and recognised.",
@@ -560,11 +562,11 @@ slow:["Controlled but slow","Rules and forums exist, but delivery lags behind th
 int:["Integrated","Learning runs well and is governed as one system.","Keep it adaptive: use data and governed AI to rebalance the portfolio, and watch for units drifting apart."]},
 title:{home:"Maturity Assessments",learnops:"LearnOps & Governance assessment",results:"LearnOps & Governance results"}},
 
-es:{assess:"Evaluaciones",homeH1x:"Cuatro preguntas que todo líder de personas debería poder responder.",homeQs:["¿Funciona bien el aprendizaje?", "¿Valen lo que cuestan nuestros partners de aprendizaje?", "¿Quién decide cuando interviene la IA?", "¿Aprenden de verdad las personas?"], paName:"Learning Partnership Landscape", paTag:"En qué partners invertir, a cuáles desarrollar y cuáles revisar.", paDesc:"Mapea tus partners de aprendizaje en ocho familias, de la estrategia a la tecnología, valora cada uno por valor aportado y encaje estratégico, y velos todos en un cuadrante con brechas y duplicidades.", paPills:["8 familias","50 categorías","1 cuadrante"],loTag:"Gestiona el aprendizaje como un negocio. Gobiérnalo como una red.",lcTag:"¿Declarada o vivida? Descubre qué hace de verdad tu cultura.",aiTag:"Rápido donde es seguro. Humano donde importa.",lcPills:["Corta: 8 afirmaciones","Completa: 20 afirmaciones","2 lentes"],profile:"Perfil",light:"Modo claro",dark:"Modo oscuro",copyLink:"Copiar enlace",linkCopied:"Enlace copiado",
+es:{assess:"Evaluaciones",homeH1x:"Cinco preguntas que todo líder de personas debería poder responder.",homeQs:["¿Funciona bien el aprendizaje?", "¿Valen lo que cuestan nuestros partners de aprendizaje?", "¿Quién decide cuando interviene la IA?", "¿Aprenden de verdad las personas?", "¿La IA da energía o fricción al trabajo?"], paName:"Learning Partnership Landscape", paTag:"En qué partners invertir, a cuáles desarrollar y cuáles revisar.", paDesc:"Mapea tus partners de aprendizaje en ocho familias, de la estrategia a la tecnología, valora cada uno por valor aportado y encaje estratégico, y velos todos en un cuadrante con brechas y duplicidades.", paPills:["8 familias","50 categorías","1 cuadrante"],loTag:"Gestiona el aprendizaje como un negocio. Gobiérnalo como una red.",lcTag:"¿Declarada o vivida? Descubre qué hace de verdad tu cultura.",aiTag:"Rápido donde es seguro. Humano donde importa.",lcPills:["Corta: 8 afirmaciones","Completa: 20 afirmaciones","2 lentes"],profile:"Perfil",light:"Modo claro",dark:"Modo oscuro",copyLink:"Copiar enlace",linkCopied:"Enlace copiado",
 copy:"© 2026 Fran Mondaca · Todos los derechos reservados. No se permite reproducir el contenido ni el diseño sin autorización.",
 homeTag:"Evaluaciones de madurez",homeH1:"¿En qué punto está tu función de aprendizaje?",
 homeLead:"Modelos de madurez prácticos para equipos de aprendizaje y talento en organizaciones globales y federadas. Cada uno convierte la vaga sensación de «podríamos hacerlo mejor» en un punto de partida puntuado y basado en evidencias.",
-esName:"Encuesta de engagement",esTag:"Escucha a escala. Actúa donde importa.",esDesc:"Mide el engagement y lo que lo impulsa, y convierte los resultados en acción, equipo a equipo.",available:"Disponible",soon:"Próximamente",inDev:"En desarrollo",startAssess:"Empezar la evaluación →",
+esName:"Engagement as Adaptability Insights",esTag:"De la opinión al mapa de fricción y adaptabilidad.",esDesc:"Descubre dónde la IA aporta flujo o fricción, si las personas confían en su criterio y ven su futuro, y qué efecto tiene en el engagement.",esPills:["Corta: 10 afirmaciones","Completa: 24 afirmaciones","Adopción, alcance y valor de la IA"],available:"Disponible",soon:"Próximamente",inDev:"En desarrollo",startAssess:"Empezar la evaluación →",
 loName:"LearnOps y Gobierno",loDesc:"Lo bien que funciona el aprendizaje y lo bien que se gobierna entre el centro, las regiones, los negocios y los países. Dos lentes, puntuadas por separado.",
 loPills:["Corta: 8 preguntas","Completa: 21 preguntas","2 lentes"],
 lcName:"Cultura corporativa de aprendizaje",lcDesc:"Hasta qué punto el aprendizaje forma parte del trabajo diario: líderes que enseñan, seguridad para experimentar, tiempo para aprender y conocimiento que se comparte y se reconoce.",
@@ -603,11 +605,11 @@ slow:["Controlado pero lento","Existen reglas y foros, pero la entrega va por de
 int:["Integrado","El aprendizaje funciona bien y se gobierna como un solo sistema.","Mantenlo adaptativo: usa datos e IA gobernada para reequilibrar el portafolio y vigila que las unidades no se distancien."]},
 title:{home:"Evaluaciones de madurez",learnops:"Evaluación de LearnOps y Gobierno",results:"Resultados de LearnOps y Gobierno"}},
 
-ca:{assess:"Avaluacions",homeH1x:"Quatre preguntes que tot líder de persones hauria de poder respondre.",homeQs:["Funciona bé l'aprenentatge?", "Valen el que costen els nostres partners d'aprenentatge?", "Qui decideix quan hi intervé la IA?", "Les persones aprenen de debò?"], paName:"Learning Partnership Landscape", paTag:"En quins partners invertir, quins desenvolupar i quins revisar.", paDesc:"Mapeja els teus partners d'aprenentatge en vuit famílies, de l'estratègia a la tecnologia, valora cadascun per valor aportat i encaix estratègic, i veu-los tots en un quadrant amb bretxes i duplicitats.", paPills:["8 famílies","50 categories","1 quadrant"],loTag:"Gestiona l'aprenentatge com un negoci. Governa'l com una xarxa.",lcTag:"Declarada o viscuda? Descobreix què fa de debò la teva cultura.",aiTag:"Ràpid on és segur. Humà on importa.",lcPills:["Curta: 8 afirmacions","Completa: 20 afirmacions","2 lents"],profile:"Perfil",light:"Mode clar",dark:"Mode fosc",copyLink:"Copiar l'enllaç",linkCopied:"Enllaç copiat",
+ca:{assess:"Avaluacions",homeH1x:"Cinc preguntes que tot líder de persones hauria de poder respondre.",homeQs:["Funciona bé l'aprenentatge?", "Valen el que costen els nostres partners d'aprenentatge?", "Qui decideix quan hi intervé la IA?", "Les persones aprenen de debò?", "La IA dona energia o fricció a la feina?"], paName:"Learning Partnership Landscape", paTag:"En quins partners invertir, quins desenvolupar i quins revisar.", paDesc:"Mapeja els teus partners d'aprenentatge en vuit famílies, de l'estratègia a la tecnologia, valora cadascun per valor aportat i encaix estratègic, i veu-los tots en un quadrant amb bretxes i duplicitats.", paPills:["8 famílies","50 categories","1 quadrant"],loTag:"Gestiona l'aprenentatge com un negoci. Governa'l com una xarxa.",lcTag:"Declarada o viscuda? Descobreix què fa de debò la teva cultura.",aiTag:"Ràpid on és segur. Humà on importa.",lcPills:["Curta: 8 afirmacions","Completa: 20 afirmacions","2 lents"],profile:"Perfil",light:"Mode clar",dark:"Mode fosc",copyLink:"Copiar l'enllaç",linkCopied:"Enllaç copiat",
 copy:"© 2026 Fran Mondaca · Tots els drets reservats. No es permet reproduir el contingut ni el disseny sense autorització.",
 homeTag:"Avaluacions de maduresa",homeH1:"En quin punt és la teva funció d'aprenentatge?",
 homeLead:"Models de maduresa pràctics per a equips d'aprenentatge i talent en organitzacions globals i federades. Cadascun converteix la vaga sensació de «ho podríem fer millor» en un punt de partida puntuat i basat en evidències.",
-esName:"Enquesta d'engagement",esTag:"Escolta a escala. Actua on importa.",esDesc:"Mesura l'engagement i el que l'impulsa, i converteix els resultats en acció, equip a equip.",available:"Disponible",soon:"Properament",inDev:"En desenvolupament",startAssess:"Començar l'avaluació →",
+esName:"Engagement as Adaptability Insights",esTag:"De l'opinió al mapa de fricció i adaptabilitat.",esDesc:"Descobreix on la IA aporta flux o fricció, si les persones confien en el seu criteri i veuen el seu futur, i quin efecte té en l'engagement.",esPills:["Curta: 10 afirmacions","Completa: 24 afirmacions","Adopció, abast i valor de la IA"],available:"Disponible",soon:"Properament",inDev:"En desenvolupament",startAssess:"Començar l'avaluació →",
 loName:"LearnOps i Govern",loDesc:"Com de bé funciona l'aprenentatge i com de bé es governa entre el centre, les regions, els negocis i els països. Dues lents, puntuades per separat.",
 loPills:["Curta: 8 preguntes","Completa: 21 preguntes","2 lents"],
 lcName:"Cultura corporativa d'aprenentatge",lcDesc:"Fins a quin punt l'aprenentatge forma part de la feina diària: líders que ensenyen, seguretat per experimentar, temps per aprendre i coneixement que es comparteix i es reconeix.",
@@ -931,14 +933,192 @@ let lang="en";
 try{const s=localStorage.getItem("lang"); if(s&&UI[s]) lang=s}catch(e){}
 try{const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase().slice(0,2); if(UI[q]){lang=q; localStorage.setItem("lang",q)}}catch(e){}
 const t=k=>UI[lang][k];
-const c=k=>CUI[lang][k];
+const c=k=>(A==="engagement"?EGUI:CUI)[lang][k];
 const h=k=>HXUI[lang][k];
 const LO_SHORT=["A1","A4","A7","A9","A11","G2","G4","G6"];
 const DD=Object.fromEntries(D.map(d=>[d.id,d]));
 const f1=v=>v?v.toFixed(1).replace(".",lang==="en"?".":","):"–";
 const avg=xs=>{const v=xs.filter(x=>x>0); return v.length?v.reduce((p,q)=>p+q,0)/v.length:0};
 
-/* ---------- the two assessments ---------- */
+/* ================= ENGAGEMENT SURVEY (AI era) ================= */
+/* groups: A = AI adoption, reach and value (context) · F = Friction to flow (lens 1) · T = Trust and adaptability (lens 2) · E = Engagement (outcome) */
+const EG_IDS=["A1","A2","A3","F1","F2","F3","F4","F5","F6","F7","F8","T1","T2","T3","T4","T5","T6","T7","T8","E1","E2","E3","E4","E5"];
+const EG_SHORT=["A1","A3","F1","F2","F5","T1","T3","T6","E1","E4"];
+/* [name, statement (completes "In my team, …" / "Across my organisation, …"), why it matters, learn more] */
+const EG={
+en:{
+A1:["Adoption","people use AI in their real work every week, not just in trials.","Engagement with AI starts with use in everyday work, not with licences.","Many organisations count licences or logins. What matters is whether AI is part of the weekly work: drafting, analysing, preparing, deciding. Low use often signals unclear permission, poor fit to the work or fear of getting it wrong."],
+A2:["Reach","AI support reaches every role, not only a few enthusiasts or one function.","When only some people benefit, AI widens gaps inside the team.","Adoption tends to cluster in a few roles and confident individuals. If frontline, operational or older colleagues are left out, the gains concentrate and the rest feel left behind, which shows up later as lower engagement."],
+A3:["Value","time saved with AI is reinvested in higher-value work, not just absorbed by more volume.","If saved time simply becomes more tasks, people feel faster, not better.","Productivity gains only become value when someone decides what to do with the time: more customer contact, better quality, learning, or thinking time. Without that choice, saved hours disappear into volume and the experience of work does not improve."],
+F1:["Less repetitive work","AI takes repetitive, low-value tasks off people's plates.","Removing drudgery is the clearest way AI can add energy to work.","When AI handles routine drafting, searching and formatting, people can spend more time on judgement and relationships. If repetitive work stays the same, AI feels like an extra tool rather than a relief."],
+F2:["Review load","checking AI output does not create more work than it saves.","Review overload quietly turns a productivity tool into a source of fatigue.","Every AI output needs some checking. When outputs are long, unreliable or poorly suited to the task, people spend their time correcting instead of creating, and the net gain becomes negative. Research on AI-generated 'workslop' shows the cost falls on the person who receives it."],
+F3:["Cognitive load","people don't feel drained by constant prompting, switching tools and re-checking.","Prompt fatigue and tool switching drain the energy engagement depends on.","Using AI well takes attention: framing the request, judging the answer, switching between tools. Without good defaults, templates and integration, this hidden effort accumulates and people end the day tired rather than energised."],
+F4:["Meaning","people still find meaning in their work now that AI does part of it.","Engagement depends on work that feels worth doing.","When AI takes over the parts of a job that people enjoyed or took pride in, meaning can erode even if productivity rises. Redesigning roles should protect, and ideally increase, the parts of work that give people a sense of craft and contribution."],
+F5:["Clear split of judgement","it is clear which judgements stay with people and which tasks AI can do.","Unclear roles between people and AI create both risk and stress.","In co-intelligence, L&D does not only teach tools; it helps design how critical judgement is shared between people and machines. When nobody knows who checks what, people either over-trust or redo everything."],
+F6:["Built into the workflow","AI is built into how work flows, not added on top as extra steps.","Add-on AI creates friction; integrated AI creates flow.","Copying text between tools, re-entering data and adding approval steps make AI feel like overhead. When AI sits inside the systems and steps people already use, the effort disappears and the benefit becomes visible."],
+F7:["Focus time","AI gives people more time for focused, creative or customer work.","Time for deep work is one of the strongest drivers of energy at work.","The promise of AI is not only speed but attention: fewer interruptions, faster preparation and more time for the work that needs a human mind. If focus time shrinks instead, engagement usually follows it down."],
+F8:["Sustainable pace","the pace of change in tools and ways of working feels manageable.","Constant change without pause wears people out.","New features, new tools and new rules arrive every few weeks. Change agility needs rhythm: time to learn, practise and settle before the next change. Without it, even enthusiastic people burn out."],
+T1:["Knowing when to trust","people know when to trust an AI output and when not to.","A low score here is usually insecurity, not lack of motivation.","AI is excellent at some tasks and weak at others that look just as easy. People who cannot tell the difference either avoid AI or rely on it blindly. Both reduce confidence, and confidence is a core part of engagement."],
+T2:["Verification skill","people know how to check AI output quickly and well.","Verification is the new core skill of co-intelligence.","Checking facts, sources, numbers and reasoning is what makes AI safe to use. When people have simple, practised ways to verify, review becomes faster and trust becomes justified rather than blind."],
+T3:["Professional autonomy","people keep their own professional judgement instead of following AI blindly.","Autonomy is a basic psychological need behind engagement.","Over-reliance on AI can quietly erode expertise and the sense of being in control of one's work. Teams that keep people in charge of judgement protect both quality and the professional identity that motivates them."],
+T4:["Safe to question","it is safe to question or overrule an AI result.","If challenging the machine feels risky, people stop thinking.","Psychological safety now includes the right to say 'I think the AI is wrong'. Where leaders welcome that challenge, people stay engaged and errors are caught early."],
+T5:["Clarity about roles","people understand how their role will change with AI.","Uncertainty about the future is more draining than the change itself.","People cope with change better when they know what is coming. Honest conversations about which tasks will change, which will stay and what support is available reduce anxiety and keep commitment."],
+T6:["Experience still counts","people feel their experience still counts as AI changes the work.","Perceived obsolescence is an early signal of professional identity anxiety.","When roles change fast, the fear of being left behind erodes commitment. For L&D this is an early warning about identity, not only a gap in technical skills: people need to see how their expertise remains valuable."],
+T7:["Path to grow","people see a path to grow their skills alongside AI.","A visible path turns fear of change into motivation to learn.","Engagement rises when people can picture their next step: the skills that will matter more, the roles that will open and how to get there. Without a path, AI feels like a threat rather than an opportunity."],
+T8:["Support to learn","people get time and support to learn new ways of working with AI.","Expecting new skills without time to learn them breeds frustration.","Learning to work with AI takes practice, peers and safe space to make mistakes. Protected time, coaching and shared examples make the difference between real adoption and quiet resistance."],
+E1:["Energy","people bring energy to their work most days.","Energy is the most immediate sign of engagement.","Engagement shows first in energy: people who start the day willing to give their best. Friction, uncertainty and overload drain it; meaningful, well-designed work restores it."],
+E2:["Commitment","people are committed to the team's goals.","Commitment links individual effort to shared results.","When people understand and believe in what the team is trying to achieve, they align their effort with it. AI change can strengthen this when it is explained in terms of purpose, not only efficiency."],
+E3:["Pride","people are proud of the work they do.","Pride in the work is a strong source of meaning.","People take pride in work that reflects their skill and care. If AI makes work feel generic or less their own, pride falls; if it frees time for craft, pride rises."],
+E4:["Future here","people see a future for themselves here.","Seeing a future here is what keeps people investing in the team.","Intention to stay is often the first casualty of uncertainty about AI. When people can see how they grow with the organisation, they keep investing in it."],
+E5:["Going the extra mile","people go the extra mile when it matters.","Discretionary effort is engagement made visible.","People give more than the minimum when they feel trusted, supported and that their work matters. It is also the first thing to disappear when they feel overloaded or replaceable."]},
+es:{
+A1:["Adopción","las personas usan la IA en su trabajo real cada semana, no solo en pruebas.","El engagement con la IA empieza con el uso en el trabajo diario, no con las licencias.","Muchas organizaciones cuentan licencias o accesos. Lo que importa es si la IA forma parte del trabajo semanal: redactar, analizar, preparar, decidir. Un uso bajo suele indicar permiso poco claro, mal encaje con el trabajo o miedo a equivocarse."],
+A2:["Alcance","el apoyo de la IA llega a todos los roles, no solo a unos pocos entusiastas o a una función.","Cuando solo algunas personas se benefician, la IA amplía las brechas dentro del equipo.","La adopción tiende a concentrarse en pocos roles y en personas con confianza. Si quedan fuera compañeros de primera línea, de operaciones o de más edad, los beneficios se concentran y el resto se siente atrás, y eso se nota después en un engagement más bajo."],
+A3:["Valor","el tiempo que se ahorra con la IA se reinvierte en trabajo de más valor, no se pierde en más volumen.","Si el tiempo ahorrado se convierte en más tareas, la gente va más rápido, pero no mejor.","Las ganancias de productividad solo se convierten en valor cuando alguien decide qué hacer con el tiempo: más contacto con clientes, más calidad, aprendizaje o tiempo para pensar. Sin esa decisión, las horas ahorradas desaparecen en volumen y la experiencia del trabajo no mejora."],
+F1:["Menos trabajo repetitivo","la IA quita a las personas tareas repetitivas y de poco valor.","Eliminar lo tedioso es la forma más clara en que la IA puede dar energía al trabajo.","Cuando la IA se ocupa de redactar, buscar y dar formato, las personas tienen más tiempo para el criterio y las relaciones. Si el trabajo repetitivo sigue igual, la IA se vive como una herramienta más y no como un alivio."],
+F2:["Carga de revisión","revisar lo que produce la IA no genera más trabajo del que ahorra.","La sobrecarga de revisión convierte en silencio una herramienta de productividad en fuente de fatiga.","Todo resultado de IA necesita alguna revisión. Cuando los resultados son largos, poco fiables o no encajan con la tarea, la gente pasa el tiempo corrigiendo en lugar de crear, y la ganancia neta se vuelve negativa. La investigación sobre el 'workslop' muestra que el coste recae en quien lo recibe."],
+F3:["Carga cognitiva","las personas no acaban agotadas de tanto escribir prompts, cambiar de herramienta y volver a comprobar.","La fatiga de prompt y el cambio constante de herramienta agotan la energía de la que depende el engagement.","Usar bien la IA exige atención: plantear la petición, juzgar la respuesta, saltar entre herramientas. Sin buenas plantillas, valores por defecto e integración, ese esfuerzo oculto se acumula y la gente termina el día cansada en lugar de con energía."],
+F4:["Sentido","las personas siguen encontrando sentido a su trabajo ahora que la IA hace una parte.","El engagement depende de un trabajo que merezca la pena.","Cuando la IA asume las partes del trabajo que la gente disfrutaba o de las que se sentía orgullosa, el sentido puede erosionarse aunque suba la productividad. Rediseñar los roles debe proteger, y si es posible aumentar, lo que da a las personas sensación de oficio y de contribución."],
+F5:["Reparto claro del criterio","está claro qué juicios se quedan en las personas y qué tareas puede hacer la IA.","Los roles poco claros entre personas e IA generan a la vez riesgo y estrés.","En la co-inteligencia, L&D no solo enseña herramientas: ayuda a diseñar cómo se reparte el juicio crítico entre humano y máquina. Cuando nadie sabe quién revisa qué, la gente confía de más o lo rehace todo."],
+F6:["Integrada en el flujo","la IA está integrada en cómo fluye el trabajo, no añadida encima como pasos extra.","La IA añadida genera fricción; la IA integrada genera flujo.","Copiar texto entre herramientas, volver a introducir datos y sumar aprobaciones hacen que la IA se viva como una carga. Cuando la IA está dentro de los sistemas y pasos que la gente ya usa, el esfuerzo desaparece y el beneficio se ve."],
+F7:["Tiempo de foco","la IA da a las personas más tiempo para trabajo concentrado, creativo o con clientes.","El tiempo para el trabajo profundo es uno de los mayores impulsores de energía.","La promesa de la IA no es solo velocidad, sino atención: menos interrupciones, preparación más rápida y más tiempo para lo que necesita una mente humana. Si el tiempo de foco se reduce, el engagement suele bajar con él."],
+F8:["Ritmo sostenible","el ritmo de cambio en herramientas y formas de trabajar se puede gestionar.","El cambio constante sin pausa desgasta a las personas.","Nuevas funciones, herramientas y reglas llegan cada pocas semanas. La agilidad ante el cambio necesita ritmo: tiempo para aprender, practicar y asentar antes del siguiente cambio. Sin él, incluso las personas entusiastas se queman."],
+T1:["Saber cuándo confiar","las personas saben cuándo fiarse de un resultado de la IA y cuándo no.","Una puntuación baja aquí suele ser inseguridad, no falta de motivación.","La IA es excelente en unas tareas y floja en otras que parecen igual de fáciles. Quien no sabe distinguirlas evita la IA o confía en ella a ciegas. Ambas cosas reducen la confianza, y la confianza es una parte central del engagement."],
+T2:["Saber verificar","las personas saben revisar rápido y bien lo que produce la IA.","Verificar es la nueva habilidad central de la co-inteligencia.","Comprobar datos, fuentes, cifras y razonamientos es lo que hace segura la IA. Cuando la gente tiene formas sencillas y practicadas de verificar, la revisión es más rápida y la confianza está justificada, no es ciega."],
+T3:["Autonomía profesional","las personas mantienen su propio criterio profesional en lugar de seguir a la IA a ciegas.","La autonomía es una necesidad psicológica básica detrás del engagement.","Depender demasiado de la IA puede erosionar en silencio la experiencia y la sensación de control sobre el propio trabajo. Los equipos que mantienen a las personas al mando del criterio protegen la calidad y la identidad profesional que las motiva."],
+T4:["Seguro cuestionar","es seguro cuestionar o descartar un resultado de la IA.","Si llevar la contraria a la máquina parece arriesgado, la gente deja de pensar.","La seguridad psicológica incluye ahora el derecho a decir 'creo que la IA se equivoca'. Donde los líderes acogen ese desafío, la gente sigue implicada y los errores se detectan pronto."],
+T5:["Claridad sobre el rol","las personas entienden cómo cambiará su rol con la IA.","La incertidumbre sobre el futuro agota más que el propio cambio.","La gente afronta mejor el cambio cuando sabe lo que viene. Hablar con honestidad de qué tareas cambiarán, cuáles se quedan y qué apoyo habrá reduce la ansiedad y mantiene el compromiso."],
+T6:["La experiencia sigue contando","las personas sienten que su experiencia sigue contando mientras la IA cambia el trabajo.","La obsolescencia percibida es una señal temprana de ansiedad por la identidad profesional.","Cuando los roles cambian rápido, el miedo a quedarse atrás erosiona el compromiso. Para L&D es una alerta temprana sobre identidad, no solo una brecha de habilidades técnicas: la gente necesita ver cómo su experiencia sigue teniendo valor."],
+T7:["Camino para crecer","las personas ven un camino para desarrollar sus habilidades junto a la IA.","Un camino visible convierte el miedo al cambio en ganas de aprender.","El engagement sube cuando la gente puede imaginar su siguiente paso: las habilidades que importarán más, los roles que se abrirán y cómo llegar. Sin camino, la IA se vive como amenaza y no como oportunidad."],
+T8:["Apoyo para aprender","las personas tienen tiempo y apoyo para aprender nuevas formas de trabajar con IA.","Esperar nuevas habilidades sin tiempo para aprenderlas genera frustración.","Aprender a trabajar con IA requiere práctica, compañeros y un espacio seguro para equivocarse. El tiempo protegido, el coaching y los ejemplos compartidos marcan la diferencia entre una adopción real y una resistencia silenciosa."],
+E1:["Energía","las personas ponen energía en su trabajo la mayoría de los días.","La energía es la señal más inmediata del engagement.","El engagement se ve primero en la energía: personas que empiezan el día con ganas de dar lo mejor. La fricción, la incertidumbre y la sobrecarga la agotan; un trabajo con sentido y bien diseñado la recupera."],
+E2:["Compromiso","las personas están comprometidas con los objetivos del equipo.","El compromiso une el esfuerzo individual con los resultados compartidos.","Cuando la gente entiende y cree en lo que el equipo quiere lograr, alinea su esfuerzo con ello. El cambio con IA puede reforzarlo si se explica en términos de propósito y no solo de eficiencia."],
+E3:["Orgullo","las personas están orgullosas del trabajo que hacen.","El orgullo por el trabajo es una gran fuente de sentido.","La gente se enorgullece del trabajo que refleja su habilidad y su cuidado. Si la IA hace que el trabajo parezca genérico o menos suyo, el orgullo baja; si libera tiempo para el oficio, sube."],
+E4:["Futuro aquí","las personas ven un futuro para sí mismas aquí.","Ver un futuro aquí es lo que hace que la gente siga invirtiendo en el equipo.","La intención de quedarse suele ser la primera víctima de la incertidumbre sobre la IA. Cuando las personas ven cómo crecen con la organización, siguen invirtiendo en ella."],
+E5:["Ir más allá","las personas van más allá cuando hace falta.","El esfuerzo discrecional es el engagement hecho visible.","La gente da más de lo mínimo cuando se siente valorada, apoyada y siente que su trabajo importa. Es también lo primero que desaparece cuando se siente sobrecargada o reemplazable."]},
+ca:{
+A1:["Adopció","les persones fan servir la IA en la seva feina real cada setmana, no només en proves.","L'engagement amb la IA comença amb l'ús a la feina diària, no amb les llicències.","Moltes organitzacions compten llicències o accessos. El que importa és si la IA forma part de la feina setmanal: redactar, analitzar, preparar, decidir. Un ús baix sol indicar un permís poc clar, mal encaix amb la feina o por d'equivocar-se."],
+A2:["Abast","el suport de la IA arriba a tots els rols, no només a uns quants entusiastes o a una funció.","Quan només algunes persones se'n beneficien, la IA amplia les bretxes dins de l'equip.","L'adopció tendeix a concentrar-se en pocs rols i en persones amb confiança. Si en queden fora companys de primera línia, d'operacions o de més edat, els beneficis es concentren i la resta se sent enrere, i això es nota després en un engagement més baix."],
+A3:["Valor","el temps que s'estalvia amb la IA es reinverteix en feina de més valor, no es perd en més volum.","Si el temps estalviat es converteix en més tasques, la gent va més ràpid, però no millor.","Els guanys de productivitat només es converteixen en valor quan algú decideix què fer amb el temps: més contacte amb clients, més qualitat, aprenentatge o temps per pensar. Sense aquesta decisió, les hores estalviades desapareixen en volum i l'experiència de la feina no millora."],
+F1:["Menys feina repetitiva","la IA treu a les persones tasques repetitives i de poc valor.","Eliminar el que és tediós és la manera més clara en què la IA pot donar energia a la feina.","Quan la IA s'ocupa de redactar, cercar i donar format, les persones tenen més temps per al criteri i les relacions. Si la feina repetitiva continua igual, la IA es viu com una eina més i no com un alleujament."],
+F2:["Càrrega de revisió","revisar el que produeix la IA no genera més feina de la que estalvia.","La sobrecàrrega de revisió converteix en silenci una eina de productivitat en font de fatiga.","Tot resultat d'IA necessita alguna revisió. Quan els resultats són llargs, poc fiables o no encaixen amb la tasca, la gent passa el temps corregint en lloc de crear, i el guany net es torna negatiu. La recerca sobre el 'workslop' mostra que el cost recau en qui el rep."],
+F3:["Càrrega cognitiva","les persones no acaben esgotades de tant escriure prompts, canviar d'eina i tornar a comprovar.","La fatiga de prompt i el canvi constant d'eina esgoten l'energia de la qual depèn l'engagement.","Fer servir bé la IA exigeix atenció: plantejar la petició, jutjar la resposta, saltar entre eines. Sense bones plantilles, valors per defecte i integració, aquest esforç ocult s'acumula i la gent acaba el dia cansada en lloc d'amb energia."],
+F4:["Sentit","les persones continuen trobant sentit a la seva feina ara que la IA en fa una part.","L'engagement depèn d'una feina que valgui la pena.","Quan la IA assumeix les parts de la feina que la gent gaudia o de les quals se sentia orgullosa, el sentit es pot erosionar encara que pugi la productivitat. Redissenyar els rols ha de protegir, i si és possible augmentar, el que dona a les persones sensació d'ofici i de contribució."],
+F5:["Repartiment clar del criteri","està clar quins judicis es queden en les persones i quines tasques pot fer la IA.","Els rols poc clars entre persones i IA generen alhora risc i estrès.","En la co-intel·ligència, L&D no només ensenya eines: ajuda a dissenyar com es reparteix el judici crític entre humà i màquina. Quan ningú no sap qui revisa què, la gent confia massa o ho refà tot."],
+F6:["Integrada en el flux","la IA està integrada en com flueix la feina, no afegida a sobre com a passos extra.","La IA afegida genera fricció; la IA integrada genera flux.","Copiar text entre eines, tornar a introduir dades i sumar aprovacions fan que la IA es visqui com una càrrega. Quan la IA és dins dels sistemes i passos que la gent ja fa servir, l'esforç desapareix i el benefici es veu."],
+F7:["Temps de focus","la IA dona a les persones més temps per a feina concentrada, creativa o amb clients.","El temps per a la feina profunda és un dels principals impulsors d'energia.","La promesa de la IA no és només velocitat, sinó atenció: menys interrupcions, preparació més ràpida i més temps per al que necessita una ment humana. Si el temps de focus es redueix, l'engagement sol baixar amb ell."],
+F8:["Ritme sostenible","el ritme de canvi en eines i maneres de treballar es pot gestionar.","El canvi constant sense pausa desgasta les persones.","Noves funcions, eines i regles arriben cada poques setmanes. L'agilitat davant del canvi necessita ritme: temps per aprendre, practicar i assentar abans del canvi següent. Sense això, fins i tot les persones entusiastes es cremen."],
+T1:["Saber quan confiar","les persones saben quan fiar-se d'un resultat de la IA i quan no.","Una puntuació baixa aquí sol ser inseguretat, no falta de motivació.","La IA és excel·lent en unes tasques i fluixa en d'altres que semblen igual de fàcils. Qui no les sap distingir evita la IA o hi confia a cegues. Totes dues coses redueixen la confiança, i la confiança és una part central de l'engagement."],
+T2:["Saber verificar","les persones saben revisar ràpid i bé el que produeix la IA.","Verificar és la nova habilitat central de la co-intel·ligència.","Comprovar dades, fonts, xifres i raonaments és el que fa segura la IA. Quan la gent té maneres senzilles i practicades de verificar, la revisió és més ràpida i la confiança està justificada, no és cega."],
+T3:["Autonomia professional","les persones mantenen el seu propi criteri professional en lloc de seguir la IA a cegues.","L'autonomia és una necessitat psicològica bàsica darrere de l'engagement.","Dependre massa de la IA pot erosionar en silenci l'experiència i la sensació de control sobre la pròpia feina. Els equips que mantenen les persones al comandament del criteri protegeixen la qualitat i la identitat professional que les motiva."],
+T4:["Segur qüestionar","és segur qüestionar o descartar un resultat de la IA.","Si portar la contrària a la màquina sembla arriscat, la gent deixa de pensar.","La seguretat psicològica inclou ara el dret a dir 'crec que la IA s'equivoca'. On els líders acullen aquest desafiament, la gent continua implicada i els errors es detecten aviat."],
+T5:["Claredat sobre el rol","les persones entenen com canviarà el seu rol amb la IA.","La incertesa sobre el futur esgota més que el canvi mateix.","La gent afronta millor el canvi quan sap què ve. Parlar amb honestedat de quines tasques canviaran, quines es queden i quin suport hi haurà redueix l'ansietat i manté el compromís."],
+T6:["L'experiència continua comptant","les persones senten que la seva experiència continua comptant mentre la IA canvia la feina.","L'obsolescència percebuda és un senyal precoç d'ansietat per la identitat professional.","Quan els rols canvien ràpid, la por de quedar-se enrere erosiona el compromís. Per a L&D és una alerta precoç sobre identitat, no només una bretxa d'habilitats tècniques: la gent necessita veure com la seva experiència continua tenint valor."],
+T7:["Camí per créixer","les persones veuen un camí per desenvolupar les seves habilitats al costat de la IA.","Un camí visible converteix la por al canvi en ganes d'aprendre.","L'engagement puja quan la gent pot imaginar el seu pas següent: les habilitats que importaran més, els rols que s'obriran i com arribar-hi. Sense camí, la IA es viu com una amenaça i no com una oportunitat."],
+T8:["Suport per aprendre","les persones tenen temps i suport per aprendre noves maneres de treballar amb IA.","Esperar noves habilitats sense temps per aprendre-les genera frustració.","Aprendre a treballar amb IA requereix pràctica, companys i un espai segur per equivocar-se. El temps protegit, el coaching i els exemples compartits marquen la diferència entre una adopció real i una resistència silenciosa."],
+E1:["Energia","les persones posen energia en la seva feina la majoria de dies.","L'energia és el senyal més immediat de l'engagement.","L'engagement es veu primer en l'energia: persones que comencen el dia amb ganes de donar el millor. La fricció, la incertesa i la sobrecàrrega l'esgoten; una feina amb sentit i ben dissenyada la recupera."],
+E2:["Compromís","les persones estan compromeses amb els objectius de l'equip.","El compromís uneix l'esforç individual amb els resultats compartits.","Quan la gent entén i creu en el que l'equip vol aconseguir, hi alinea el seu esforç. El canvi amb IA ho pot reforçar si s'explica en termes de propòsit i no només d'eficiència."],
+E3:["Orgull","les persones estan orgulloses de la feina que fan.","L'orgull per la feina és una gran font de sentit.","La gent s'enorgulleix de la feina que reflecteix la seva habilitat i la seva cura. Si la IA fa que la feina sembli genèrica o menys seva, l'orgull baixa; si allibera temps per a l'ofici, puja."],
+E4:["Futur aquí","les persones veuen un futur per a elles aquí.","Veure un futur aquí és el que fa que la gent continuï invertint en l'equip.","La intenció de quedar-se sol ser la primera víctima de la incertesa sobre la IA. Quan les persones veuen com creixen amb l'organització, hi continuen invertint."],
+E5:["Anar més enllà","les persones van més enllà quan cal.","L'esforç discrecional és l'engagement fet visible.","La gent dona més del mínim quan se sent valorada, recolzada i sent que la seva feina importa. És també el primer que desapareix quan se sent sobrecarregada o reemplaçable."]}
+};
+
+const EGUI={
+en:{name:"Engagement as Adaptability Insights",startLead:"From opinion to a map of <b>friction</b> and <b>adaptability</b>. In co-intelligence, engagement depends on how AI redistributes human effort: where it removes drudgery, where it adds review load, and whether people trust their own judgement and see their future.",
+shortMeta:"10 statements · about 3 minutes",shortDesc:"A quick read on AI adoption, the two lenses and engagement.",fullMeta:"24 statements · about 7 minutes",fullDesc:"Every dimension, early-warning signals and actions for your role.",
+roleQ:"What is your role?",roleWhy:"Engagement looks different from each seat. Your role sets the wording and the actions you get.",
+roles:["Senior leader, HR or L&D","Manager","Employee"],prefixOrg:"Across my organisation, ",prefixTeam:"In my team, ",
+grpH:{A:"AI adoption, reach and value",F:"Friction to flow",T:"Trust and adaptability",E:"Engagement"},
+grpL:{A:"Context",F:"Lens 1",T:"Lens 2",E:"Outcome"},
+grpLead:{A:"How far AI is <b>used</b>, how widely it <b>reaches</b> and whether it creates <b>value</b>.",F:"Is AI <b>removing friction</b> from work, or adding review overload, prompt fatigue and loss of meaning?",T:"Do people know <b>when to trust</b> AI, keep their <b>own judgement</b> and see a <b>future</b> for their role?",E:"The result: <b>energy and commitment</b> towards the work."},
+scale:["Strongly disagree","Disagree","Neither","Agree","Strongly agree"],
+LV:["Critical","Fragile","Mixed","Healthy","Thriving"],
+resH1:"Your engagement map",idx1:"Flow index",idx2:"Trust and adaptability index",
+bandH:"AI adoption, reach and value",bandSub:"How far AI is used, how widely and with what value. Context for the map.",engH:"Engagement index",engSub:"Energy, commitment, pride, future and discretionary effort.",
+sigH:"Early-warning signals",sigNone:"No early-warning signal: no key statement scored 2 or below.",
+sig:{friction:["Friction","Review load or cognitive load is high. AI may be creating more work than it saves. Design how judgement is shared, cut steps that add no value and give people better templates."],
+ trust:["Trust and judgement gap","Low scores here are rarely about motivation. People are unsure when to trust AI and how to verify it. Build verification habits and make it safe to overrule the AI."],
+ identity:["Identity anxiety","People fear their experience no longer counts or can't see how their role will change. Treat it as an early warning about professional identity, not only a skills gap: talk about the future of each role and show a path to grow."]},
+tipsH:"What you can do",tipsSub:r=>"Next steps for your role: "+r+".",otherRoles:"Actions for other roles",
+gapsH:"Weakest statements",gapsSub:"Statements below your target.",
+deeperSub:"The full version adds 14 statements. Your 10 answers carry over.",
+runH:"Running it as a pulse across teams",runIntro:"One person's view is a starting point. The map becomes useful when you compare teams and roles.",
+runSteps:["<b>Ask widely.</b> Invite employees, managers and HR or L&D from several teams to take the short version.","<b>Keep it anonymous.</b> Collect results by role and team, never by name.","<b>Read the map, not the average.</b> Teams in different quadrants need different actions: remove friction, build trust or both.","<b>Watch the signals.</b> Friction, trust gaps and identity anxiety are early warnings that show up before engagement falls.","<b>Act and repeat.</b> Pick two changes per team and re-run the pulse every quarter while AI change is fast."],
+credit:"Fran Mondaca's own design. It draws on public research on AI and work, including Gallup's engagement research, the Microsoft Work Trend Index, Deloitte's Human Capital Trends, the BCG and Harvard Business School field experiment on the jagged frontier, and research on AI 'workslop'. A practical diagnostic, not a validated research instrument. Your answers stay in this browser.",
+P:{over:["Overloaded and uneasy","AI adds friction and people are unsure how to use it or what it means for their role.","Remove friction first: map where review load and tool switching come from and cut one AI step that adds no value. Then build trust skills.",
+  ["Pause new tools for a quarter, fix the two biggest sources of friction and explain openly how roles will change.","Ask your team which AI step costs more than it saves, drop or redesign it, and agree together what stays human.","Name the step that drains you most and ask for a simpler way; practise one quick way to check AI output."]],
+ fast:["Fast but anxious","Work flows faster with AI, but people are unsure when to trust it and worried about their future.","Invest in judgement and identity: verification habits, clear role futures and permission to overrule the AI.",
+  ["Publish how key roles will evolve, fund reskilling paths and make 'the human decides' explicit in policy.","Hold an honest conversation about each role's future, build a team checklist for verifying AI and praise people who challenge it.","Ask your manager how your role will change, and build your own habit of checking sources and numbers."]],
+ blocked:["Willing but blocked","People are confident and ready, but AI adds friction: extra steps, review overload, tools that don't fit the work.","Redesign the workflow: build AI into the work, cut review overload and give the saved time back as focus time.",
+  ["Invest in integration, not more licences: put AI inside the systems people already use.","Redesign one team workflow end to end with AI and protect focus time from new requests.","Share the workaround you use and suggest where AI should sit in the workflow."]],
+ energised:["Energised co-intelligence","AI removes friction and people trust their judgement and see their future. Energy is high.","Keep it alive: spread what works across teams, reinvest saved time on purpose and watch that reach stays wide.",
+  ["Use these teams as models, measure value not only usage, and re-run the pulse every quarter.","Let your team teach other teams and keep checking that no one is being left behind.","Share your practices with colleagues and help someone who is less confident."]]},
+title:{wiz:"Engagement as Adaptability Insights",res:"Engagement as Adaptability Insights results"}},
+
+es:{name:"Engagement as Adaptability Insights",startLead:"De la opinión a un mapa de <b>fricción</b> y <b>adaptabilidad</b>. En la co-inteligencia, el engagement depende de cómo la IA redistribuye el esfuerzo humano: dónde quita trabajo tedioso, dónde añade carga de revisión y si las personas confían en su propio criterio y ven su futuro.",
+shortMeta:"10 afirmaciones · unos 3 minutos",shortDesc:"Una lectura rápida de la adopción de IA, las dos lentes y el engagement.",fullMeta:"24 afirmaciones · unos 7 minutos",fullDesc:"Todas las dimensiones, señales de alerta temprana y acciones para tu rol.",
+roleQ:"¿Cuál es tu rol?",roleWhy:"El engagement se ve distinto desde cada puesto. Tu rol define la redacción y las acciones que recibes.",
+roles:["Líder sénior, RR. HH. o L&D","Manager","Empleado/a"],prefixOrg:"En mi organización, ",prefixTeam:"En mi equipo, ",
+grpH:{A:"Adopción, alcance y valor de la IA",F:"De la fricción al flujo",T:"Confianza y adaptabilidad",E:"Engagement"},
+grpL:{A:"Contexto",F:"Lente 1",T:"Lente 2",E:"Resultado"},
+grpLead:{A:"Cuánto se <b>usa</b> la IA, a cuántos <b>llega</b> y si crea <b>valor</b>.",F:"¿La IA está <b>quitando fricción</b> al trabajo o añadiendo sobrecarga de revisión, fatiga de prompt y pérdida de sentido?",T:"¿Saben las personas <b>cuándo confiar</b> en la IA, mantienen su <b>propio criterio</b> y ven un <b>futuro</b> para su rol?",E:"El resultado: <b>energía y compromiso</b> con el trabajo."},
+scale:["Totalmente en desacuerdo","En desacuerdo","Ni de acuerdo ni en desacuerdo","De acuerdo","Totalmente de acuerdo"],
+LV:["Crítico","Frágil","Mixto","Sano","Pleno"],
+resH1:"Tu mapa de engagement",idx1:"Índice de flujo",idx2:"Índice de confianza y adaptabilidad",
+bandH:"Adopción, alcance y valor de la IA",bandSub:"Cuánto se usa la IA, a cuántos llega y con qué valor. Contexto para el mapa.",engH:"Índice de engagement",engSub:"Energía, compromiso, orgullo, futuro y esfuerzo discrecional.",
+sigH:"Señales de alerta temprana",sigNone:"Ninguna señal de alerta: ninguna afirmación clave tiene 2 o menos.",
+sig:{friction:["Fricción","La carga de revisión o la carga cognitiva es alta. La IA puede estar generando más trabajo del que ahorra. Diseña cómo se reparte el criterio, elimina pasos que no aportan y da mejores plantillas."],
+ trust:["Brecha de confianza y criterio","Una puntuación baja aquí rara vez es falta de motivación. La gente no sabe cuándo fiarse de la IA ni cómo verificarla. Crea hábitos de verificación y haz que sea seguro llevarle la contraria."],
+ identity:["Ansiedad de identidad","La gente teme que su experiencia ya no cuente o no ve cómo cambiará su rol. Trátalo como una alerta temprana sobre identidad profesional, no solo como una brecha de habilidades: habla del futuro de cada rol y muestra un camino para crecer."]},
+tipsH:"Qué puedes hacer",tipsSub:r=>"Próximos pasos para tu rol: "+r+".",otherRoles:"Acciones para otros roles",
+gapsH:"Afirmaciones más débiles",gapsSub:"Afirmaciones por debajo de tu objetivo.",
+deeperSub:"La versión completa añade 14 afirmaciones. Tus 10 respuestas se mantienen.",
+runH:"Hacerla como pulso entre equipos",runIntro:"La opinión de una persona es un punto de partida. El mapa es útil cuando comparas equipos y roles.",
+runSteps:["<b>Pregunta a muchos.</b> Invita a empleados, managers y RR. HH. o L&D de varios equipos a hacer la versión corta.","<b>Mantenla anónima.</b> Recoge resultados por rol y equipo, nunca por nombre.","<b>Lee el mapa, no la media.</b> Los equipos en distintos cuadrantes necesitan acciones distintas: quitar fricción, crear confianza o ambas.","<b>Vigila las señales.</b> La fricción, las brechas de confianza y la ansiedad de identidad avisan antes de que baje el engagement.","<b>Actúa y repite.</b> Elige dos cambios por equipo y repite el pulso cada trimestre mientras el cambio por la IA sea rápido."],
+credit:"Diseño propio de Fran Mondaca. Se apoya en investigación pública sobre IA y trabajo, como la investigación de engagement de Gallup, el Work Trend Index de Microsoft, los Human Capital Trends de Deloitte, el experimento de campo de BCG y Harvard Business School sobre la frontera irregular y la investigación sobre el 'workslop' de IA. Un diagnóstico práctico, no un instrumento de investigación validado. Tus respuestas se quedan en este navegador.",
+P:{over:["Sobrecargado e inquieto","La IA añade fricción y la gente no sabe bien cómo usarla ni qué significa para su rol.","Quita fricción primero: localiza de dónde vienen la carga de revisión y los cambios de herramienta y elimina un paso de IA que no aporte. Después, construye confianza.",
+  ["Pausa las herramientas nuevas un trimestre, arregla las dos mayores fuentes de fricción y explica con claridad cómo cambiarán los roles.","Pregunta a tu equipo qué paso de IA cuesta más de lo que ahorra, elimínalo o rediséñalo, y acordad juntos qué se queda en manos humanas.","Di qué paso te agota más y pide una forma más sencilla; practica una manera rápida de comprobar lo que produce la IA."]],
+ fast:["Rápido pero inquieto","El trabajo fluye más rápido con IA, pero la gente no sabe cuándo fiarse y le preocupa su futuro.","Invierte en criterio e identidad: hábitos de verificación, un futuro claro para los roles y permiso para llevar la contraria a la IA.",
+  ["Publica cómo evolucionarán los roles clave, financia caminos de reskilling y deja explícito en la política que decide la persona.","Ten una conversación honesta sobre el futuro de cada rol, crea una checklist de equipo para verificar la IA y reconoce a quien la cuestiona.","Pregunta a tu manager cómo cambiará tu rol y crea tu propio hábito de comprobar fuentes y cifras."]],
+ blocked:["Con ganas pero bloqueado","La gente tiene confianza y está preparada, pero la IA añade fricción: pasos extra, sobrecarga de revisión, herramientas que no encajan con el trabajo.","Rediseña el flujo de trabajo: integra la IA en el trabajo, reduce la sobrecarga de revisión y devuelve el tiempo ahorrado como tiempo de foco.",
+  ["Invierte en integración, no en más licencias: pon la IA dentro de los sistemas que la gente ya usa.","Rediseña de principio a fin un flujo de trabajo del equipo con IA y protege el tiempo de foco frente a nuevas peticiones.","Comparte el atajo que usas y propone dónde debería estar la IA en el flujo de trabajo."]],
+ energised:["Co-inteligencia con energía","La IA quita fricción, y la gente confía en su criterio y ve su futuro. La energía es alta.","Mantenlo vivo: extiende lo que funciona a otros equipos, reinvierte el tiempo ahorrado a propósito y vigila que el alcance siga siendo amplio.",
+  ["Usa estos equipos como modelo, mide el valor y no solo el uso, y repite el pulso cada trimestre.","Deja que tu equipo enseñe a otros equipos y comprueba que nadie se queda atrás.","Comparte tus prácticas con compañeros y ayuda a alguien con menos confianza."]]},
+title:{wiz:"Engagement as Adaptability Insights",res:"Resultados de Engagement as Adaptability Insights"}},
+
+ca:{name:"Engagement as Adaptability Insights",startLead:"De l'opinió a un mapa de <b>fricció</b> i <b>adaptabilitat</b>. En la co-intel·ligència, l'engagement depèn de com la IA redistribueix l'esforç humà: on treu feina tediosa, on afegeix càrrega de revisió i si les persones confien en el seu propi criteri i veuen el seu futur.",
+shortMeta:"10 afirmacions · uns 3 minuts",shortDesc:"Una lectura ràpida de l'adopció d'IA, les dues lents i l'engagement.",fullMeta:"24 afirmacions · uns 7 minuts",fullDesc:"Totes les dimensions, senyals d'alerta precoç i accions per al teu rol.",
+roleQ:"Quin és el teu rol?",roleWhy:"L'engagement es veu diferent des de cada lloc. El teu rol defineix la redacció i les accions que reps.",
+roles:["Líder sènior, RH o L&D","Manager","Empleat/da"],prefixOrg:"A la meva organització, ",prefixTeam:"Al meu equip, ",
+grpH:{A:"Adopció, abast i valor de la IA",F:"De la fricció al flux",T:"Confiança i adaptabilitat",E:"Engagement"},
+grpL:{A:"Context",F:"Lent 1",T:"Lent 2",E:"Resultat"},
+grpLead:{A:"Quant es <b>fa servir</b> la IA, a quanta gent <b>arriba</b> i si crea <b>valor</b>.",F:"La IA està <b>traient fricció</b> a la feina o afegint sobrecàrrega de revisió, fatiga de prompt i pèrdua de sentit?",T:"Saben les persones <b>quan confiar</b> en la IA, mantenen el seu <b>propi criteri</b> i veuen un <b>futur</b> per al seu rol?",E:"El resultat: <b>energia i compromís</b> amb la feina."},
+scale:["Totalment en desacord","En desacord","Ni d'acord ni en desacord","D'acord","Totalment d'acord"],
+LV:["Crític","Fràgil","Mixt","Sa","Ple"],
+resH1:"El teu mapa d'engagement",idx1:"Índex de flux",idx2:"Índex de confiança i adaptabilitat",
+bandH:"Adopció, abast i valor de la IA",bandSub:"Quant es fa servir la IA, a quanta gent arriba i amb quin valor. Context per al mapa.",engH:"Índex d'engagement",engSub:"Energia, compromís, orgull, futur i esforç discrecional.",
+sigH:"Senyals d'alerta precoç",sigNone:"Cap senyal d'alerta: cap afirmació clau té 2 o menys.",
+sig:{friction:["Fricció","La càrrega de revisió o la càrrega cognitiva és alta. La IA pot estar generant més feina de la que estalvia. Dissenya com es reparteix el criteri, elimina passos que no aporten i dona millors plantilles."],
+ trust:["Bretxa de confiança i criteri","Una puntuació baixa aquí rarament és falta de motivació. La gent no sap quan fiar-se de la IA ni com verificar-la. Crea hàbits de verificació i fes que sigui segur portar-li la contrària."],
+ identity:["Ansietat d'identitat","La gent tem que la seva experiència ja no compti o no veu com canviarà el seu rol. Tracta-ho com una alerta precoç sobre identitat professional, no només com una bretxa d'habilitats: parla del futur de cada rol i mostra un camí per créixer."]},
+tipsH:"Què pots fer",tipsSub:r=>"Propers passos per al teu rol: "+r+".",otherRoles:"Accions per a altres rols",
+gapsH:"Afirmacions més febles",gapsSub:"Afirmacions per sota del teu objectiu.",
+deeperSub:"La versió completa afegeix 14 afirmacions. Les teves 10 respostes es mantenen.",
+runH:"Fer-la com a pols entre equips",runIntro:"L'opinió d'una persona és un punt de partida. El mapa és útil quan compares equips i rols.",
+runSteps:["<b>Pregunta a molta gent.</b> Convida empleats, managers i RH o L&D de diversos equips a fer la versió curta.","<b>Mantén-la anònima.</b> Recull resultats per rol i equip, mai per nom.","<b>Llegeix el mapa, no la mitjana.</b> Els equips en quadrants diferents necessiten accions diferents: treure fricció, crear confiança o totes dues.","<b>Vigila els senyals.</b> La fricció, les bretxes de confiança i l'ansietat d'identitat avisen abans que baixi l'engagement.","<b>Actua i repeteix.</b> Tria dos canvis per equip i repeteix el pols cada trimestre mentre el canvi per la IA sigui ràpid."],
+credit:"Disseny propi de Fran Mondaca. Es basa en recerca pública sobre IA i feina, com la recerca d'engagement de Gallup, el Work Trend Index de Microsoft, els Human Capital Trends de Deloitte, l'experiment de camp de BCG i Harvard Business School sobre la frontera irregular i la recerca sobre el 'workslop' d'IA. Un diagnòstic pràctic, no un instrument de recerca validat. Les teves respostes es queden en aquest navegador.",
+P:{over:["Sobrecarregat i inquiet","La IA afegeix fricció i la gent no sap bé com fer-la servir ni què significa per al seu rol.","Treu fricció primer: localitza d'on venen la càrrega de revisió i els canvis d'eina i elimina un pas d'IA que no aporti. Després, construeix confiança.",
+  ["Atura les eines noves un trimestre, arregla les dues fonts de fricció més grans i explica amb claredat com canviaran els rols.","Pregunta al teu equip quin pas d'IA costa més del que estalvia, elimina'l o redissenya'l, i acordeu junts què es queda en mans humanes.","Digues quin pas t'esgota més i demana una manera més senzilla; practica una manera ràpida de comprovar el que produeix la IA."]],
+ fast:["Ràpid però inquiet","La feina flueix més ràpid amb IA, però la gent no sap quan fiar-se'n i li preocupa el seu futur.","Inverteix en criteri i identitat: hàbits de verificació, un futur clar per als rols i permís per portar la contrària a la IA.",
+  ["Publica com evolucionaran els rols clau, finança camins de reskilling i deixa explícit a la política que decideix la persona.","Tingues una conversa honesta sobre el futur de cada rol, crea una checklist d'equip per verificar la IA i reconeix qui la qüestiona.","Pregunta al teu manager com canviarà el teu rol i crea el teu propi hàbit de comprovar fonts i xifres."]],
+ blocked:["Amb ganes però bloquejat","La gent té confiança i està preparada, però la IA afegeix fricció: passos extra, sobrecàrrega de revisió, eines que no encaixen amb la feina.","Redissenya el flux de treball: integra la IA a la feina, redueix la sobrecàrrega de revisió i retorna el temps estalviat com a temps de focus.",
+  ["Inverteix en integració, no en més llicències: posa la IA dins dels sistemes que la gent ja fa servir.","Redissenya de principi a fi un flux de treball de l'equip amb IA i protegeix el temps de focus davant de noves peticions.","Comparteix la drecera que fas servir i proposa on hauria d'anar la IA en el flux de treball."]],
+ energised:["Co-intel·ligència amb energia","La IA treu fricció, i la gent confia en el seu criteri i veu el seu futur. L'energia és alta.","Mantén-ho viu: estén el que funciona a altres equips, reinverteix el temps estalviat a propòsit i vigila que l'abast continuï sent ampli.",
+  ["Fes servir aquests equips com a model, mesura el valor i no només l'ús, i repeteix el pols cada trimestre.","Deixa que el teu equip ensenyi altres equips i comprova que ningú no es queda enrere.","Comparteix les teves pràctiques amb companys i ajuda algú amb menys confiança."]]},
+title:{wiz:"Engagement as Adaptability Insights",res:"Resultats de Engagement as Adaptability Insights"}}
+};
+
+/* ---------- the assessments ---------- */
 const AS={
   learnops:{wiz:"learnops",res:"results",key:"fm-maturity-learnops-v3",lenses:["A","G"],
     ids:m=>m==="short"?LO_SHORT:D.map(d=>d.id),
@@ -949,13 +1129,19 @@ const AS={
     lvName:(lens,i)=>t("LV")[lens][i-1],
     quad:{bl:"frag",br:"silo",tl:"slow",tr:"int"},prof:k=>t("P")[k],
     tx:k=>k==="idx1"?t("loIndex"):k==="idx2"?t("gvIndex"):t(k)},
-  culture:{wiz:"culture",res:"culture-results",key:"fm-maturity-culture-v1",lenses:["C","B"],
+  culture:{wiz:"culture",res:"culture-results",key:"fm-maturity-culture-v1",lenses:["C","B"],agree:true,
     ids:m=>m==="short"?CU_SHORT:CU_IDS,
     dim(id){const x=CU[lang][id]; return {id,lens:id[0],name:x[0],q:x[1],why:x[2],more:x[3],owner:CU_OWNER[id]}},
     name:()=>c("name"),lensName:l=>l==="C"?c("lens1H"):c("lens2H"),
     lensLabel:l=>l==="C"?t("lens1"):t("lens2"),lensLead:l=>l==="C"?c("lens1Lead"):c("lens2Lead"),
     lvName:(lens,i)=>c("LV")[i-1],
     quad:{bl:"dormant",br:"declared",tl:"grassroots",tr:"thriving"},prof:k=>c("P")[k],tx:k=>c(k)},
+  engagement:{wiz:"engagement",res:"engagement-results",key:"fm-maturity-engagement-v1",lenses:["F","T"],order:["A","F","T","E"],agree:true,
+    ids:m=>m==="short"?EG_SHORT:EG_IDS,
+    dim(id){const x=EG[lang][id]; return {id,lens:id[0],name:x[0],q:x[1],why:x[2],more:x[3]}},
+    name:()=>c("name"),lensName:l=>c("grpH")[l],lensLabel:l=>c("grpL")[l],lensLead:l=>c("grpLead")[l],
+    lvName:(lens,i)=>c("LV")[i-1],
+    quad:{bl:"over",br:"fast",tl:"blocked",tr:"energised"},prof:k=>c("P")[k],tx:k=>c(k)},
   hx:{wiz:"hx",res:"hx-results",key:"fm-maturity-hx-v2",lenses:["W","D"],
     ids:m=>m==="short"?HX_SHORT:HX_IDS,
     dim(id){const x=HX[lang][id]; return {id,lens:id[0],grp:h("grp")[HX_GRP[id]],name:x[0],q:x[1],lv:x[2],why:x[3],more:x[4]}},
@@ -977,7 +1163,7 @@ function save(){try{localStorage.setItem(cfg().key,JSON.stringify(S()))}catch(e)
 const ids=()=>cfg().ids(S().mode);
 function raw(id){const a=S().a[id]; return a&&a.s?a.s:0}
 /* evidence rule: LearnOps full version only */
-const evRule=()=>A!=="culture"&&S().mode==="full";
+const evRule=()=>!cfg().agree&&S().mode==="full";
 function eff(id){const v=raw(id); if(!v) return 0; return evRule()&&v>2&&S().a[id].ev!==true?2:v}
 function lvName(lens,v){if(!v) return ""; const i=Math.min(5,Math.max(1,Math.floor(v+1e-9))); return t("level")+" "+i+" · "+cfg().lvName(lens,i)}
 
@@ -1001,11 +1187,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-share]"); 
 /* ---------- wizard ---------- */
 function steps(){
   const st=[{t:"start"}];
-  if(A!=="culture"&&S().mode==="full") st.push({t:"unit"});
-  if(A==="culture") st.push({t:"role"});
-  const [l1,l2]=cfg().lenses;
-  st.push({t:"lens",l:l1}); ids().filter(i=>i[0]===l1).forEach(id=>st.push({t:"q",id}));
-  st.push({t:"lens",l:l2}); ids().filter(i=>i[0]===l2).forEach(id=>st.push({t:"q",id}));
+  if(!cfg().agree&&S().mode==="full") st.push({t:"unit"});
+  if(cfg().agree) st.push({t:"role"});
+  (cfg().order||cfg().lenses).forEach(l=>{st.push({t:"lens",l}); ids().filter(i=>i[0]===l).forEach(id=>st.push({t:"q",id}))});
   return st;
 }
 const needsEv=id=>evRule()&&raw(id)>2&&S().a[id].ev===undefined;
@@ -1013,8 +1197,8 @@ function begin(mode){
   S().mode=mode; const st=steps();
   let k=st.findIndex(x=>x.t==="q"&&(!raw(x.id)||needsEv(x.id)));
   if(k<0){S().i=0;save();location.hash="#"+cfg().res;return}
-  if(A!=="culture"&&mode==="full"&&S().unit==null) k=1;
-  else if(A==="culture"&&S().role==null) k=1;
+  if(!cfg().agree&&mode==="full"&&S().unit==null) k=1;
+  else if(cfg().agree&&S().role==null) k=1;
   else if(st[k-1]&&st[k-1].t==="lens") k--;
   S().i=k; save(); renderStep();
 }
@@ -1023,7 +1207,7 @@ let evFor=null,timer=0;
 function stmt(d){return (S().role===0||d.owner==="L"?c("prefixOrg"):c("prefixTeam"))+d.q}
 function renderStep(focus=true){
   clearTimeout(timer); evFor=null;
-  const st=steps(), s=st[Math.min(S().i,st.length-1)], w=$("#wiz"), cu=A==="culture";
+  const st=steps(), s=st[Math.min(S().i,st.length-1)], w=$("#wiz"), cu=!!cfg().agree;
   const qs=st.filter(x=>x.t==="q"), qi=s.t==="q"?qs.findIndex(x=>x.id===s.id)+1:0;
   const done=qs.filter(x=>raw(x.id)).length;
   const lab=s.t==="q"?(cu?cfg().lensName(s.id[0]):A==="learnops"?gname(DD[s.id].grp):cfg().dim(s.id).grp)+" · "+qi+" / "+qs.length:S().mode==="short"?t("shortV"):t("fullV");
@@ -1033,7 +1217,7 @@ function renderStep(focus=true){
     const any=Object.keys(S().a).length;
     h=`<p class="label"><span><i class="dot"></i>${t("startTag")}</span></p>
       <h1 class="aname has-share">${esc(cfg().name())}${shareBtn(A)}</h1>
-      <p class="tagline big">${esc(t({learnops:"loTag",culture:"lcTag",hx:"aiTag"}[A]))}</p>
+      <p class="tagline big">${esc(t({learnops:"loTag",culture:"lcTag",hx:"aiTag",engagement:"esTag"}[A]))}</p>
       <p class="lead">${X("startLead")}</p>
       <div class="paths">
         <div class="path-wrap"><button class="path" type="button" data-act="short"><b>${t("short")}</b><span class="meta">${X("shortMeta")}</span><p>${X("shortDesc")}</p><span class="go">${t("start")}</span></button>${shareBtn(A+":short")}</div>
@@ -1054,7 +1238,7 @@ function renderStep(focus=true){
       :d.lv.map((x,i)=>`<button class="opt" type="button" role="radio" aria-checked="${a.s===i+1}" data-v="${i+1}"><b>${i+1}</b><small>${cfg().lvName(d.lens,i+1)}</small><span>${esc(x)}</span></button>`).join("");
     h=top+`<h2 id="qh">${esc(cu?stmt(d):d.q)}</h2>
       <p class="why">${esc(d.why)}</p>
-      ${cu?`<p class="owner">${c("owner")}: <b>${esc(c("owners")[d.owner])}</b></p>`:""}
+      ${cu&&d.owner?`<p class="owner">${c("owner")}: <b>${esc(c("owners")[d.owner])}</b></p>`:""}
       <button class="more-btn" type="button" data-act="more" aria-expanded="false">${t("learnMore")}: ${esc(d.name)}</button>
       <p class="more" id="more" hidden>${esc(d.more)}</p>
       <div class="opts${cu?" scale":""}" role="radiogroup" aria-labelledby="qh">${opts}</div>
@@ -1135,7 +1319,7 @@ function profileKey(x,y){const q=cfg().quad; return y>=3?(x>=3?q.tr:q.tl):(x>=3?
 function bar(label,v){return `<div class="row"><span>${esc(label)}</span><div class="track" role="img" aria-label="${esc(label)}: ${f1(v)} / 5"><div class="fill" style="width:${v/5*100}%"></div></div><span class="val">${f1(v)}</span></div>`}
 function heatCell(d){const v=eff(d.id); return v?`<div title="${d.id} ${esc(d.name)}: ${v}" style="background:color-mix(in srgb,var(--signal) ${Math.round(v/5*85)}%,var(--surface));${v>=3.5?"color:var(--paper)":""}">${d.id}</div>`:`<div class="na" title="${d.id}">${d.id}</div>`}
 function renderResults(){
-  const C=cfg(), cu=A==="culture", full=S().mode==="full", [l1,l2]=C.lenses;
+  const C=cfg(), cu=!!C.agree, eg=A==="engagement", full=S().mode==="full", [l1,l2]=C.lenses;
   const all=ids().map(id=>C.dim(id)), L1=all.filter(d=>d.lens===l1), L2=all.filter(d=>d.lens===l2);
   const x=avg(L1.map(d=>eff(d.id))), y=avg(L2.map(d=>eff(d.id)));
   const miss=all.filter(d=>!raw(d.id));
@@ -1143,7 +1327,7 @@ function renderResults(){
   const P=x&&y?C.prof(profileKey(x,y)):null;
   let h=`<p class="label"><span><i class="dot"></i>${t("results")} · ${full?t("fullV"):t("shortV")}${esc(who)}</span></p>
     <h1 class="has-share">${esc(X("resH1"))}${shareBtn(A)}</h1>
-    <p class="tagline big">${esc(t({learnops:"loTag",culture:"lcTag",hx:"aiTag"}[A]))}</p>
+    <p class="tagline big">${esc(t({learnops:"loTag",culture:"lcTag",hx:"aiTag",engagement:"esTag"}[A]))}</p>
     ${miss.length?`<p class="warn">${t("miss")(miss.length,all.length)} <a href="#${C.wiz}" data-resume>${t("finish")}</a>.</p>`:""}
     <div class="tiles">
       <div class="panel tile"><span class="label">${esc(X("idx1"))}</span><div class="num">${x?f1(x)+"<small> / 5</small>":"–"}</div><div class="lvl">${esc(lvName(l1,x))}</div></div>
@@ -1153,14 +1337,22 @@ function renderResults(){
     <div class="two">
       <div class="panel matrix"><h2>${t("matrixH")}</h2><p class="sub">${t("matrixSub")}</p>${matrixSVG(x,y)}${P?`<div class="fix"><b>${t("fixFirst")}</b><p>${esc(P[2])}</p></div>`:""}</div>
       <div class="panel">`;
-  if(cu){
+  if(eg){
+    const A3=["A1","A2","A3"].filter(i=>ids().includes(i)), E=all.filter(d=>d.lens==="E");
+    h+=`<h2>${c("bandH")}</h2><p class="sub">${c("bandSub")}</p><div class="bars">${A3.map(i=>bar(C.dim(i).name,eff(i))).join("")}</div>
+      <h2 style="margin-top:18px">${c("engH")}</h2><p class="sub">${c("engSub")}</p><div class="bars">${bar(c("engH"),avg(E.map(d=>eff(d.id))))}</div>`;
+  }else if(cu){
     const ow=["L","M","H"];
     h+=`<h2>${c("barsH")}</h2><p class="sub">${c("barsSub")}</p><div class="bars">${ow.map(o=>bar(c("owners")[o],avg(all.filter(d=>d.owner===o).map(d=>eff(d.id))))).join("")}</div>`;
   }else{
     h+=`<h2>${t("barsH")}</h2><p class="sub">${full?t("barsFull"):t("barsShort")}</p><div class="bars">${[[l1,L1],[l2,L2]].map(([l,xs])=>`<h4>${esc(C.lensName(l))}</h4>`+[...new Set(xs.map(d=>d.grp))].map(g=>bar(gname(g),avg(xs.filter(d=>d.grp===g).map(d=>eff(d.id))))).join("")).join("")}</div>`;
   }
   h+=`<div class="heat-l"><span>${t("allDims")(all.length)}</span><span>${t("darker")}</span></div>
-      <div class="heat${cu?" h10":""}">${L1.map(heatCell).join("")}</div><div class="heat${cu?" h10":""}">${L2.map(heatCell).join("")}</div></div></div>`;
+      ${eg?C.order.map(g=>`<div class="heat h10">${all.filter(d=>d.lens===g).map(heatCell).join("")}</div>`).join(""):`<div class="heat${cu?" h10":""}">${L1.map(heatCell).join("")}</div><div class="heat${cu?" h10":""}">${L2.map(heatCell).join("")}</div>`}</div></div>`;
+  if(eg){
+    const lo=ids_=>ids_.some(i=>raw(i)&&eff(i)<=2), S_=c("sig"), on=[["friction",["F2","F3"]],["trust",["T1","T2"]],["identity",["T5","T6"]]].filter(([k,x])=>lo(x));
+    h+=`<div class="panel" style="margin-top:14px"><h2>${c("sigH")}</h2>${on.length?on.map(([k])=>`<div class="fix"><b>${esc(S_[k][0])}</b><p>${esc(S_[k][1])}</p></div>`).join(""):`<p class="note">${c("sigNone")}</p>`}</div>`;
+  }
   if(cu&&P){
     const r=S().role!=null?S().role:1, roles=c("roles");
     h+=`<div class="panel" style="margin-top:14px"><h2>${c("tipsH")}</h2><p class="sub">${esc(c("tipsSub")(roles[r]))}</p>
@@ -1173,7 +1365,7 @@ function renderResults(){
       <label class="tgt"><span>${t("target")}</span> <select id="target">${[2,3,4,5].map(n=>`<option${n===S().target?" selected":""}>${n}</option>`).join("")}</select></label></div>
     <p class="sub">${X("gapsSub")}</p>`;
   h+=gaps.length?`<table><thead><tr><th>${t("thDim")}</th><th>${t("thNow")}</th><th>${t("thGap")}</th></tr></thead><tbody>${gaps.map(o=>{
-      const sub=cu?`${c("owner")}: ${esc(c("owners")[o.d.owner])} · ${esc(o.d.why)}`:(()=>{const n=Math.min(5,Math.floor(o.v)+1); return t("nextStep")(n)+esc(o.d.lv[n-1])})();
+      const sub=cu?(o.d.owner?`${c("owner")}: ${esc(c("owners")[o.d.owner])} · `:"")+esc(o.d.why):(()=>{const n=Math.min(5,Math.floor(o.v)+1); return t("nextStep")(n)+esc(o.d.lv[n-1])})();
       return `<tr><td><b>${o.d.id} · ${esc(o.d.name)}</b><small>${sub}</small></td><td class="n">${o.v}</td><td class="n">${o.g}</td></tr>`}).join("")}</tbody></table>`
     :`<p class="note">${t("noGaps")}</p>`;
   h+=`</div>`;
@@ -1218,7 +1410,7 @@ let VIEW={view:"home",as:null},lastView="",lastAs=null,keepStep=false;
 function parseHash(){const h=(location.hash||"#home").slice(1);
   for(const k in AS){if(h===AS[k].wiz) return {view:"wiz",as:k}; if(h===AS[k].res) return {view:"res",as:k}}
   return {view:"home",as:null}}
-function setTitle(){document.title=(VIEW.view==="home"?t("title").home:VIEW.as==="culture"?c("title")[VIEW.view]:VIEW.as==="hx"?h("title")[VIEW.view]:t("title")[VIEW.view==="wiz"?"learnops":"results"])+" — Fran Mondaca"}
+function setTitle(){document.title=(VIEW.view==="home"?t("title").home:VIEW.as==="culture"||VIEW.as==="engagement"?c("title")[VIEW.view]:VIEW.as==="hx"?h("title")[VIEW.view]:t("title")[VIEW.view==="wiz"?"learnops":"results"])+" — Fran Mondaca"}
 function route(){
   VIEW=parseHash(); if(VIEW.as) A=VIEW.as;
   ["home","wiz","res"].forEach(k=>$("#view-"+k).hidden=k!==VIEW.view);
@@ -1236,8 +1428,9 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el=>{const v=t(el.dataset.i18n); if(typeof v==="string") el.innerHTML=v});
   $("#lo-pills").innerHTML=t("loPills").map(x=>`<li>${esc(x)}</li>`).join("");
   $("#lc-pills").innerHTML=t("lcPills").map(x=>`<li>${esc(x)}</li>`).join("");
-  $("#home-qs").innerHTML=t("homeQs").map((q,i)=>`<a href="${["#learnops","partners/?lang="+lang,"#hx","#culture"][i]}"><span>${i+1}</span>${esc(q)}<i aria-hidden="true">→</i></a>`).join("");
+  $("#home-qs").innerHTML=t("homeQs").map((q,i)=>`<a href="${["#learnops","partners/?lang="+lang,"#hx","#culture","#engagement"][i]}"><span>${i+1}</span>${esc(q)}<i aria-hidden="true">→</i></a>`).join("");
   $("#hx-pills").innerHTML=t("hxPills").map(x=>`<li>${esc(x)}</li>`).join("");
+  $("#es-pills").innerHTML=t("esPills").map(x=>`<li>${esc(x)}</li>`).join("");
   {const pp=$("#pa-pills"); if(pp) pp.innerHTML=t("paPills").map(x=>`<li>${esc(x)}</li>`).join(""); const pl=$("#pa-link"); if(pl) pl.href="partners/?lang="+lang}
   document.querySelectorAll(".card-share").forEach(b=>{b.innerHTML=LINK_SVG; b.title=t("copyLink"); b.setAttribute("aria-label",t("copyLink"))});
   document.querySelectorAll("[data-lang-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.langBtn===lang)));
