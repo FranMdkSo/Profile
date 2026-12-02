@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261202-1245">
+<meta name="build" content="20261202-1303">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -141,6 +141,11 @@ h2.s+p{color:var(--muted);margin-bottom:18px;max-width:720px}
 .tabs a{font:700 15px var(--body);color:var(--muted);text-decoration:none;padding:10px 16px;border-bottom:3px solid transparent;margin-bottom:-1px}
 .tabs a[aria-selected="true"]{color:var(--signal);border-bottom-color:var(--signal)}
 .tabs a:hover{color:var(--ink)}
+.ag-ctrl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:14px}
+.ag-ctrl .ag-dots{margin-top:0;flex-wrap:wrap}
+.ag-btn{width:44px;height:44px;flex:none;border-radius:50%;border:1px solid var(--rule);background:var(--surface);color:var(--ink);cursor:pointer;font-size:24px;line-height:1;display:inline-grid;place-items:center;transition:border-color .2s,color .2s,opacity .2s}
+.ag-btn:hover{border-color:var(--signal);color:var(--signal)}
+.ag-btn[disabled]{opacity:.35;cursor:default}
 .agnote{margin:18px 0 0;padding:14px 18px;border-left:3px solid var(--warm);background:color-mix(in srgb,var(--warm) 9%,var(--surface));border-radius:0 12px 12px 0;color:var(--ink);font-size:15.5px;max-width:78ch}
 .ag-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-top:30px}
 .ag-head h2{font-size:clamp(30px,4.4vw,44px);margin-top:8px}.ag-head .label{color:var(--signal)}
@@ -348,9 +353,9 @@ function render(){
    <h1>${esc(t("h1"))} <button class="share-btn" type="button" data-share title="${esc(t("copyLink"))}" aria-label="${esc(t("copyLink"))}">${LINK_SVG}</button></h1>
    <p class="tg">${esc(t("tg"))}</p></section>`+tabs;
   const ag=`<section id="agents-sec" aria-labelledby="ag-h"><div class="ag-head"><div><p class="label">${esc(t("agLab"))}</p><h2 id="ag-h">${esc(t("agH"))} <em>${esc(t("agEm"))}</em></h2><p class="l">${esc(t("agL"))}</p></div>
-    <div class="ag-nav"><button type="button" class="ag-prev" aria-label="Previous">&#8249;</button><button type="button" class="ag-next" aria-label="Next">&#8250;</button></div></div>
+</div>
     <p class="agnote">${esc(t("agNote"))}</p>
-    <div class="ag-areas" role="group"></div><div class="ag-track"></div><div class="ag-dots" aria-hidden="true"></div>
+    <div class="ag-areas" role="group"></div><div class="ag-track"></div><div class="ag-ctrl"><button type="button" class="ag-btn ag-prev" aria-label="Previous">&#8249;</button><div class="ag-dots" aria-hidden="true"></div><button type="button" class="ag-btn ag-next" aria-label="Next">&#8250;</button></div>
     <p class="acts"><a class="btn" href="../?lang=${lang}&topic=agents#ask">${esc(t("agAsk"))}</a><a class="btn ghost" href="#phd">${esc(t("tabPhd"))} →</a></p></section>`;
   const phd=`<section aria-labelledby="phd-h"><p class="label" style="margin-top:30px;color:var(--signal)">${esc(t("phdLab"))}</p><p class="d" id="phd-h">${esc(t("d"))}</p>
    <div class="uni"><img src="upc-logo.png" alt="UPC" width="48" height="48"><div><b>Universitat Politècnica de Catalunya · UPC</b><span>${esc(t("uni2"))}</span></div></div>
@@ -371,7 +376,8 @@ function agMount(){
     '<div class="ag-gap"><p class="ag-k">'+L.gap+'</p><p class="ag-t">'+esc(gap)+'</p></div><div class="ag-sk">'+sk.map(x=>'<span>'+esc(x)+'</span>').join("")+'</div></article>'}).join("");
   const cards=[...track.children]; let vis=cards;
   const step=()=>(vis[0]?vis[0].offsetWidth:300)+16;
-  const upd=()=>{const i=Math.min(vis.length-1,Math.round(track.scrollLeft/step()));[...dots.children].forEach((d,j)=>d.className=j===i?"on":"")};
+  const pv=sec.querySelector(".ag-prev"), nx=sec.querySelector(".ag-next");
+  const upd=()=>{const i=Math.min(vis.length-1,Math.round(track.scrollLeft/step()));[...dots.children].forEach((d,j)=>d.className=j===i?"on":""); pv.disabled=track.scrollLeft<4; nx.disabled=track.scrollLeft+track.clientWidth>=track.scrollWidth-4};
   function filter(id){cards.forEach(c=>{const on=id==="all"||c.dataset.areas.split(" ").includes(id); c.hidden=!on; c.classList.remove("ag-in"); if(on){void c.offsetWidth; c.classList.add("ag-in")}});
     vis=cards.filter(c=>!c.hidden); dots.innerHTML=vis.map(()=>"<i></i>").join(""); track.scrollLeft=0; upd();
     bar.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.area===id?"true":"false"))}
