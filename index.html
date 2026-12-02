@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261201-1605">
+<meta name="build" content="20261202-1345">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -319,6 +319,7 @@ footer h2{font-size:clamp(40px,7vw,60px);font-weight:800}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font:600 13.5px var(--body);padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
 #toast.on{opacity:1;transform:translate(-50%,0)}
 /* ---------- key AI agents carousel ---------- */
+section.ag-teaser{margin:0!important;padding:6px 0 0!important;border:0!important;min-height:0!important}.ag-teaser a{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 16px;border:1px dashed var(--rule);border-radius:12px;text-decoration:none;color:var(--muted);font-size:15px}.ag-teaser a:hover{border-color:var(--signal);color:var(--ink)}.ag-teaser .label{color:var(--signal)}.ag-teaser .go{margin-left:auto;color:var(--signal);font-weight:700}
 .ag-hint{margin-top:14px;padding:12px 14px;border:1px dashed color-mix(in srgb,var(--signal) 45%,var(--rule));border-radius:12px;background:color-mix(in srgb,var(--signal-soft) 45%,transparent)}
 .ag-hint-l{margin:0 0 8px;font-family:var(--mono);font-weight:700;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--signal)}
 .ag-hint-list{display:flex;flex-direction:column;gap:6px}
@@ -527,13 +528,7 @@ body.is-home .mainnav{visibility:visible}
     </div>
   </section>
 
-  <section id="vision" class="vision agents-sec" aria-labelledby="h-vision">
-    <div class="sec-head ag-head"><div><p class="label">My vision · Agentic AI</p><h2 id="h-vision">Key AI agents <em>adding real business value</em></h2><p class="vision-ai">How agentic AI can <b>transform</b> the learning and talent functions, and where the real value still is.</p></div>
-    <div class="ag-nav"><button type="button" class="ag-prev" aria-label="Previous">&#8249;</button><button type="button" class="ag-next" aria-label="Next">&#8250;</button></div></div>
-    <div class="ag-areas" role="group"></div>
-    <div class="ag-track" data-agents="en"></div>
-    <div class="ag-dots" aria-hidden="true"></div>
-  </section>
+  <section id="vision" class="ag-teaser" aria-label="AI agents"><a href="research/?lang=en#agents"><span class="label">AI agents</span><span class="t">Key AI agents adding real value from L&amp;D to business: prototyped and used in my practice, now in Research</span><span class="go">Open →</span></a></section>
 
   <section id="route" aria-labelledby="h-route">
     <div class="sec-head">
@@ -670,13 +665,7 @@ body.is-home .mainnav{visibility:visible}
     </div>
   </section>
 
-  <section id="vision-ca" class="vision agents-sec" aria-labelledby="h-vision-ca">
-    <div class="sec-head ag-head"><div><p class="label">La meva visió · IA agèntica</p><h2 id="h-vision-ca">Agents d'IA clau <em>que aporten valor real al negoci</em></h2><p class="vision-ai">Com la IA agèntica pot <b>transformar</b> les funcions d'aprenentatge i talent, i on hi ha encara el valor real.</p></div>
-    <div class="ag-nav"><button type="button" class="ag-prev" aria-label="Anterior">&#8249;</button><button type="button" class="ag-next" aria-label="Següent">&#8250;</button></div></div>
-    <div class="ag-areas" role="group"></div>
-    <div class="ag-track" data-agents="ca"></div>
-    <div class="ag-dots" aria-hidden="true"></div>
-  </section>
+  <section id="vision-ca" class="ag-teaser" aria-label="AI agents"><a href="research/?lang=ca#agents"><span class="label">AI agents</span><span class="t">Agents d'IA clau que aporten valor real de L&amp;D al negoci: prototipats i utilitzats en la meva pràctica, ara a Research</span><span class="go">Obre →</span></a></section>
 
   <section id="route-ca" aria-labelledby="h-route-ca">
     <div class="sec-head">
@@ -813,13 +802,7 @@ body.is-home .mainnav{visibility:visible}
     </div>
   </section>
 
-  <section id="vision-es" class="vision agents-sec" aria-labelledby="h-vision-es">
-    <div class="sec-head ag-head"><div><p class="label">Mi visión · IA agéntica</p><h2 id="h-vision-es">Agentes de IA clave <em>que aportan valor real al negocio</em></h2><p class="vision-ai">Cómo la IA agéntica puede <b>transformar</b> las funciones de aprendizaje y talento, y dónde sigue estando el valor real.</p></div>
-    <div class="ag-nav"><button type="button" class="ag-prev" aria-label="Anterior">&#8249;</button><button type="button" class="ag-next" aria-label="Siguiente">&#8250;</button></div></div>
-    <div class="ag-areas" role="group"></div>
-    <div class="ag-track" data-agents="es"></div>
-    <div class="ag-dots" aria-hidden="true"></div>
-  </section>
+  <section id="vision-es" class="ag-teaser" aria-label="AI agents"><a href="research/?lang=es#agents"><span class="label">AI agents</span><span class="t">Agentes de IA clave que aportan valor real de L&amp;D al negocio: prototipados y usados en mi práctica, ahora en Research</span><span class="go">Abrir →</span></a></section>
 
   <section id="route-es" aria-labelledby="h-route-es">
     <div class="sec-head">
@@ -1071,37 +1054,37 @@ const QA = [
   a:{en:["Not the ones that only answer questions, but the ones that close loops a team cannot close alone. I've mapped around 65 agents vendors already ship across learning, talent, mobility, performance and organisational design, and the real gaps are clear.","The highest value, in my view: an L&D partnerships agent, a learning outcomes and experiments agent, a learning governance agent and a talent orchestrator that chains the others with human approval. Calibrated skills, development and learning impact, and organisational design come next. Mobility and 1:1 preparation already exist widely; their value is in connecting them."],
      ca:["No els que només responen preguntes, sinó els que tanquen cercles que un equip sol no pot tancar. He mapejat uns 65 agents que els proveïdors ja ofereixen en aprenentatge, talent, mobilitat, rendiment i disseny organitzatiu, i els buits reals són clars.","Per a mi, els de més valor són: un agent de partnerships de L&D, un agent d'outcomes i experiments d'aprenentatge, un agent de governança de l'aprenentatge i un orquestrador de talent que encadena els altres amb aprovació humana. Després venen competències calibrades, desenvolupament i impacte de l'aprenentatge, i disseny organitzatiu. La mobilitat i la preparació de l'1:1 ja estan molt esteses; el seu valor és connectar-les."],
      es:["No los que solo responden preguntas, sino los que cierran ciclos que un equipo no puede cerrar solo. He mapeado unos 65 agentes que los proveedores ya ofrecen en aprendizaje, talento, movilidad, desempeño y diseño organizativo, y los huecos reales están claros.","Para mí, los de más valor son: un agente de partnerships de L&D, un agente de outcomes y experimentos de aprendizaje, un agente de gobierno del aprendizaje y un orquestador de talento que encadena a los demás con aprobación humana. Después vienen skills calibradas, desarrollo e impacto del aprendizaje, y diseño organizativo. La movilidad y la preparación del 1:1 ya están muy extendidas; su valor está en conectarlas."]},
-  actions:[{label:"seeAgents", mode:"profile", anchor:"vision"}]},
+  actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]},
  {id:"agentpartners", ag:[9, 12], d:"agents", k:["partnership agent","partner agent","agente de partnerships","agent de partnerships","supplier agent","vendor agent","agente de proveedores"],
   q:{en:"Why an AI agent for learning partnerships?", ca:"Per què un agent d'IA per als partnerships d'aprenentatge?", es:"¿Por qué un agente de IA para los partnerships de aprendizaje?"},
   a:{en:["Because it is the clearest gap: no agent on the market manages the learning partner portfolio today, yet it is where a large share of the learning budget goes.","It would compare suppliers and business schools on impact, cost and skills covered, flag overlaps, and prepare each partner review with the evidence ready. The decisions stay with people; the agent does the preparation that usually takes weeks."],
      ca:["Perquè és el buit més clar: avui cap agent del mercat gestiona la cartera de socis d'aprenentatge, i és on va bona part del pressupost de formació.","Compararia proveïdors i escoles de negoci per impacte, cost i competències cobertes, detectaria solapaments i prepararia cada revisió amb l'evidència a punt. Les decisions les prenen les persones; l'agent fa la preparació que normalment porta setmanes."],
      es:["Porque es el hueco más claro: hoy ningún agente del mercado gestiona la cartera de socios de aprendizaje, y es donde va buena parte del presupuesto de formación.","Compararía proveedores y escuelas de negocio por impacto, coste y skills cubiertas, detectaría solapamientos y prepararía cada revisión con la evidencia lista. Las decisiones las toman las personas; el agente hace la preparación que normalmente lleva semanas."]},
-  actions:[{label:"tryPartners", href:"maturity/partners/?lang={lang}"},{label:"seeAgents", mode:"profile", anchor:"vision"}]},
+  actions:[{label:"tryPartners", href:"maturity/partners/?lang={lang}"},{label:"seeAgents", href:"research/?lang={lang}#agents"}]},
  {id:"controltower", ag:[9, 10, 11, 12], d:"agents", k:["control tower","torre de control","learning spend","gasto en aprendizaje","despesa en aprenentatge","spend control","total cost","coste total","cost total","renewal","renovacion","renovacio","ariba","maverick","partner atlas","spend lens","true cost","renewal radar"],
   q:{en:"What is the Learning Spend Control Tower?", ca:"Què és la Learning Spend Control Tower?", es:"¿Qué es la Learning Spend Control Tower?"},
   a:{en:["Four AI agents working as one chain, from \"who are our partners?\" to \"what do we renew, and why?\". Partner Atlas maps every learning supplier; Spend Lens finds hidden and off-contract spend; True Cost Engine turns the budget into its real total cost; Renewal Radar makes every renewal a decision backed by usage and impact.","The value is control without bureaucracy: one source of truth, every euro visible, decisions on facts rather than price, and no contract rolling over by default. People still decide; the agents bring the evidence in time."],
      ca:["Quatre agents d'IA que treballen com una sola cadena, de \"qui són els nostres socis?\" a \"què renovem i per què?\". Partner Atlas mapeja cada proveïdor d'aprenentatge; Spend Lens troba la despesa oculta i fora de contracte; True Cost Engine converteix el pressupost en el seu cost total real; Renewal Radar fa que cada renovació sigui una decisió basada en ús i impacte.","El valor és control sense burocràcia: una única font de veritat, cada euro visible, decisions amb fets i no pel preu, i cap contracte que es renovi per defecte. Les persones continuen decidint; els agents porten l'evidència a temps."],
      es:["Cuatro agentes de IA que trabajan como una sola cadena, de \"¿quiénes son nuestros socios?\" a \"¿qué renovamos y por qué?\". Partner Atlas mapea cada proveedor de aprendizaje; Spend Lens encuentra el gasto oculto y fuera de contrato; True Cost Engine convierte el presupuesto en su coste total real; Renewal Radar hace que cada renovación sea una decisión basada en uso e impacto.","El valor es control sin burocracia: una única fuente de verdad, cada euro visible, decisiones con hechos y no por precio, y ningún contrato que se renueve por defecto. Las personas siguen decidiendo; los agentes traen la evidencia a tiempo."]},
-  actions:[{label:"seeAgents", mode:"profile", anchor:"vision"}]},
+  actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]},
  {id:"agentexperiments", d:"agents", k:["experiment","experimento","experiments","outcome","outcomes","hypothes","hipotesi","impact driven","impact-driven","iglesias"],
   q:{en:"How would an AI agent apply outcomes and experiments to learning?", ca:"Com aplicaria un agent d'IA els outcomes i els experiments a l'aprenentatge?", es:"¿Cómo aplicaría un agente de IA los outcomes y los experimentos al aprendizaje?"},
   a:{en:["It starts from the outcome, not the programme: who does what differently at work, and by how much. Then it writes the hypothesis, designs the smallest experiment that can test it and scores the value of that experiment.","An experiment is worth running when what you learn can change a decision: scale a programme, change a supplier or stop a pathway. Low cost, high uncertainty and a big decision at stake mean high value. The agent then recommends scale, adjust or stop."],
      ca:["Comença per l'outcome, no pel programa: qui fa què de manera diferent a la feina, i quant. Després formula la hipòtesi, dissenya l'experiment mínim per provar-la i en puntua el valor.","Un experiment val la pena quan el que n'aprens pot canviar una decisió: escalar un programa, canviar de proveïdor o aturar un itinerari. Cost baix, incertesa alta i una decisió important en joc volen dir valor alt. Llavors l'agent recomana escalar, ajustar o aturar."],
      es:["Empieza por el outcome, no por el programa: quién hace qué de forma distinta en el trabajo, y cuánto. Después formula la hipótesis, diseña el experimento mínimo para probarla y puntúa su valor.","Un experimento vale la pena cuando lo que aprendes puede cambiar una decisión: escalar un programa, cambiar de proveedor o parar un itinerario. Coste bajo, incertidumbre alta y una decisión importante en juego significan valor alto. Entonces el agente recomienda escalar, ajustar o parar."]},
-  actions:[{label:"seeAgents", mode:"profile", anchor:"vision"}]},
+  actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]},
  {id:"agentgov", d:"agents", k:["orchestrat","orquest","governed","gobernar","governar","govern agent","governing agent","agent governance","gobierno de agentes","governanca d'agents","human in the loop","humano en el bucle","huma en el bucle"],
   q:{en:"How should AI agents in HR be governed?", ca:"Com s'han de governar els agents d'IA a RH?", es:"¿Cómo se deben gobernar los agentes de IA en RR. HH.?"},
   a:{en:["With the same discipline as learning governance: which agents, which data, who decides, and where a human must approve. Every agent needs an owner, a purpose and a review date.","Platforms already orchestrate their own agents, but chaining agents from different vendors, for example flight risk to development plan to mobility option, is still open. That talent orchestrator is where governance, process design and data ethics meet.","Governance also lives in people: AI judgment and risk mitigation, human-AI mediation for the exceptions, and ethical leadership that stress-tests agents before rollout."],
      ca:["Amb la mateixa disciplina que la governança de l'aprenentatge: quins agents, quines dades, qui decideix i on ha d'aprovar una persona. Cada agent necessita un responsable, un propòsit i una data de revisió.","Les plataformes ja orquestren els seus propis agents, però encadenar agents de diferents proveïdors, per exemple del risc de fuga al pla de desenvolupament i a l'opció de mobilitat, encara és obert. Aquest orquestrador de talent és on es troben governança, disseny de processos i ètica de dades.","La governança també viu en les persones: criteri sobre la IA i mitigació de riscos, mediació humà-IA per a les excepcions i un lideratge ètic que posa a prova els agents abans de desplegar-los."],
      es:["Con la misma disciplina que el gobierno del aprendizaje: qué agentes, qué datos, quién decide y dónde debe aprobar una persona. Cada agente necesita un responsable, un propósito y una fecha de revisión.","Las plataformas ya orquestan sus propios agentes, pero encadenar agentes de distintos proveedores, por ejemplo del riesgo de fuga al plan de desarrollo y a la opción de movilidad, sigue abierto. Ese orquestador de talento es donde se juntan gobierno, diseño de procesos y ética de datos.","El gobierno también vive en las personas: criterio sobre la IA y mitigación de riesgos, mediación humano-IA para las excepciones y un liderazgo ético que pone a prueba los agentes antes de desplegarlos."]},
-  actions:[{label:"seeAgents", mode:"profile", anchor:"vision"}]},
+  actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]},
  {id:"agentimpact", d:"agents", k:["skill agent","skills agent","calibrat","calibra","rubric","rubrica","learning impact agent","impact agent","60-90","transfer"],
   q:{en:"Can AI agents prove the impact of learning?", ca:"Poden els agents d'IA demostrar l'impacte de l'aprenentatge?", es:"¿Pueden los agentes de IA demostrar el impacto del aprendizaje?"},
   a:{en:["They can close the loop that usually stays open. A calibrated skills agent measures skill level before and after each learning path with rubrics. A development and learning impact agent turns each appraisal into a plan and checks 60–90 days later whether it changed how people work.","Together they connect learning to impact and to investment decisions, instead of stopping at completions."],
      ca:["Poden tancar el cercle que normalment queda obert. Un agent de competències calibrades mesura el nivell abans i després de cada itinerari amb rúbriques. Un agent de desenvolupament i impacte converteix cada avaluació en un pla i comprova als 60–90 dies si ha canviat la manera de treballar.","Junts connecten l'aprenentatge amb l'impacte i amb les decisions d'inversió, en lloc de quedar-se en les finalitzacions."],
      es:["Pueden cerrar el ciclo que normalmente queda abierto. Un agente de skills calibradas mide el nivel antes y después de cada itinerario con rúbricas. Un agente de desarrollo e impacto convierte cada evaluación en un plan y comprueba a los 60–90 días si cambió la forma de trabajar.","Juntos conectan el aprendizaje con el impacto y con las decisiones de inversión, en lugar de quedarse en las finalizaciones."]},
-  actions:[{label:"seeAgents", mode:"profile", anchor:"vision"}]},
+  actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]},
  {id:"vision", ag:[3, 1], d:"vision", k:["vision","visio","philosophy","filosofia","believe","catalog","catalogo","cataleg","enablement","capacitacion","capacitacio","always-on","flow of work","flujo","flux","maturity","madurez","maduresa","dynamic","dinamic","l&d future","future of learning","futuro del aprendizaje"],
   q:{en:"What's your vision for learning and talent?", ca:"Quina és la teva visió de l'aprenentatge i el talent?", es:"¿Cuál es tu visión del aprendizaje y el talento?"},
   a:{en:["Learning has to move from course catalogues to capability pipelines, and from owning learning to enabling it. Work, learning and knowledge are converging on AI-native platforms, so L&D becomes a lean, dynamic enablement engine built for skills velocity, where experts, managers and teams co-create in the flow of work.", "It's where business performance and learner experience converge, and it must reach everyone, frontline first. With GenAI, the key question is twofold: what we automate with it, and what we humanise because of it."],ca:["L'aprenentatge ha de passar dels catàlegs de cursos a les pedreres de capacitats, i de posseir l'aprenentatge a habilitar-lo. Feina, aprenentatge i coneixement convergeixen en plataformes natives d'IA, i per això L&D esdevé un motor de capacitació àgil i dinàmic, preparat per a la velocitat de les competències, on experts, managers i equips cocreen en el flux de treball.", "És on convergeixen el rendiment del negoci i l'experiència de qui aprèn, i ha d'arribar a tothom, començant per la primera línia. Amb la IA generativa, la pregunta clau és doble: què automatitzem amb ella i què humanitzem gràcies a ella."],es:["El aprendizaje tiene que pasar de los catálogos de cursos a las canteras de capacidades, y de poseer el aprendizaje a habilitarlo. Trabajo, aprendizaje y conocimiento convergen en plataformas nativas de IA, así que L&D se convierte en un motor de capacitación ágil y dinámico, preparado para la velocidad de las competencias, donde expertos, managers y equipos cocrean en el flujo de trabajo.", "Es donde convergen el rendimiento del negocio y la experiencia de quien aprende, y tiene que llegar a todos, empezando por la primera línea. Con la IA generativa, la pregunta clave es doble: qué automatizamos con ella y qué humanizamos gracias a ella."]}},
@@ -1456,7 +1439,7 @@ async function showAgent(i){
   busy=true; send.disabled=true; clearFollowups();
   bubble("user",[Q.q(a[0])]);
   const t=typing(); await wait(700); t.remove();
-  bubble("assistant",[Q.val+a[1],Q.does+a[2],Q.gap+a[3],Q.sk+a[4].join(" · ")],{actions:[{label:"seeAgents", mode:"profile", anchor:"vision"}]});
+  bubble("assistant",[Q.val+a[1],Q.does+a[2],Q.gap+a[3],Q.sk+a[4].join(" · ")],{actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]});
   offerFollowups(); renderTopics();
   busy=false; ta.dispatchEvent(new Event("input"));
 }
