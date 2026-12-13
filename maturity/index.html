@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261213-1125">
+<meta name="build" content="20261213-1140">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -281,6 +281,8 @@ details.others p{margin-top:8px;color:var(--muted);font-size:15.5px}
 .nv[aria-current="page"] svg,.nv[aria-pressed="true"] svg{color:var(--signal)}
 @media (max-width:1080px){.nv span{display:none}.nv{padding:8px}}
 @media (max-width:560px){.mainnav{gap:0;margin-right:2px}.nv{padding:7px 6px}}
+.ex-link{margin:.2rem 0 .8rem}.ex-link .more-btn{font-weight:700;color:var(--signal,#0E7C6B)}
+.ex-banner{background:#e5f4e4;border:1px solid #0E7C6B33;border-radius:10px;padding:.7rem 1rem;margin:0 0 1rem;font-size:.95rem}.ex-banner a{font-weight:700;color:#0E7C6B}
 </style>
 <script>/* ---------- isolated mode (?solo): hide links to the other sections, keep links inside this one ---------- */
 (function(){
@@ -532,7 +534,7 @@ orgLens:"Organisation lens",
 startTag:"Maturity assessment",startLead:"Two lenses, scored separately: how well learning <b>runs</b>, and how well it is <b>governed</b> across the centre, regions, businesses and countries.",
 short:"Short",shortMeta:"8 questions · about 3 minutes",shortDesc:"A quick read on both lenses and where you sit on the matrix.",
 full:"Full",fullMeta:"21 questions · about 12 minutes",fullDesc:"Every dimension, with the evidence rule, your gaps and next steps.",
-start:"Start →",private:"Your answers stay in this browser.",clearPrev:"Clear previous answers",
+start:"Start →",private:"Your answers stay in this browser.",exLink:"👁 See an example report first →",exTag:"Example report.",exNote:"A fictional organisation, to show what you get. Your own answers are untouched.",exOwn:"Start your own →",clearPrev:"Clear previous answers",
 back:"← Back",shortV:"Short version",fullV:"Full version",
 unitQ:"Which part of the organisation are you assessing?",unitWhy:"Maturity varies across a federation; scoring each unit separately shows where.",
 units:["Global centre","Region","Business","Country","Whole organisation"],
@@ -575,7 +577,7 @@ orgLens:"Lente de organización",
 startTag:"Evaluación de madurez",startLead:"Dos lentes, puntuadas por separado: lo bien que <b>funciona</b> el aprendizaje y lo bien que se <b>gobierna</b> entre el centro, las regiones, los negocios y los países.",
 short:"Corta",shortMeta:"8 preguntas · unos 3 minutos",shortDesc:"Una lectura rápida de las dos lentes y de tu posición en la matriz.",
 full:"Completa",fullMeta:"21 preguntas · unos 12 minutos",fullDesc:"Todas las dimensiones, con la regla de evidencia, tus brechas y los siguientes pasos.",
-start:"Empezar →",private:"Tus respuestas se quedan en este navegador.",clearPrev:"Borrar respuestas anteriores",
+start:"Empezar →",private:"Tus respuestas se quedan en este navegador.",exLink:"👁 Mira primero un informe de ejemplo →",exTag:"Informe de ejemplo.",exNote:"Una organización ficticia, para que veas lo que obtienes. Tus respuestas no se tocan.",exOwn:"Haz el tuyo →",clearPrev:"Borrar respuestas anteriores",
 back:"← Atrás",shortV:"Versión corta",fullV:"Versión completa",
 unitQ:"¿Qué parte de la organización estás evaluando?",unitWhy:"La madurez varía dentro de una federación; puntuar cada unidad por separado muestra dónde.",
 units:["Centro global","Región","Negocio","País","Toda la organización"],
@@ -618,7 +620,7 @@ orgLens:"Lent d'organització",
 startTag:"Avaluació de maduresa",startLead:"Dues lents, puntuades per separat: com de bé <b>funciona</b> l'aprenentatge i com de bé es <b>governa</b> entre el centre, les regions, els negocis i els països.",
 short:"Curta",shortMeta:"8 preguntes · uns 3 minuts",shortDesc:"Una lectura ràpida de les dues lents i de la teva posició a la matriu.",
 full:"Completa",fullMeta:"21 preguntes · uns 12 minuts",fullDesc:"Totes les dimensions, amb la regla d'evidència, les teves bretxes i els passos següents.",
-start:"Començar →",private:"Les teves respostes es queden en aquest navegador.",clearPrev:"Esborrar les respostes anteriors",
+start:"Començar →",exLink:"👁 Mira primer un informe d'exemple →",exTag:"Informe d'exemple.",exNote:"Una organització fictícia, perquè vegis el que obtens. Les teves respostes no es toquen.",exOwn:"Fes el teu →",private:"Les teves respostes es queden en aquest navegador.",clearPrev:"Esborrar les respostes anteriors",
 back:"← Enrere",shortV:"Versió curta",fullV:"Versió completa",
 unitQ:"Quina part de l'organització estàs avaluant?",unitWhy:"La maduresa varia dins d'una federació; puntuar cada unitat per separat mostra on.",
 units:["Centre global","Regió","Negoci","País","Tota l'organització"],
@@ -1158,8 +1160,14 @@ let A="learnops"; const cfg=()=>AS[A];
 const ST={};
 function blank(){return {mode:"short",unit:null,role:null,target:4,a:{},i:0}}
 for(const k in AS){ST[k]=blank(); try{const s=JSON.parse(localStorage.getItem(AS[k].key)||"null"); if(s&&s.a) ST[k]=Object.assign(blank(),s)}catch(e){}}
-const S=()=>ST[A];
-function save(){try{localStorage.setItem(cfg().key,JSON.stringify(S()))}catch(e){}}
+/* example report: fictional answers, never saved */
+let EXV=null;
+function exState(k){const C=AS[k], st=blank(); st.mode="full"; st.target=4; if(C.agree) st.role=0; else st.unit=0;
+  const pat=[3,2,4,3,2,3,4,2,3,3,2,4,3,2,3,4,3,2,3,3,4,2,3,2,3,4];
+  C.ids("full").forEach((id,i)=>{const v=pat[i%pat.length]; st.a[id]={s:v}; if(!C.agree&&v>2) st.a[id].ev=i%5!==1});
+  return st}
+const S=()=>EXV&&EXV.k===A?EXV.s:ST[A];
+function save(){if(EXV&&EXV.k===A) return; try{localStorage.setItem(cfg().key,JSON.stringify(S()))}catch(e){}}
 const ids=()=>cfg().ids(S().mode);
 function raw(id){const a=S().a[id]; return a&&a.s?a.s:0}
 /* evidence rule: LearningOps full version only */
@@ -1218,6 +1226,7 @@ function renderStep(focus=true){
     h=`<p class="label"><span><i class="dot"></i>${t("startTag")}</span></p>
       <h1 class="aname has-share">${esc(cfg().name())}${shareBtn(A)}</h1>
       <p class="tagline big">${esc(t({learnops:"loTag",culture:"lcTag",hx:"aiTag",engagement:"esTag"}[A]))}</p>
+      <p class="ex-link"><button class="more-btn" type="button" data-act="example">${t("exLink")}</button></p>
       <p class="lead">${X("startLead")}</p>
       <div class="paths">
         <div class="path-wrap"><button class="path" type="button" data-act="short"><b>${t("short")}</b><span class="meta">${X("shortMeta")}</span><p>${X("shortDesc")}</p><span class="go">${t("start")}</span></button>${shareBtn(A+":short")}</div>
@@ -1267,6 +1276,7 @@ $("#wiz").addEventListener("click",e=>{
   const act=b.dataset.act;
   if(act==="short"||act==="full") return begin(act);
   if(act==="clear"){ST[A]=blank();save();return renderStep()}
+  if(act==="example"){EXV={k:A,s:exState(A)}; location.hash="#"+cfg().res; return}
   if(act==="back") return go(S().i-1);
   if(act==="next") return go(S().i+1);
   if(act==="more"){const m=$("#more"); m.hidden=!m.hidden; b.setAttribute("aria-expanded",String(!m.hidden)); return}
@@ -1325,7 +1335,7 @@ function renderResults(){
   const miss=all.filter(d=>!raw(d.id));
   const who=cu?(S().role!=null?" · "+c("roles")[S().role]:""):(full&&S().unit!=null?" · "+t("units")[S().unit]:"");
   const P=x&&y?C.prof(profileKey(x,y)):null;
-  let h=`<p class="label"><span><i class="dot"></i>${t("results")} · ${full?t("fullV"):t("shortV")}${esc(who)}</span></p>
+  let h=(EXV&&EXV.k===A?`<p class="ex-banner"><b>${t("exTag")}</b> ${t("exNote")} <a href="#${cfg().wiz}" data-exit-ex>${t("exOwn")}</a></p>`:"")+`<p class="label"><span><i class="dot"></i>${t("results")} · ${full?t("fullV"):t("shortV")}${esc(who)}</span></p>
     <h1 class="has-share">${esc(X("resH1"))}${shareBtn(A)}</h1>
     <p class="tagline big">${esc(t({learnops:"loTag",culture:"lcTag",hx:"aiTag",engagement:"esTag"}[A]))}</p>
     ${miss.length?`<p class="warn">${t("miss")(miss.length,all.length)} <a href="#${C.wiz}" data-resume>${t("finish")}</a>.</p>`:""}
@@ -1413,6 +1423,7 @@ function parseHash(){const h=(location.hash||"#home").slice(1);
 function setTitle(){document.title=(VIEW.view==="home"?t("title").home:VIEW.as==="culture"||VIEW.as==="engagement"?c("title")[VIEW.view]:VIEW.as==="hx"?h("title")[VIEW.view]:t("title")[VIEW.view==="wiz"?"learnops":"results"])+" — Fran Mondaca"}
 function route(){
   VIEW=parseHash(); if(VIEW.as) A=VIEW.as;
+  if(EXV&&(VIEW.view!=="res"||EXV.k!==A)) EXV=null;
   ["home","wiz","res"].forEach(k=>$("#view-"+k).hidden=k!==VIEW.view);
   document.body.classList.toggle("is-home",VIEW.view==="home");
   const nav=document.querySelector('[data-nav="home"]'); if(nav) nav.setAttribute("aria-current","page");
