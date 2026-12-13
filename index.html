@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261213-1335">
+<meta name="build" content="20261213-1430">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -198,8 +198,19 @@ body.is-profile .portrait-ask,body:not(.is-profile) .portrait-profile{opacity:0;
 .exp-label{color:var(--signal)}
 .all-topics{margin-top:6px}.all-topics summary{cursor:pointer;font:700 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px}.all-topics summary::-webkit-details-marker{display:none}.all-topics summary::before{content:"+";font-size:15px;margin-right:4px;color:var(--signal)}.all-topics[open] summary::before{content:"−"}
 .topic-qs:empty{display:none}
-.change-topic{display:none;background:none;border:0;padding:0;margin:0 0 10px;font:700 13px var(--body);color:var(--signal);cursor:pointer}
-#view-ask.started .change-topic{display:inline-block}
+#view-ask.chosen .exp,#view-ask.chosen .exp-label{display:none}#view-ask.chosen .change-topic{display:block}
+.topic-current.exp-prompt{font:500 16px/1.45 var(--body);letter-spacing:0;text-transform:none;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:4px 16px 16px 16px;padding:10px 14px;display:inline-block;margin:4px 0 2px}
+.topic-current.exp-prompt::before{content:"Fran";display:block;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.msg .actions .tell-more,.tell-more{background:var(--signal)!important;color:#fff!important;border:0!important}.tell-more::after{content:" ↓"}
+.go-row{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px;padding-top:9px;border-top:1px solid var(--rule);font-size:12.5px}
+.go-l{color:var(--muted);font-weight:600;margin-right:2px}
+.go{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font:600 12.5px var(--body);text-decoration:none;cursor:pointer;background:transparent;border:1px solid}
+.go svg{width:14px;height:14px}.go:hover{filter:brightness(.92)}
+.go-a{color:#0B6B5B;border-color:#0E7C6B}.go-p{color:#8A4521;border-color:#A8572A}.go-g{color:#3C3489;border-color:#534AB7}
+[data-theme="dark"] .go-a{color:#7fd3c0}[data-theme="dark"] .go-p{color:#e7a27a}[data-theme="dark"] .go-g{color:#b5adf2}
+.tell-more{font:700 13px var(--body);color:var(--surface);background:var(--signal);border:0;border-radius:999px;padding:6px 13px;cursor:pointer}
+.change-topic{display:none;background:none;border:0;padding:0;margin:4px 0 14px;font:700 13px var(--body);color:var(--signal);cursor:pointer}
+#view-ask.started .change-topic{display:block}
 #view-ask.started.picking .exp,#view-ask.started.picking .exp-label{display:grid}#view-ask.started.picking .exp-label{display:block}#view-ask.started.picking .change-topic{display:none}
 .sugg{margin-left:auto;margin-right:10px;font:700 12px var(--body);color:var(--signal);background:var(--signal-soft);border:0;border-radius:999px;padding:5px 11px;cursor:pointer}
 .topic-current:empty{display:none}
@@ -496,11 +507,11 @@ body.is-home .mainnav{visibility:visible}
     </form>
 
     <div class="topics" id="topics">
-      <button class="change-topic" id="change-topic" type="button" data-i18n="changeTopic">← Change topic</button>
       <p class="label exp-label" data-i18n="startHere">Choose where to start</p>
       <div class="exp" id="exp"></div>
       <p class="label topic-current" id="topic-current"></p>
       <div class="topic-qs" id="topic-qs"></div>
+      <button class="change-topic" id="change-topic" type="button" data-i18n="changeTopic">← Change topic</button>
       <details class="all-topics" id="all-topics"><summary><span data-i18n="topics">Explore by topic</span><span id="topic-count"></span></summary>
       <div class="topic-pills" id="topic-pills" role="group" aria-label="Topics"></div></details>
     </div>
@@ -941,7 +952,7 @@ const UI = {
      promise:"Ask me anything about my professional experience. <b>Every answer comes from my real experience.</b>",
      placeholder:"Ask me anything about my work…", hint:"Press Enter to send", left:n=>n+" characters left",
      send:"Send", question:"Your question", you:"You", typing:"Fran is typing",
-     chips:{intro:"Introduction",path:"My journey",looking:"What I'm looking for",contact:"Contact"}, topics:"All topics",startHere:"Choose where to start",changeTopic:"← Change topic",tryQ:"Try: ",useSugg:"Tab ↹ or tap to ask", seePath:"See my full path →",
+     chips:{intro:"Introduction",path:"My journey",looking:"What I'm looking for",contact:"Contact"}, topics:"All topics",startHere:"Choose where to start",changeTopic:"← Change topic",tellMore:"Tell me more",tellMoreQ:"Tell me more",tryQ:"Try: ",useSugg:"Tab ↹ or tap to ask", seePath:"See my full path →",
      ask:"Ask me", profile:"Profile", linkCopied:"Link copied", copyLink:"Copy link", copy:"© 2026 Fran Mondaca · All rights reserved. Content and design may not be reproduced without permission.", homeTag:"Interactive profile", homeLead:"Choose how you'd like to get to know me.", homeAskD:"Pick a question, get a straight answer. Quick and conversational.", homeAskM:(q,t)=>t+" topics →", homeProfT:"Read profile", homeProfD:"Career, results and PhD research, all on one page.", homeProfM:"About 2 minutes →", light:"☀ Light", dark:"☾ Dark", themeLabel:"Toggle light or dark mode", langLabel:"Language",
      fallback:["I don't have a prepared answer for that one yet, and I'd rather not guess.","Try one of these questions, or ask me directly."],
      openProfile:"Open full profile →", tryMaturity:"Try the Learning Ops&Gov maturity assessment →", tryPartners:"Try the Learning Partnership Landscape →", openAssess:"Open the assessments →", openPlaybooks:"Open the playbooks →", tryCulture:"Try Corporate Learning Culture →", tryCoIntel:"Try Co-Intelligence AI Decision Making →", openHF:"Open Human First →", openAIera:"Open Change in the AI era →", openSC:"Open Strategy to Capability →", openResearch:"Open the Lab →", navAssess:"Assessments", seeStory:"Read the full story →", seeAgents:"See the AI agents →", visitStudio:"Visit the Learning Studio →", seeStudio:"Read the full story →", agentHint:"AI agents that could help here:", emailMe:"Email me →", mailSubject:"Hello Fran, from your profile site", mailBody:"Hi Fran,\n\n", readPost:"Read the LinkedIn post →", playGame:"Play the game →", email:"Email"},
@@ -952,7 +963,7 @@ const UI = {
      promise:"Pregunta'm el que vulguis sobre la meva experiència professional. <b>Cada resposta surt de la meva experiència real.</b>",
      placeholder:"Pregunta'm el que vulguis sobre la meva feina…", hint:"Prem Retorn per enviar", left:n=>"Queden "+n+" caràcters",
      send:"Envia", question:"La teva pregunta", you:"Tu", typing:"En Fran està escrivint",
-     chips:{intro:"Presentació",path:"El meu camí",looking:"Què busco",contact:"Contacte"}, topics:"Tots els temes",startHere:"Tria per on començar",changeTopic:"← Canvia de tema",tryQ:"Prova: ",useSugg:"Tab ↹ o toca per preguntar", seePath:"Mira tot el meu camí →",
+     chips:{intro:"Presentació",path:"El meu camí",looking:"Què busco",contact:"Contacte"}, topics:"Tots els temes",startHere:"Tria per on començar",changeTopic:"← Canvia de tema",tellMore:"Explica'm més",tellMoreQ:"Explica'm més",tryQ:"Prova: ",useSugg:"Tab ↹ o toca per preguntar", seePath:"Mira tot el meu camí →",
      ask:"Pregunta'm", profile:"Perfil", linkCopied:"Enllaç copiat", copyLink:"Copia l'enllaç", copy:"© 2026 Fran Mondaca · Tots els drets reservats. No es permet reproduir el contingut ni el disseny sense permís.", homeTag:"Perfil interactiu", homeLead:"Tria com vols conèixer-me.", homeAskD:"Tria una pregunta i rep una resposta directa. Ràpid i conversacional.", homeAskM:(q,t)=>t+" temes →", homeProfT:"Llegeix el perfil", homeProfD:"Trajectòria, resultats i recerca doctoral, tot en una pàgina.", homeProfM:"Uns 2 minuts →", light:"☀ Clar", dark:"☾ Fosc", themeLabel:"Canvia entre mode clar i fosc", langLabel:"Idioma",
      fallback:["Encara no tinc una resposta preparada per a això, i prefereixo no endevinar.","Prova amb una d'aquestes preguntes o pregunta'm directament."],
      openProfile:"Obre el perfil complet →", tryMaturity:"Prova l'avaluació de maduresa Learning Ops&Gov →", tryPartners:"Prova el Learning Partnership Landscape →", openAssess:"Obre les avaluacions →", openPlaybooks:"Obre els playbooks →", tryCulture:"Prova Cultura corporativa d'aprenentatge →", tryCoIntel:"Prova Co-Intelligence AI Decision Making →", openHF:"Obre Human First →", openAIera:"Obre Change in the AI era →", openSC:"Obre Strategy to Capability →", openResearch:"Obre el Lab →", navAssess:"Avaluacions", seeStory:"Llegeix la història completa →", seeAgents:"Mira els agents d'IA →", visitStudio:"Visita el Learning Studio →", seeStudio:"Llegeix la història completa →", agentHint:"Agents d'IA que hi poden ajudar:", emailMe:"Envia'm un correu →", mailSubject:"Hola Fran, des del teu perfil web", mailBody:"Hola Fran,\n\n", readPost:"Llegeix el post a LinkedIn →", playGame:"Juga-hi →", email:"Correu"},
@@ -963,7 +974,7 @@ const UI = {
      promise:"Pregúntame lo que quieras sobre mi experiencia profesional. <b>Cada respuesta sale de mi experiencia real.</b>",
      placeholder:"Pregúntame lo que quieras sobre mi trabajo…", hint:"Pulsa Intro para enviar", left:n=>"Quedan "+n+" caracteres",
      send:"Enviar", question:"Tu pregunta", you:"Tú", typing:"Fran está escribiendo",
-     chips:{intro:"Presentación",path:"Mi camino",looking:"Qué busco",contact:"Contacto"}, topics:"Todos los temas",startHere:"Elige por dónde empezar",changeTopic:"← Cambiar de tema",tryQ:"Prueba: ",useSugg:"Tab ↹ o toca para preguntar", seePath:"Ver todo mi camino →",
+     chips:{intro:"Presentación",path:"Mi camino",looking:"Qué busco",contact:"Contacto"}, topics:"Todos los temas",startHere:"Elige por dónde empezar",changeTopic:"← Cambiar de tema",tellMore:"Cuéntame más",tellMoreQ:"Cuéntame más",tryQ:"Prueba: ",useSugg:"Tab ↹ o toca para preguntar", seePath:"Ver todo mi camino →",
      ask:"Pregúntame", profile:"Perfil", linkCopied:"Enlace copiado", copyLink:"Copiar enlace", copy:"© 2026 Fran Mondaca · Todos los derechos reservados. No se permite reproducir el contenido ni el diseño sin permiso.", homeTag:"Perfil interactivo", homeLead:"Elige cómo quieres conocerme.", homeAskD:"Elige una pregunta y recibe una respuesta directa. Rápido y conversacional.", homeAskM:(q,t)=>t+" temas →", homeProfT:"Lee el perfil", homeProfD:"Trayectoria, resultados e investigación doctoral, todo en una página.", homeProfM:"Unos 2 minutos →", light:"☀ Claro", dark:"☾ Oscuro", themeLabel:"Cambiar entre modo claro y oscuro", langLabel:"Idioma",
      fallback:["Todavía no tengo una respuesta preparada para eso, y prefiero no adivinar.","Prueba con una de estas preguntas o pregúntame directamente."],
      openProfile:"Abrir el perfil completo →", tryMaturity:"Prueba la evaluación de madurez Learning Ops&Gov →", tryPartners:"Prueba el Learning Partnership Landscape →", openAssess:"Abrir las evaluaciones →", openPlaybooks:"Abrir los playbooks →", tryCulture:"Prueba Cultura corporativa de aprendizaje →", tryCoIntel:"Prueba Co-Intelligence AI Decision Making →", openHF:"Abrir Human First →", openAIera:"Abrir Change in the AI era →", openSC:"Abrir Strategy to Capability →", openResearch:"Abrir el Lab →", navAssess:"Evaluaciones", seeStory:"Leer la historia completa →", seeAgents:"Ver los agentes de IA →", visitStudio:"Visita el Learning Studio →", seeStudio:"Leer la historia completa →", agentHint:"Agentes de IA que pueden ayudar aquí:", emailMe:"Escríbeme un email →", mailSubject:"Hola Fran, desde tu perfil web", mailBody:"Hola Fran,\n\n", readPost:"Leer el post en LinkedIn →", playGame:"Jugar →", email:"Email"}
@@ -1387,6 +1398,51 @@ const QA = [
      es:["Son diagnósticos prácticos, no instrumentos psicométricos validados. Cada uno es una síntesis propia de investigación y marcos públicos, y las fuentes se citan en la página.","Tus respuestas se quedan en tu navegador: no se me envía nada ni se guarda en ningún otro sitio. Las herramientas son gratuitas y, si quieres usar una en toda una organización, lo hablamos encantado."]},
   actions:[{label:"openAssess", href:"maturity/?lang={lang}"},{label:"emailMe", fn:"mail"}]}
 ];
+/* two-layer answers: short answer + "Tell me more" */
+const QA_SHORT={"governance": {"sq": {"en": "What does good governance look like?", "es": "¿Cómo es una buena gobernanza?", "ca": "Com és una bona governança?"}, "a": {"en": ["Run learning like a business. Govern it like a network.", "That means clear decision rights, simple standards and one escalation path, so businesses and markets decide well without sending everything to the centre."], "es": ["Gestiona el aprendizaje como un negocio. Gobiérnalo como una red.", "Eso significa derechos de decisión claros, estándares sencillos y una sola vía de escalado, para que negocios y mercados decidan bien sin que todo pase por el centro."], "ca": ["Gestiona l'aprenentatge com un negoci. Governa'l com una xarxa.", "Això vol dir drets de decisió clars, estàndards senzills i una sola via d'escalat, perquè negocis i mercats decideixin bé sense que tot passi pel centre."]}, "more": {"en": ["I turn it into practical ways of working: who decides what, in which body, against which criteria and with what evidence. At Mölnlycke that meant a Learning Council at the heart, a Learning Steering Committee for executive decisions and Advisory Boards by business line, with senior sponsorship and a technology roadmap owned jointly by the business and IT.", "The same discipline now applies to AI: which agents, which data, and who governs them. Governance decides; learning operations make those decisions run every day."], "es": ["Lo convierto en formas de trabajar prácticas: quién decide qué, en qué órgano, con qué criterios y con qué evidencia. En Mölnlycke fue un Learning Council como corazón, un Learning Steering Committee para las decisiones ejecutivas y Advisory Boards por línea de negocio, con patrocinio senior y una hoja de ruta tecnológica compartida entre el negocio e IT.", "La misma disciplina se aplica ahora a la IA: qué agentes, qué datos y quién los gobierna. La gobernanza decide; las operaciones de aprendizaje hacen que esas decisiones funcionen cada día."], "ca": ["Ho converteixo en maneres de treballar pràctiques: qui decideix què, en quin òrgan, amb quins criteris i amb quina evidència. A Mölnlycke va ser un Learning Council com a cor, un Learning Steering Committee per a les decisions executives i Advisory Boards per línia de negoci, amb patrocini sènior i un full de ruta tecnològic compartit entre el negoci i IT.", "La mateixa disciplina s'aplica ara a la IA: quins agents, quines dades i qui els governa. La governança decideix; les operacions d'aprenentatge fan que aquestes decisions funcionin cada dia."]}}, "gov-bodies": {"sq": {"en": "Which bodies do you set up?", "es": "¿Qué órganos pones en marcha?", "ca": "Quins òrgans poses en marxa?"}, "a": {"en": ["Three bodies, designed after a maturity diagnosis. The Learning Council is the heart and sets the learning strategy; the Learning Steering Committee sits above it for investment and direction.", "Advisory Boards, one per business line, advise but never decide above the Council. An operational forum makes it all run week to week."], "es": ["Tres órganos, diseñados después de un diagnóstico de madurez. El Learning Council es el corazón y define la estrategia de aprendizaje; el Learning Steering Committee está por encima para la inversión y la dirección.", "Los Advisory Boards, uno por línea de negocio, asesoran pero nunca deciden por encima del Council. Un foro operativo hace que todo funcione semana a semana."], "ca": ["Tres òrgans, dissenyats després d'un diagnòstic de maduresa. El Learning Council és el cor i defineix l'estratègia d'aprenentatge; el Learning Steering Committee és per sobre per a la inversió i la direcció.", "Els Advisory Boards, un per línia de negoci, assessoren però no decideixen mai per sobre del Council. Un fòrum operatiu fa que tot funcioni setmana a setmana."]}, "more": {"en": ["The Council decides how we operate and deliver, guidance on talent development, and which learning paths, assessments, certifications and journeys we offer. The Steering Committee covers strategic direction, investment priorities, performance against SLAs and KPIs, and where to innovate.", "It isn't a fixed pyramid. A smaller or less mature organisation may need only a Learning Council with Advisory Boards; a larger or more regulated one adds a Steering Committee. What matters is that each decision has one home."], "es": ["El Council decide cómo operamos y entregamos, la orientación sobre el desarrollo del talento y qué itinerarios, evaluaciones, certificaciones y journeys ofrecemos. El Steering Committee cubre la dirección estratégica, las prioridades de inversión, el desempeño frente a SLAs y KPIs, y dónde innovar.", "No es una pirámide fija. Una organización más pequeña o menos madura puede necesitar solo un Learning Council con Advisory Boards; una más grande o más regulada añade un Steering Committee. Lo importante es que cada decisión tenga un solo hogar."], "ca": ["El Council decideix com operem i lliurem, l'orientació sobre el desenvolupament del talent i quins itineraris, avaluacions, certificacions i journeys oferim. El Steering Committee cobreix la direcció estratègica, les prioritats d'inversió, l'acompliment davant d'SLA i KPI, i on innovar.", "No és una piràmide fixa. Una organització més petita o menys madura pot necessitar només un Learning Council amb Advisory Boards; una de més gran o més regulada hi afegeix un Steering Committee. El que importa és que cada decisió tingui una sola llar."]}}, "gov-start": {"sq": {"en": "How would you start?", "es": "¿Cómo empezarías?", "ca": "Com començaries?"}, "a": {"en": ["Diagnosis first, then a pilot, then scale. In the first 90 days I map providers, owners, processes, technology and spend, and agree a decision-rights map, partner tiers and spend categories.", "From month 3, one function pilots the new rules; from month 6, the model scales and the first quarterly operating review takes place."], "es": ["Primero el diagnóstico, después un piloto y después escalar. En los primeros 90 días mapeo proveedores, responsables, procesos, tecnología y gasto, y acuerdo un mapa de derechos de decisión, los niveles de partners y las categorías de gasto.", "Desde el mes 3, una función pilota las nuevas reglas; desde el mes 6, el modelo se extiende y se celebra la primera revisión operativa trimestral."], "ca": ["Primer el diagnòstic, després un pilot i després escalar. Els primers 90 dies mapejo proveïdors, responsables, processos, tecnologia i despesa, i acordo un mapa de drets de decisió, els nivells de partners i les categories de despesa.", "Des del mes 3, una funció pilota les noves regles; des del mes 6, el model s'estén i es fa la primera revisió operativa trimestral."]}, "more": {"en": ["The deep dive covers two or three large markets, and the spend categories are agreed with Finance. The pilot function runs through the front door, functional approval and the indicator set.", "Between months 6 and 12, corporate guidance on learning partners is published and the first annual review of total spend takes place. Change management runs through all of it: each layer co-designs the rules that apply to it."], "es": ["El análisis a fondo cubre dos o tres mercados grandes, y las categorías de gasto se acuerdan con Finanzas. La función piloto pasa por la puerta de entrada, la aprobación funcional y el conjunto de indicadores.", "Entre los meses 6 y 12 se publica la guía corporativa sobre partners de aprendizaje y se hace la primera revisión anual del gasto total. La gestión del cambio lo atraviesa todo: cada capa codiseña las reglas que le aplican."], "ca": ["L'anàlisi a fons cobreix dos o tres mercats grans, i les categories de despesa s'acorden amb Finances. La funció pilot passa per la porta d'entrada, l'aprovació funcional i el conjunt d'indicadors.", "Entre els mesos 6 i 12 es publica la guia corporativa sobre partners d'aprenentatge i es fa la primera revisió anual de la despesa total. La gestió del canvi ho travessa tot: cada capa codissenya les regles que li apliquen."]}}, "mat-levels": {"a": {"en": ["Reactive, Organised, Aligned, Data-led and Adaptive. Each level describes how demand arrives, how decisions are made, how spend is seen and how value is shown.", "You move one level at a time, because each one rests on the one before."], "es": ["Reactive, Organised, Aligned, Data-led y Adaptive. Cada nivel describe cómo llega la demanda, cómo se decide, cómo se ve el gasto y cómo se demuestra el valor.", "Se avanza de nivel en nivel, porque cada uno se apoya en el anterior."], "ca": ["Reactive, Organised, Aligned, Data-led i Adaptive. Cada nivell descriu com arriba la demanda, com es decideix, com es veu la despesa i com es demostra el valor.", "S'avança de nivell en nivell, perquè cadascun es recolza en l'anterior."]}, "moreAll": 1}, "sp-handle": {"a": {"en": ["In five steps: a deep dive in two or three large markets, global spend categories agreed with Finance, functional approval and cost ownership, partner rules, and an annual review of total spend.", "The deep dive tests a hypothesis I'd expect to hold in most large organisations: hundreds of vendors, a long tail of single-use ones, and spend booked in the wrong place."], "es": ["En cinco pasos: un análisis a fondo en dos o tres mercados grandes, categorías globales de gasto acordadas con Finanzas, aprobación funcional y propiedad del coste, reglas para partners y una revisión anual del gasto total.", "El análisis a fondo pone a prueba una hipótesis que espero que se cumpla en la mayoría de grandes organizaciones: cientos de proveedores, una larga cola de un solo uso y gasto registrado donde no toca."], "ca": ["En cinc passos: una anàlisi a fons en dos o tres mercats grans, categories globals de despesa acordades amb Finances, aprovació funcional i propietat del cost, regles per a partners i una revisió anual de la despesa total.", "L'anàlisi a fons posa a prova una hipòtesi que espero que es compleixi a la majoria de grans organitzacions: centenars de proveïdors, una llarga cua d'un sol ús i despesa registrada on no toca."]}, "sq": {"en": "How do you control spend?", "es": "¿Cómo controlas el gasto?", "ca": "Com controles la despesa?"}, "moreFrom": [1, 6]}, "path": {"split": 1}, "latam": {"split": 1}, "agents": {"split": 1, "sq": {"en": "Which AI agents add value?", "es": "¿Qué agentes de IA aportan valor?", "ca": "Quins agents d'IA aporten valor?"}}, "controltower": {"split": 1}, "superworker": {"split": 1, "sq": {"en": "What is the superworker era?", "es": "¿Qué es la era del superworker?", "ca": "Què és l'era del superworker?"}}, "pathways": {"split": 1}, "leaders": {"split": 1}, "talent": {"split": 1}, "gov-federated": {"split": 1}, "gov-ownrules": {"split": 1}, "ops-reach": {"split": 1}, "learnops": {"split": 1}, "kpi-define": {"split": 1}, "change": {"split": 1}, "aiops-start": {"split": 2}, "aiops-roadmap": {"split": 1}, "research": {"split": 1}, "gameoflife": {"split": 1}, "assess-learnops": {"split": 1, "sq": {"en": "What does Learning Ops&Gov measure?", "es": "¿Qué mide Learning Ops&Gov?", "ca": "Què mesura Learning Ops&Gov?"}}, "assess-cointel": {"split": 1}, "pb-umbrella": {"split": 1}, "pb-aiera": {"split": 1}, "pb-s2c": {"split": 1}, "aiops-see": {"split": 3, "sq": {"en": "AI in learning operations?", "es": "¿IA en las operaciones de aprendizaje?", "ca": "IA en les operacions d'aprenentatge?"}}, "ops-philosophy": {"pick": [[0, 2], [1]], "sq": {"en": "Your philosophy for learning?", "es": "¿Tu filosofía del aprendizaje?", "ca": "La teva filosofia de l'aprenentatge?"}}, "gov-decide3": {"moreAll": 1, "a": {"en": ["The Steering Committee decides direction and investment; the Learning Council decides the approach to learning strategy; Advisory Boards recommend which capabilities to build; the operational forum executes.", "Decisions flow both ways: direction top-down, needs and evidence bottom-up."], "es": ["El Steering Committee decide la dirección y la inversión; el Learning Council, el enfoque de la estrategia de aprendizaje; los Advisory Boards recomiendan qué capacidades construir; el foro operativo ejecuta.", "Las decisiones fluyen en los dos sentidos: la dirección de arriba abajo, y las necesidades y la evidencia de abajo arriba."], "ca": ["El Steering Committee decideix la direcció i la inversió; el Learning Council, l'enfocament de l'estratègia d'aprenentatge; els Advisory Boards recomanen quines capacitats construir; el fòrum operatiu executa.", "Les decisions flueixen en tots dos sentits: la direcció de dalt a baix, i les necessitats i l'evidència de baix a dalt."]}}, "ops-profiles": {"moreAll": 1, "a": {"en": ["Business partner is the target: high impact, run at scale. Efficient order desk delivers well but doesn't change results; Craft studio has strong programmes that can't scale; Cost at risk is low on both, and usually the first budget cut."], "es": ["Business partner es el objetivo: alto impacto y a escala. Efficient order desk entrega bien pero no cambia los resultados; Craft studio tiene programas sólidos que no escalan; Cost at risk está bajo en los dos, y suele ser el primer presupuesto que se recorta."], "ca": ["Business partner és l'objectiu: impacte alt i a escala. Efficient order desk lliura bé però no canvia els resultats; Craft studio té programes sòlids que no escalen; Cost at risk és baix en tots dos, i sol ser el primer pressupost que es retalla."]}}, "scale": {"sq": {"en": "What's your leadership scale?", "es": "¿Qué alcance tiene tu liderazgo?", "ca": "Quin abast té el teu lideratge?"}}, "ops-value": {"sq": {"en": "What does value creation mean?", "es": "¿Qué es crear valor?", "ca": "Què és crear valor?"}}, "mat-aligned": {"sq": {"en": "From Organised to Aligned?", "es": "¿De Organised a Aligned?", "ca": "D'Organised a Aligned?"}}, "kpi-core": {"sq": {"en": "Which indicators matter?", "es": "¿Qué indicadores importan?", "ca": "Quins indicadors importen?"}}, "tools": {"sq": {"en": "What tools have you built?", "es": "¿Qué herramientas has creado?", "ca": "Quines eines has creat?"}}, "vision": {"sq": {"en": "What's your vision?", "es": "¿Cuál es tu visión?", "ca": "Quina és la teva visió?"}}, "academic": {"sq": {"en": "Your university experience?", "es": "¿Tu experiencia universitaria?", "ca": "La teva experiència universitària?"}}, "mat-what": {"sq": {"en": "What is the maturity model?", "es": "¿Qué es el modelo de madurez?", "ca": "Què és el model de maduresa?"}}, "ai": {"split": 1}};
+QA.forEach(x=>{let o=QA_SHORT[x.id]; const wc=x.a.en.join(' ').split(/\s+/).length; if(!o&&x.a.en.length>1&&wc>78&&x.a.en[0].split(/\s+/).length>=20) o={split:1}; if(!o) return; const full=x.a;
+  if(o.split){x.more={}; x.a={}; for(const L in full){x.a[L]=full[L].slice(0,o.split); x.more[L]=full[L].slice(o.split)}}
+  if(o.pick){x.more={}; x.a={}; for(const L in full){x.a[L]=o.pick[0].map(k=>full[L][k]); x.more[L]=o.pick[1].map(k=>full[L][k])}}
+  if(o.a){ if(o.moreAll) x.more=full; else if(o.moreFrom){x.more={}; for(const L in full) x.more[L]=full[L].slice(o.moreFrom[0],o.moreFrom[1])} x.a=o.a }
+  if(o.more) x.more=o.more; if(o.sq) x.sq=o.sq;});
+
+/* "Go further": up to two tiny links per answer (assessment > playbook > agent) */
+const GO={A_LO:["a","Learning Ops&Gov","maturity/?lang={lang}#learnops"],A_PL:["a","Partner Landscape","maturity/partners/?lang={lang}"],A_CI:["a","Co-Intelligence","maturity/?lang={lang}#hx"],A_LC:["a","Learning Culture","maturity/?lang={lang}#culture"],A_EG:["a","Engagement","maturity/?lang={lang}#engagement"],
+ P_NI:["p","LearningOps","playbooks/?lang={lang}#need-to-impact"],P_OF:["p","Operational Forum","playbooks/?lang={lang}#operational-forum"],P_SG:["p","Supplier Governance","playbooks/?lang={lang}#supplier-governance"],P_CL:["p","Content Lifecycle","playbooks/?lang={lang}#content-lifecycle"],P_AI:["p","Change in the AI era","playbooks/?lang={lang}#ai-era"],P_HF:["p","Human First","playbooks/?lang={lang}#human-first"],P_SC:["p","Strategy to Capability","playbooks/?lang={lang}#strategy-to-capability"],P_ALL:["p","All playbooks","playbooks/?lang={lang}"]};
+const GO_ACT={tryMaturity:"A_LO",tryPartners:"A_PL",tryCoIntel:"A_CI",tryCulture:"A_LC",openHF:"P_HF",openAIera:"P_AI",openSC:"P_SC"};
+const GO_DIM={gov:["A_LO","P_OF"],ops:["A_LO","P_NI"],maturity:["A_LO","P_NI"],kpis:["A_LO","P_OF"],spend:["A_PL","P_SG"],ai:["A_CI","P_AI"],org:["A_LC","P_HF"],lead:["A_LC","P_HF"],vision:["A_EG","P_AI"]};
+const GO_TYPE={a:{en:"Assess",es:"Evalúa",ca:"Avalua"},p:{en:"Playbook",es:"Playbook",ca:"Playbook"},g:{en:"Agent",es:"Agente",ca:"Agent"}};
+const GO_LBL={en:"Go further",es:"Para ir más allá",ca:"Per anar més enllà"};
+QA.forEach(x=>{
+  const keys=[], acts=[];
+  (x.actions||[]).forEach(a=>{
+    if(GO_ACT[a.label]) keys.push(GO_ACT[a.label]);
+    else if(a.label==="openAssess") keys.push((GO_DIM[x.d]||["A_LO"])[0]);
+    else if(a.label==="openPlaybooks"){keys.push(/need-to-impact/.test(a.href)?"P_NI":(GO_DIM[x.d]||[])[1]||"P_ALL")}
+    else if(a.label==="seeAgents"){}
+    else acts.push(a)});
+  (GO_DIM[x.d]||[]).forEach(k=>keys.push(k));
+  const out=[], typ=new Set();
+  keys.forEach(k=>{const g=GO[k]; if(g&&!typ.has(g[0])&&out.length<2){typ.add(g[0]); out.push({t:g[0],n:g[1],href:g[2]})}});
+  if(out.length<2&&x.ag&&x.ag.length&&!typ.has("g")) out.push({t:"g",ag:x.ag[0]});
+  if(out.length<2&&!x.ag&&(x.actions||[]).some(a=>a.label==="seeAgents")) out.push({t:"g",lab:true});
+  x.go=out; x.actions=acts;
+});
+const GO_SVG={a:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',p:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',g:'<rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01"/>'};
+function goRow(x){
+  if(!x.go||!x.go.length) return null; const r=el("div","go-row"); r.appendChild(el("span","go-l",GO_LBL[lang]));
+  x.go.forEach(g=>{
+    const name=g.t==="g"?(g.lab?(lang==="en"?"See the agents":lang==="es"?"Ver los agentes":"Veure els agents"):AGENTS[g.ag][lang][0]):g.n;
+    const n=g.t==="g"&&!g.lab?el("button","go go-"+g.t):el("a","go go-"+g.t);
+    n.innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GO_SVG[g.t]}</svg>`;
+    n.appendChild(document.createTextNode(GO_TYPE[g.t][lang]+" · "+name));
+    if(n.tagName==="BUTTON"){n.type="button"; n.onclick=()=>showAgent(g.ag)} else n.href=(g.lab?"research/?lang={lang}#agents":g.href).replace("{lang}",lang);
+    r.appendChild(n)});
+  return r;
+}
+const qL=x=>x.sq&&x.sq[lang]?x.sq[lang]:x.q[lang];
+const EXP_PROMPT={"who": {"en": "What would you like to know about me?", "es": "¿Qué te gustaría saber sobre mí?", "ca": "Què t'agradaria saber sobre mi?"}, "gov": {"en": "What would you like to know about learning governance?", "es": "¿Qué te gustaría saber sobre la gobernanza del aprendizaje?", "ca": "Què t'agradaria saber sobre la governança de l'aprenentatge?"}, "ai": {"en": "What would you like to know about AI in talent and learning?", "es": "¿Qué te gustaría saber sobre la IA en el talento y el aprendizaje?", "ca": "Què t'agradaria saber sobre la IA en el talent i l'aprenentatge?"}, "lead": {"en": "What would you like to know about leadership and change?", "es": "¿Qué te gustaría saber sobre el liderazgo y el cambio?", "ca": "Què t'agradaria saber sobre el lideratge i el canvi?"}, "ops": {"en": "What would you like to know about learning operations?", "es": "¿Qué te gustaría saber sobre las operaciones de aprendizaje?", "ca": "Què t'agradaria saber sobre les operacions d'aprenentatge?"}, "maturity": {"en": "What would you like to know about Learning Operations Maturity?", "es": "¿Qué te gustaría saber sobre Learning Operations Maturity?", "ca": "Què t'agradaria saber sobre Learning Operations Maturity?"}, "spend": {"en": "What would you like to know about learning spend and partners?", "es": "¿Qué te gustaría saber sobre el gasto en formación y los partners?", "ca": "Què t'agradaria saber sobre la despesa en formació i els partners?"}, "kpis": {"en": "What would you like to know about indicators and the operating review?", "es": "¿Qué te gustaría saber sobre los indicadores y la revisión operativa?", "ca": "Què t'agradaria saber sobre els indicadors i la revisió operativa?"}, "tools": {"en": "What would you like to know about my assessments and playbooks?", "es": "¿Qué te gustaría saber sobre mis evaluaciones y playbooks?", "ca": "Què t'agradaria saber sobre les meves avaluacions i playbooks?"}, "vision": {"en": "What would you like to know about my vision?", "es": "¿Qué te gustaría saber sobre mi visión?", "ca": "Què t'agradaria saber sobre la meva visió?"}, "research": {"en": "What would you like to know about my research and teaching?", "es": "¿Qué te gustaría saber sobre mi investigación y docencia?", "ca": "Què t'agradaria saber sobre la meva recerca i docència?"}, "beyond": {"en": "What would you like to know about me beyond the CV?", "es": "¿Qué te gustaría saber sobre mí más allá del CV?", "ca": "Què t'agradaria saber sobre mi més enllà del CV?"}};
+
 
 
 /* email: opens the visitor's own mail app; the address is never shown on the page */
@@ -1448,7 +1504,7 @@ function applyLang(){
   {const np=document.getElementById("nav-play"); if(np){np.href="playbooks/?lang="+lang}}
   {const nr=document.getElementById("nav-research"); if(nr){nr.href="research/?lang="+lang}}
   document.querySelectorAll("[data-chip]").forEach(n=>{n.querySelector("span").textContent=t.chips[n.dataset.chip]});
-  ta.placeholder=sugg?t.tryQ+sugg.q[lang]:t.placeholder; {const sb=$("#sugg"); if(sb) sb.textContent=t.useSugg} send.setAttribute("aria-label",t.send); $("#q-label").textContent=t.question;
+  ta.placeholder=sugg?t.tryQ+qL(sugg):t.placeholder; {const sb=$("#sugg"); if(sb) sb.textContent=t.useSugg} send.setAttribute("aria-label",t.send); $("#q-label").textContent=t.question;
   document.querySelectorAll("[data-lang-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.langBtn===lang)));
   document.querySelectorAll(".l-block").forEach(b=>b.hidden=b.dataset.l!==lang);
   $("#lang-group").setAttribute("aria-label",t.langLabel); tb.setAttribute("aria-label",t.themeLabel);
@@ -1489,13 +1545,10 @@ const EXP_WELCOME={"who": {"en": "Happy to introduce myself. Start with whatever
 let curExp=null, nAns=0, sugg=null;
 function startExp(id){
   if(busy) return; const e=EXP.find(x=>x.id===id); if(!e) return;
-  curExp=id; nAns=0; activeExp=null; openDim=null; setSugg(null);
-  viewAsk.classList.add("started"); viewAsk.classList.remove("picking"); clearFollowups();
+  curExp=id; nAns=0; activeExp=id; openDim=null; setSugg(null); clearFollowups();
+  viewAsk.classList.add("chosen"); viewAsk.classList.remove("picking");
   const first=QA.find(x=>x.id===e.qs[0]); if(first) lastDim=first.d;
-  bubble("assistant",[EXP_WELCOME[id][lang]]);
-  const d=el("div","shortcuts"); d.style.marginTop="0";
-  e.qs.map(q=>QA.find(x=>x.id===q)).filter(x=>x&&!asked.has(x.id)).slice(0,3).forEach(x=>{const b=el("button","chip",x.q[lang]); b.type="button"; b.onclick=()=>{d.remove(); ask(x.q[lang],x)}; d.appendChild(b)});
-  thread.appendChild(d); renderTopics();
+  renderTopics(); const f=$("#composer")||ta; if(f.scrollIntoView) f.scrollIntoView({behavior:reduce.matches?"auto":"smooth",block:"center"}); setTimeout(()=>ta.focus({preventScroll:true}),300);
 }
 function nextFor(n){
   const out=[], add=x=>{if(x&&!asked.has(x.id)&&x.id!=="contact"&&!out.includes(x)&&out.length<n) out.push(x)};
@@ -1506,14 +1559,14 @@ function nextFor(n){
 }
 function setSugg(q){
   sugg=q||null; const sb=$("#sugg");
-  ta.placeholder=sugg?T().tryQ+sugg.q[lang]:T().placeholder;
+  ta.placeholder=sugg?T().tryQ+qL(sugg):T().placeholder;
   if(sb){sb.hidden=!sugg; sb.textContent=T().useSugg}
 }
 function offerFollowups(){
   nAns++; if(nAns>=2){const n=nextFor(1); setSugg(n[0]); return}
   setSugg(null); const s=nextFor(2); if(!s.length) return;
   const d=el("div","shortcuts"); d.style.marginTop="0";
-  s.forEach(x=>{const b=el("button","chip",x.q[lang]); b.type="button"; b.dataset.q=x.id; b.onclick=()=>{d.remove(); ask(x.q[lang],x)}; d.appendChild(b)});
+  s.forEach(x=>{const b=el("button","chip",qL(x)); b.type="button"; b.dataset.q=x.id; b.onclick=()=>{d.remove(); ask(qL(x),x)}; d.appendChild(b)});
   thread.appendChild(d);
 }
 /* topics */
@@ -1542,10 +1595,10 @@ function renderTopics(){
   DIMS.forEach(dm=>{const b=el("button","topic",dm.l[lang]); b.type="button"; b.setAttribute("aria-pressed",String(openDim===dm.id));
     b.onclick=()=>{openDim=dm.id; activeExp=null; renderTopics()}; pills.appendChild(b)});
   const dim=DIMS.find(d=>d.id===openDim), ex=EXP.find(e=>e.id===activeExp);
-  $("#topic-current").textContent=ex?ex.l[lang]:dim?dim.l[lang]:"";
+  const tc_=$("#topic-current"); tc_.textContent=ex?EXP_PROMPT[ex.id][lang]:dim?dim.l[lang]:""; tc_.classList.toggle("exp-prompt",!!ex);
   qs.innerHTML="";
-  (ex?ex.qs.map(id=>QA.find(x=>x.id===id)).filter(Boolean):QA.filter(x=>x.d===openDim)).forEach(x=>{const b=el("button","chip"+(asked.has(x.id)?" done":""),x.q[lang]); b.type="button";
-    b.dataset.q=x.id; b.onclick=()=>ask(x.q[lang],x); qs.appendChild(b)});
+  (ex?ex.qs.map(id=>QA.find(x=>x.id===id)).filter(x=>x&&!asked.has(x.id)).slice(0,3):QA.filter(x=>x.d===openDim)).forEach(x=>{const b=el("button","chip"+(asked.has(x.id)?" done":""),ex?qL(x):x.q[lang]); b.type="button";
+    b.dataset.q=x.id; b.onclick=()=>ask(ex?qL(x):x.q[lang],x); qs.appendChild(b)});
 }
 function clearFollowups(){thread.querySelectorAll(".shortcuts").forEach(n=>n.remove())}
 
@@ -1558,8 +1611,14 @@ async function showAgent(i){
   busy=true; send.disabled=true; clearFollowups();
   bubble("user",[Q.q(a[0])]);
   const t=typing(); await wait(700); t.remove();
-  bubble("assistant",[Q.val+a[1],Q.does+a[2],Q.gap+a[3],Q.sk+a[4].join(" · ")],{actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]});
+  bubble("assistant",[Q.val+a[1],Q.does+a[2]],{actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]});
   offerFollowups(); activeExp=null; openDim=null; renderTopics();
+  busy=false; ta.dispatchEvent(new Event("input"));
+}
+async function tellMore(item,btn){
+  if(busy) return; busy=true; send.disabled=true; if(btn) btn.remove(); clearFollowups();
+  bubble("user",[T().tellMoreQ]); const t=typing(); await wait(700); t.remove();
+  bubble("assistant",item.more[lang]); nAns=Math.max(nAns,1); offerFollowups(); activeExp=null; openDim=null; renderTopics();
   busy=false; ta.dispatchEvent(new Event("input"));
 }
 async function ask(text, forced){
@@ -1571,11 +1630,9 @@ async function ask(text, forced){
   if(m){
     asked.add(m.item.id); lastDim=m.item.d;
     const bb=bubble("assistant",m.item.a[lang],{actions:m.item.actions});
-    if(m.item.ag&&typeof AGENTS!=="undefined"){const h=el("div","ag-hint");
-      h.appendChild(el("p","ag-hint-l",T().agentHint));
-      const ul=el("div","ag-hint-list"); m.item.ag.forEach(i=>{const b=el("button"); b.appendChild(el("b",null,AGENTS[i][lang][0]+" · "+AGL[lang].tag)); b.appendChild(el("span",null,AGENTS[i][lang][1])); b.type="button"; b.onclick=()=>showAgent(i); ul.appendChild(b)});
-      h.appendChild(ul); bb.appendChild(h)}
+    {const gr=goRow(m.item); if(gr) bb.appendChild(gr)}
     if(m.item&&m.item.id&&QA.includes(m.item)) addShare(bb,shareURL({q:m.item.id},"ask"));
+    if(m.item.more&&m.item.more[lang]&&m.item.more[lang].length){const mb=el("button","tell-more",T().tellMore); mb.type="button"; mb.onclick=()=>tellMore(m.item,mb); const ac=bb.querySelector(".actions"); if(ac) ac.prepend(mb); else {const a2=el("div","actions"); a2.appendChild(mb); const gr=bb.querySelector(".go-row"); if(gr) bb.insertBefore(a2,gr); else bb.appendChild(a2)}}
   }else{
     bubble("assistant",T().fallback,{actions:[{label:"emailMe",fn:"mail"},{label:"LinkedIn →",href:CONTACT.linkedin}]});
   }
@@ -1586,9 +1643,9 @@ async function ask(text, forced){
 /* composer */
 ta.addEventListener("input",()=>{ta.style.height="auto"; ta.style.height=Math.min(ta.scrollHeight,180)+"px";
   send.disabled=busy||!ta.value.trim(); $("#counter").textContent=ta.value.length>300?T().left(400-ta.value.length):T().hint});
-ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault(); if(!ta.value.trim()&&sugg){const q=sugg; setSugg(null); ask(q.q[lang],q); return} form.requestSubmit()}
-  if(e.key==="Tab"&&!e.shiftKey&&!ta.value.trim()&&sugg){e.preventDefault(); const q=sugg; setSugg(null); ask(q.q[lang],q)}});
-{const sb=$("#sugg"); if(sb) sb.onclick=()=>{if(sugg){const q=sugg; setSugg(null); ask(q.q[lang],q)}}}
+ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault(); if(!ta.value.trim()&&sugg){const q=sugg; setSugg(null); ask(qL(q),q); return} form.requestSubmit()}
+  if(e.key==="Tab"&&!e.shiftKey&&!ta.value.trim()&&sugg){e.preventDefault(); const q=sugg; setSugg(null); ask(qL(q),q)}});
+{const sb=$("#sugg"); if(sb) sb.onclick=()=>{if(sugg){const q=sugg; setSugg(null); ask(qL(q),q)}}}
 {const ct=$("#change-topic"); if(ct) ct.onclick=()=>{viewAsk.classList.add("picking"); const x=$("#exp"); if(x) x.scrollIntoView({behavior:reduce.matches?"auto":"smooth",block:"center"})}}
 form.addEventListener("submit",e=>{e.preventDefault(); const v=ta.value; ta.value=""; ta.dispatchEvent(new Event("input")); ask(v)});
 document.querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>{const it=QA.find(x=>x.id===b.dataset.chip); ask(it.q[lang],it)}));
