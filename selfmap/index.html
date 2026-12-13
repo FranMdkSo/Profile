@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talent Self-Map — Fran Mondaca</title><meta name="description" content="Talent Self-Map: where you've been, what you can do, how you show up, what moves you and how you decide. A free self-knowledge tool for leaders by Fran Mondaca.">
+<link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+:root{--paper:#F5F2EC;--ink:#1C2430;--muted:#5E6673;--rule:#DDD7CC;--surface:#fff;--signal:#0E7C6B;--signal-soft:#DDEFEA;--warm:#A8572A;--warm-soft:#F6E6DA;--display:"Merriweather",Georgia,serif;--body:"Nunito Sans",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--body)}
+main{max-width:860px;margin:0 auto;padding:48px 22px 80px}
+h1{font:900 clamp(34px,5vw,52px)/1.1 var(--display);margin:8px 0 10px}h2{font:700 24px/1.3 var(--display);margin:18px 0 6px}h3{font:700 18px var(--display);margin:0 0 12px}
+.label{font:700 12.5px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin:0}.dot{width:8px;height:8px;border-radius:50%;background:var(--signal);display:inline-block}
+.tagline{font:italic 400 20px/1.45 var(--display);color:var(--signal);margin:0 0 18px}.lead{color:var(--muted);font-size:17px}.why{color:var(--muted);margin:0 0 16px}.fine,.note{color:var(--muted);font-size:14px}
+.exs{display:flex;align-items:center;gap:14px;width:100%;max-width:560px;margin:6px 0 18px;padding:10px 16px 10px 10px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--surface);border:1.5px solid var(--signal);border-radius:14px}
+.exs-eye{width:44px;height:44px;flex:none;border-radius:11px;background:var(--signal-soft);color:var(--signal);display:flex;align-items:center;justify-content:center}.exs-txt{flex:1;display:flex;flex-direction:column;gap:4px}.exs-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--signal);color:#fff}.exs-go{font-size:20px;color:var(--signal)}
+.paths{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}@media(max-width:640px){.paths{grid-template-columns:1fr}}
+.path{text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:20px;cursor:pointer}.path:hover{border-color:var(--signal)}.path b{font:700 22px var(--display);display:block}.meta{color:var(--signal);font-size:13.5px}.path p{color:var(--muted);margin:8px 0}.go{color:var(--signal);font-size:14px}
+.dims{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.dims span{font-size:13px;border:1px solid var(--rule);border-radius:999px;padding:4px 10px;color:var(--muted);background:var(--surface)}
+.top{display:flex;justify-content:space-between;align-items:center}.back{background:none;border:0;font:600 14px var(--body);color:var(--muted);cursor:pointer;padding:0}
+.line{height:4px;background:var(--rule);border-radius:4px;margin:10px 0 6px}.line i{display:block;height:100%;background:var(--signal);border-radius:4px}
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(max-width:640px){.xp{grid-template-columns:1fr}}.xp label{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:12px;padding:10px 12px;cursor:pointer}.xp label.on{border-color:var(--signal);background:var(--signal-soft)}.xp input{accent-color:var(--signal);width:18px;height:18px}
+.blk{background:var(--surface);border:1px solid var(--rule);border-radius:16px;overflow:hidden}.blk .hd,.blk .row{display:grid;grid-template-columns:1fr 64px 64px;align-items:center}.blk .hd{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:10px 14px 4px}.blk .hd span{text-align:center}.blk .hd span:first-child{text-align:left}
+.row{padding:10px 14px;border-top:1px solid var(--rule)}.st{padding-right:10px}.pick{justify-self:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--rule);background:var(--surface);color:transparent;cursor:pointer;font-size:12px}.pick[data-p="most"].on{border-color:var(--signal);background:var(--signal);color:#fff}.pick[data-p="least"].on{border-color:var(--warm);background:var(--warm);color:#fff}
+.nav{margin-top:18px}.btn{font:700 15px var(--body);background:var(--signal);color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer}.btn:disabled{opacity:.4;cursor:default}.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--rule)}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:18px;padding:20px 22px;margin-top:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2 .panel{margin-top:14px}@media(max-width:700px){.grid2{grid-template-columns:1fr}}
+.tops{margin:0;padding-left:1.2rem}.tops li{margin-bottom:8px}.tops b{display:block}.tops span{color:var(--muted);font-size:14.5px}.tops.dev b{color:var(--warm)}
+.bar{display:grid;grid-template-columns:150px 1fr 32px;gap:10px;align-items:center;margin:7px 0;font-size:14.5px}.bar i{height:8px;background:var(--rule);border-radius:8px;overflow:hidden}.bar i b{display:block;height:100%;background:var(--signal);border-radius:8px}.bar em{font-style:normal;color:var(--muted);font-size:13px;text-align:right}
+.fix{border-left:3px solid var(--signal);padding:4px 0 4px 12px;margin:10px 0}.fix p{margin:2px 0 0;color:var(--muted)}
+.mot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}@media(max-width:640px){.mot{grid-template-columns:1fr 1fr}}.mot div{border:1px solid var(--rule);border-radius:12px;padding:10px}.mot div.on{border:2px solid var(--signal);background:var(--signal-soft)}.mot div.off{opacity:.6}.mot b{display:block;font-size:14.5px}.mot span{font-size:13px;color:var(--muted)}
+.big{font:900 40px var(--display);margin:0}.big small{font:400 16px var(--body);color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}.ex-banner{background:#e5f4e4;border:1px solid #0E7C6B33;border-radius:10px;padding:.7rem 1rem;margin:0 0 1rem;font-size:.95rem}.ex-banner a{font-weight:700;color:var(--signal)}
+.bar-top{display:flex;justify-content:space-between;align-items:center;max-width:860px;margin:0 auto;padding:16px 22px 0}.bar-top a{color:var(--muted);font:600 14px var(--body);text-decoration:none}.bar-top a:hover{color:var(--signal)}.lg{display:flex;gap:2px;border:1px solid var(--rule);border-radius:999px;padding:3px;background:var(--surface)}.lg button{font:700 12.5px var(--body);border:0;background:none;color:var(--muted);padding:5px 10px;border-radius:999px;cursor:pointer}.lg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+</style></head><body><div class="bar-top"><a id="to-assess" href="../maturity/">← All assessments</a><div class="lg" role="group" aria-label="Language"><button data-lang-btn="en">EN</button><button data-lang-btn="es">ES</button><button data-lang-btn="ca">CA</button></div></div><main id="app"></main>
+<script>
+/* Item bank — written from scratch. Each facet: positive statements (p) and one or two reverse statements (n). */
+const FACETS={
+ C:{label:"What you can do",items:{
+  C1:{n:"Big-picture view",d:"Connects local work to wider trends, markets and cultures.",tip:"Before a decision, name one trend outside your team that could change it.",
+   p:["I look at problems through a wide, international lens.","I notice how wider trends will reach our organisation.","I connect what happens in one market to what it means elsewhere."],
+   m:["I prefer to solve problems for my own area and leave the wider view to others."]},
+  C2:{n:"Comfort with the unknown",d:"Keeps moving when the path isn't clear.",tip:"Pick one decision you're waiting on and set a date to act with what you know.",
+   p:["When the way forward is unclear, I still move.","I can work well without knowing how things will turn out.","I help others keep going when things are uncertain."],
+   m:["I'd rather wait until the picture is clear before I act."]},
+  C3:{n:"Fresh approaches",d:"Tries new ways, tests them small and learns from what fails.",tip:"Run one small experiment this month with a clear question and a date to stop.",
+   p:["I try new ways of doing things, even if some will fail.","I turn new ideas into small tests before scaling them.","I bring a different angle to old problems."],
+   m:["I'd rather use a proven method than risk something new."]},
+  C4:{n:"Plans and priorities",d:"Sets a plan, keeps it, and tells others what comes first.",tip:"Write your top three priorities for the quarter and share them with your team.",
+   p:["I set clear priorities and stick to them.","I turn goals into a plan others can follow.","I protect the plan unless there's a real reason to change it."],
+   m:["I change priorities often as new information comes in."]},
+  C5:{n:"Resourcefulness",d:"Gets results with limited time, people and money.",tip:"List what you already have before asking for more.",
+   p:["I find ways to deliver with limited time and money.","I find resources others can't reach.","I make the most of what we already have."],
+   m:["Without the right resources, I find it hard to deliver."]},
+  C6:{n:"Owns the outcome",d:"Takes responsibility for results, good or bad.",tip:"In your next review, say first what you would do differently.",
+   p:["I take responsibility for my team's results.","I follow through on what I commit to.","When something goes wrong in my area, I own it."],
+   m:["Some results are simply outside my responsibility."]},
+  C7:{n:"Persuasion",d:"Brings people round with good arguments.",tip:"Before a key meeting, write the objection you expect and your answer to it.",
+   p:["I win support for ideas that matter.","I build arguments that change people's minds.","I know how to frame an idea for different audiences."],
+   m:["I find it hard to change other people's minds."]},
+  C8:{n:"Alliances",d:"Builds and uses a wide network inside and outside.",tip:"Reconnect with two people outside your organisation this month.",
+   p:["I build relationships well beyond my own team.","I keep in touch with people across my field.","I know who to call to get something moving."],
+   m:["Networking takes time I'd rather spend on my own work."]},
+  C9:{n:"Grows others",d:"Develops people and gives them room to grow.",tip:"Give one person a stretch task and agree how you'll support them.",
+   p:["I give people stretch tasks that help them grow.","I make time to share what I know.","I help people see why their work matters."],
+   m:["People should own their development without my help."]},
+  C10:{n:"Bridges differences",d:"Works well across cultures, backgrounds and views.",tip:"Ask someone with a very different view how they would approach your next problem.",
+   p:["I work well with people from very different backgrounds.","I learn a lot from people who see things differently.","I speak up when someone is excluded or stereotyped."],
+   m:["I work best with people who think like me."]},
+  C11:{n:"Collaboration",d:"Gets more done with others than alone.",tip:"Bring one partner into a piece of work you'd normally do alone.",
+   p:["I bring people together around a shared goal.","My work gets better with other people's input.","I look for agreements where everyone gains."],
+   m:["Working with others usually slows me down."]},
+  C12:{n:"Learns from experience",d:"Reflects and applies lessons to new situations.",tip:"After each project, write down three lessons and one you'll apply next time.",
+   p:["I take time to reflect on what my experiences taught me.","I apply past lessons to new challenges.","I actively ask for feedback to keep improving."],
+   m:["I rarely stop to think about what I've learned."]}}},
+ T:{label:"How you show up",items:{
+  T1:{n:"Steadiness",d:"Calm and optimistic under pressure.",
+   p:["I stay calm when things get tense.","I expect things to turn out well.","Setbacks don't stay with me for long.","I keep my mood steady under pressure.","I notice my emotions without letting them take over."],
+   m:["Under stress, I find it hard to keep my emotions in check."]},
+  T2:{n:"Drive",d:"Sets high goals and keeps going.",
+   p:["I set myself demanding long-term goals.","I keep going when work gets hard.","People can count on me to deliver.","I often do more than is expected.","I stay focused on long-term goals."],
+   m:["I sometimes put off tasks when they get really hard."]},
+  T3:{n:"Warmth",d:"Trusts and reads others well.",
+   p:["I trust people until they give me reason not to.","I can tell what motivates the people around me.","I read people's feelings well.","I assume good intentions in others.","I adapt how I motivate to each person."],
+   m:["I'm sceptical of people's intentions until proven otherwise."]},
+  T4:{n:"Curiosity",d:"Open, exploring and comfortable with risk.",
+   p:["I enjoy problems where neither the question nor the answer is clear.","I like trying new things, even if others may see me fail.","I'm curious about things I don't understand yet.","I often connect ideas that seem unrelated.","I enjoy work that keeps changing."],
+   m:["I prefer clear, well-structured tasks to open-ended ones."]},
+  T5:{n:"Voice",d:"Takes the lead and says what they think.",
+   p:["I naturally take the lead in a group.","I say what I think, even when I'm unsure.","Being with people gives me energy.","I can make tough calls even if I'll be criticised.","I enjoy convincing others."],
+   m:["I'd rather let someone else lead."]},
+  T6:{n:"Agency",d:"Believes their own actions shape what happens.",
+   p:["My results depend more on my effort than on luck.","I believe I shape where my career goes.","When something matters, I find a way to influence it.","I see setbacks as something I can act on.","I'm confident I can handle what's coming."],
+   m:["Much of what happens to me depends on luck or timing."]}}},
+ M:{label:"What moves you",items:{
+  M1:{n:"Together",d:"Shared goals, team decisions, partnership.",
+   p:["Reaching a shared goal with a team.","Making decisions together.","Building strong working relationships.","Working across teams as partners.","Achieving consensus."]},
+  M2:{n:"Whole life",d:"Sustainable pace, growth beyond work, time for life.",
+   p:["A career that leaves room for family and friends.","Growing as a person, not only at work.","A pace I can sustain for years.","Interests outside work.","Meaningful work over a higher salary."]},
+  M3:{n:"Impact",d:"Influence, recognition and bigger responsibility.",
+   p:["Moving up to more senior roles.","Being recognised and respected.","Having a say in big decisions.","Taking charge.","High rewards for high performance."]},
+  M4:{n:"Stretch",d:"Hard challenges and achieving the unlikely.",
+   p:["Tackling problems others think are impossible.","Testing myself against tough goals.","A fast, demanding environment.","Winning when the competition is strong.","Unpredictable, varied work."]},
+  M5:{n:"Steady ground",d:"Clear goals, structure and stability.",
+   p:["Clear, well-defined goals.","Stable, predictable work.","Consistent processes.","A long-term place in a respected organisation.","Deep expertise in one field."]},
+  M6:{n:"Freedom",d:"Autonomy, own rules, own path.",
+   p:["Setting my own rules.","Following my own path and vision.","Freedom from organisational constraints.","Being responsible for my own work.","Running something of my own."]}}},
+ D:{label:"How you decide",items:{
+  D1:{n:"Decides in the grey",d:"Makes the call when information is incomplete.",
+   p:["I make decisions even when some information is missing.","I'd rather decide and adjust than wait.","I don't put off hard decisions.","I set a deadline for decisions under uncertainty.","I act decisively in a crisis."],
+   m:["In unclear situations, I postpone decisions."]},
+  D2:{n:"Seeks other views",d:"Asks for input, including from those who disagree.",
+   p:["I ask people who disagree with me before I decide.","I look at a decision from several angles.","I ask for advice when I'm unsure.","I involve the people a decision will affect.","I check my view with someone outside the situation."],
+   m:["Asking for input usually slows decisions down."]},
+  D3:{n:"Knows the right level",d:"Knows what to decide alone and what to escalate.",
+   p:["I know which decisions are mine and which to escalate.","I make clear who decides what in my team.","I escalate early when the stakes are high.","I delegate decisions to the people closest to the work.","I check that decisions are made at the right level."],
+   m:["I find it hard to know when to escalate."]},
+  D4:{n:"Questions the evidence",d:"Checks data, assumptions and AI output before trusting them.",
+   p:["I check the evidence before I trust a recommendation.","I question AI outputs before I act on them.","I state my assumptions when data is incomplete.","I look for what would change my mind.","I review past decisions to learn from them."],
+   m:["If a tool or report gives a clear answer, I usually go with it."]}}}
+};
+const EXPERIENCES=[
+ ["crisis","Led through a crisis"],["scratch","Built something from scratch"],["turnaround","Turned around something that was failing"],
+ ["global","Worked across several countries or cultures"],["influence","Delivered through people who didn't report to me"],["managers","Led managers or a large team"],
+ ["merge","Integrated teams after a merger or acquisition"],["scrutiny","Delivered under senior or public scrutiny"],["switch","Moved to a new function, sector or country"],
+ ["change","Led a large change or transformation"],["fail","Failed at something important and recovered"],["develop","Developed a successor or a future leader"]];
+
+/* ES / CA translations of the item bank (same order as bank.js) */
+const TR={
+es:{
+C1:{n:"Visión amplia",d:"Conecta el trabajo local con tendencias, mercados y culturas.",tip:"Antes de decidir, nombra una tendencia de fuera de tu equipo que podría cambiar la decisión.",p:["Miro los problemas con una perspectiva amplia e internacional.","Veo cómo las tendencias externas van a llegar a nuestra organización.","Conecto lo que pasa en un mercado con lo que significa en otros."],m:["Prefiero resolver los problemas de mi área y dejar la visión amplia a otros."]},
+C2:{n:"Comodidad con lo desconocido",d:"Sigue avanzando cuando el camino no está claro.",tip:"Elige una decisión que estás aplazando y ponle fecha para actuar con lo que sabes.",p:["Cuando el camino no está claro, sigo avanzando.","Trabajo bien sin saber cómo acabarán las cosas.","Ayudo a otros a seguir adelante en la incertidumbre."],m:["Prefiero esperar a que el panorama esté claro antes de actuar."]},
+C3:{n:"Nuevos enfoques",d:"Prueba formas nuevas, en pequeño, y aprende de lo que falla.",tip:"Haz este mes un experimento pequeño, con una pregunta clara y una fecha para parar.",p:["Pruebo formas nuevas de hacer las cosas, aunque algunas fallen.","Convierto las ideas nuevas en pruebas pequeñas antes de escalarlas.","Aporto un ángulo distinto a problemas antiguos."],m:["Prefiero un método probado a arriesgarme con algo nuevo."]},
+C4:{n:"Planes y prioridades",d:"Hace un plan, lo mantiene y dice qué va primero.",tip:"Escribe tus tres prioridades del trimestre y compártelas con tu equipo.",p:["Fijo prioridades claras y las mantengo.","Convierto los objetivos en un plan que otros pueden seguir.","Protejo el plan salvo que haya una razón real para cambiarlo."],m:["Cambio de prioridades a menudo cuando llega información nueva."]},
+C5:{n:"Ingenio con los recursos",d:"Consigue resultados con poco tiempo, personas y dinero.",tip:"Haz una lista de lo que ya tienes antes de pedir más.",p:["Encuentro formas de cumplir con poco tiempo y poco dinero.","Consigo recursos a los que otros no llegan.","Saco el máximo partido de lo que ya tenemos."],m:["Sin los recursos adecuados, me cuesta cumplir."]},
+C6:{n:"Se hace cargo del resultado",d:"Asume los resultados, buenos o malos.",tip:"En tu próxima revisión, di primero qué harías diferente.",p:["Asumo la responsabilidad de los resultados de mi equipo.","Cumplo lo que me comprometo a hacer.","Cuando algo sale mal en mi área, lo asumo."],m:["Algunos resultados simplemente no son responsabilidad mía."]},
+C7:{n:"Persuasión",d:"Convence a otros con buenos argumentos.",tip:"Antes de una reunión clave, escribe la objeción que esperas y tu respuesta.",p:["Consigo apoyo para las ideas que importan.","Construyo argumentos que hacen cambiar de opinión.","Sé presentar una idea según el público."],m:["Me cuesta hacer cambiar de opinión a los demás."]},
+C8:{n:"Alianzas",d:"Construye y usa una red amplia, dentro y fuera.",tip:"Retoma el contacto este mes con dos personas de fuera de tu organización.",p:["Construyo relaciones mucho más allá de mi equipo.","Mantengo el contacto con personas de mi campo.","Sé a quién llamar para que algo se mueva."],m:["Hacer contactos me quita tiempo que prefiero dedicar a mi trabajo."]},
+C9:{n:"Hace crecer a otros",d:"Desarrolla a las personas y les da espacio para crecer.",tip:"Dale a una persona un reto que la haga crecer y acordad cómo la apoyarás.",p:["Doy a las personas retos que las hacen crecer.","Saco tiempo para compartir lo que sé.","Ayudo a las personas a ver por qué importa su trabajo."],m:["Cada persona debería ocuparse de su desarrollo sin mi ayuda."]},
+C10:{n:"Tiende puentes",d:"Trabaja bien entre culturas, orígenes y puntos de vista.",tip:"Pregunta a alguien con una visión muy distinta cómo abordaría tu próximo problema.",p:["Trabajo bien con personas de orígenes muy distintos.","Aprendo mucho de quienes ven las cosas de otra manera.","Hablo cuando alguien es excluido o estereotipado."],m:["Trabajo mejor con personas que piensan como yo."]},
+C11:{n:"Colaboración",d:"Consigue más con otros que en solitario.",tip:"Incorpora a una persona en un trabajo que normalmente harías solo.",p:["Reúno a las personas en torno a un objetivo común.","Mi trabajo mejora con las aportaciones de otros.","Busco acuerdos en los que todos ganan."],m:["Trabajar con otros suele ralentizarme."]},
+C12:{n:"Aprende de la experiencia",d:"Reflexiona y aplica lo aprendido a situaciones nuevas.",tip:"Al acabar cada proyecto, apunta tres aprendizajes y uno que aplicarás la próxima vez.",p:["Dedico tiempo a pensar qué me enseñaron mis experiencias.","Aplico lo aprendido a retos nuevos.","Pido feedback de forma activa para seguir mejorando."],m:["Casi nunca me paro a pensar en lo que he aprendido."]},
+T1:{n:"Serenidad",d:"Calma y optimismo bajo presión.",p:["Mantengo la calma cuando hay tensión.","Espero que las cosas salgan bien.","Los contratiempos no me duran mucho.","Mantengo el ánimo estable bajo presión.","Noto mis emociones sin dejar que me dominen."],m:["Con estrés, me cuesta controlar mis emociones."]},
+T2:{n:"Empuje",d:"Se pone metas altas y persiste.",p:["Me pongo metas exigentes a largo plazo.","Sigo adelante cuando el trabajo se complica.","Los demás pueden contar con que cumpliré.","A menudo hago más de lo que se espera.","Me mantengo centrado en las metas a largo plazo."],m:["A veces aplazo las tareas cuando se ponen muy difíciles."]},
+T3:{n:"Calidez",d:"Confía en los demás y los entiende bien.",p:["Confío en las personas hasta que me dan motivos para no hacerlo.","Sé qué motiva a las personas que me rodean.","Leo bien los sentimientos de los demás.","Doy por hecho que los demás tienen buenas intenciones.","Adapto cómo motivo a cada persona."],m:["Desconfío de las intenciones de los demás hasta que se demuestre lo contrario."]},
+T4:{n:"Curiosidad",d:"Abierto, explorador y cómodo con el riesgo.",p:["Disfruto con problemas en los que ni la pregunta ni la respuesta están claras.","Me gusta probar cosas nuevas, aunque otros puedan verme fallar.","Siento curiosidad por lo que todavía no entiendo.","A menudo conecto ideas que parecen no tener relación.","Disfruto de un trabajo que cambia constantemente."],m:["Prefiero tareas claras y estructuradas a tareas abiertas."]},
+T5:{n:"Voz",d:"Toma la iniciativa y dice lo que piensa.",p:["Tomo el mando de forma natural en un grupo.","Digo lo que pienso, aunque no esté seguro.","Estar con gente me da energía.","Tomo decisiones difíciles aunque me critiquen.","Disfruto convenciendo a otros."],m:["Prefiero que lidere otra persona."]},
+T6:{n:"Agencia",d:"Cree que sus actos determinan lo que pasa.",p:["Mis resultados dependen más de mi esfuerzo que de la suerte.","Creo que soy yo quien da forma a mi carrera.","Cuando algo importa, encuentro la forma de influir.","Veo los contratiempos como algo sobre lo que puedo actuar.","Confío en que puedo con lo que venga."],m:["Mucho de lo que me pasa depende de la suerte o del momento."]},
+M1:{n:"Juntos",d:"Objetivos compartidos, decisiones en equipo, colaboración.",p:["Alcanzar un objetivo compartido con un equipo.","Tomar decisiones juntos.","Construir relaciones de trabajo sólidas.","Trabajar entre equipos como socios.","Llegar a consensos."]},
+M2:{n:"Vida completa",d:"Ritmo sostenible, crecimiento más allá del trabajo, tiempo para vivir.",p:["Una carrera que deje sitio a la familia y los amigos.","Crecer como persona, no solo en el trabajo.","Un ritmo que pueda mantener durante años.","Intereses fuera del trabajo.","Un trabajo con sentido antes que un sueldo más alto."]},
+M3:{n:"Influencia",d:"Influencia, reconocimiento y más responsabilidad.",p:["Subir a puestos más altos.","Ser reconocido y respetado.","Tener voz en las grandes decisiones.","Tomar el mando.","Grandes recompensas por un gran desempeño."]},
+M4:{n:"Reto",d:"Retos difíciles y conseguir lo improbable.",p:["Abordar problemas que otros creen imposibles.","Ponerme a prueba con metas difíciles.","Un entorno rápido y exigente.","Ganar cuando la competencia es fuerte.","Un trabajo variado e imprevisible."]},
+M5:{n:"Terreno firme",d:"Objetivos claros, estructura y estabilidad.",p:["Objetivos claros y bien definidos.","Un trabajo estable y previsible.","Procesos coherentes.","Un lugar a largo plazo en una organización respetada.","Ser experto en un campo."]},
+M6:{n:"Libertad",d:"Autonomía, reglas propias, camino propio.",p:["Poner mis propias reglas.","Seguir mi propio camino y visión.","Libertad frente a las limitaciones de la organización.","Ser responsable de mi propio trabajo.","Dirigir algo propio."]},
+D1:{n:"Decide en la zona gris",d:"Decide aunque falte información.",p:["Tomo decisiones aunque falte información.","Prefiero decidir y ajustar que esperar.","No aplazo las decisiones difíciles.","Pongo fecha a las decisiones en la incertidumbre.","Actúo con decisión en una crisis."],m:["En situaciones poco claras, aplazo las decisiones."]},
+D2:{n:"Busca otras miradas",d:"Pide opinión, también a quien no está de acuerdo.",p:["Antes de decidir, pregunto a quien no piensa como yo.","Miro una decisión desde varios ángulos.","Pido consejo cuando no estoy seguro.","Implico a las personas a las que afecta una decisión.","Contrasto mi visión con alguien de fuera."],m:["Pedir opinión suele retrasar las decisiones."]},
+D3:{n:"Sabe a qué nivel decidir",d:"Sabe qué decidir solo y qué escalar.",p:["Sé qué decisiones me tocan y cuáles escalar.","Dejo claro quién decide qué en mi equipo.","Escalo pronto cuando hay mucho en juego.","Delego las decisiones en quien está más cerca del trabajo.","Compruebo que las decisiones se toman al nivel adecuado."],m:["Me cuesta saber cuándo escalar."]},
+D4:{n:"Cuestiona la evidencia",d:"Revisa datos, supuestos y lo que dice la IA antes de fiarse.",p:["Compruebo la evidencia antes de fiarme de una recomendación.","Cuestiono lo que me da la IA antes de actuar.","Digo cuáles son mis supuestos cuando faltan datos.","Busco qué me haría cambiar de opinión.","Reviso decisiones pasadas para aprender de ellas."],m:["Si una herramienta o un informe da una respuesta clara, suelo seguirla."]},
+EXP:["He liderado durante una crisis","He creado algo desde cero","He reflotado algo que estaba fallando","He trabajado entre varios países o culturas","He logrado resultados con personas que no dependían de mí","He liderado mandos o un equipo grande","He integrado equipos tras una fusión o adquisición","He trabajado bajo el escrutinio de la dirección o del público","He cambiado de función, sector o país","He liderado un gran cambio o transformación","He fracasado en algo importante y me he recuperado","He formado a un sucesor o a un futuro líder"]},
+ca:{
+C1:{n:"Visió àmplia",d:"Connecta la feina local amb tendències, mercats i cultures.",tip:"Abans de decidir, anomena una tendència de fora del teu equip que podria canviar la decisió.",p:["Miro els problemes amb una perspectiva àmplia i internacional.","Veig com les tendències externes arribaran a la nostra organització.","Connecto el que passa en un mercat amb el que significa en d'altres."],m:["Prefereixo resoldre els problemes de la meva àrea i deixar la visió àmplia a altres."]},
+C2:{n:"Comoditat amb el desconegut",d:"Continua avançant quan el camí no és clar.",tip:"Tria una decisió que estàs ajornant i posa-li data per actuar amb el que saps.",p:["Quan el camí no és clar, continuo avançant.","Treballo bé sense saber com acabaran les coses.","Ajudo altres a continuar endavant en la incertesa."],m:["Prefereixo esperar que el panorama sigui clar abans d'actuar."]},
+C3:{n:"Nous enfocaments",d:"Prova maneres noves, en petit, i aprèn del que falla.",tip:"Fes aquest mes un experiment petit, amb una pregunta clara i una data per aturar-lo.",p:["Provo maneres noves de fer les coses, encara que algunes fallin.","Converteixo les idees noves en proves petites abans d'escalar-les.","Aporto un angle diferent a problemes antics."],m:["Prefereixo un mètode provat a arriscar-me amb una cosa nova."]},
+C4:{n:"Plans i prioritats",d:"Fa un pla, el manté i diu què va primer.",tip:"Escriu les teves tres prioritats del trimestre i comparteix-les amb el teu equip.",p:["Fixo prioritats clares i les mantinc.","Converteixo els objectius en un pla que altres poden seguir.","Protegeixo el pla tret que hi hagi una raó real per canviar-lo."],m:["Canvio de prioritats sovint quan arriba informació nova."]},
+C5:{n:"Enginy amb els recursos",d:"Aconsegueix resultats amb poc temps, persones i diners.",tip:"Fes una llista del que ja tens abans de demanar-ne més.",p:["Trobo maneres de complir amb poc temps i pocs diners.","Aconsegueixo recursos on altres no arriben.","Trec el màxim profit del que ja tenim."],m:["Sense els recursos adequats, em costa complir."]},
+C6:{n:"Es fa càrrec del resultat",d:"Assumeix els resultats, bons o dolents.",tip:"A la teva propera revisió, digues primer què faries diferent.",p:["Assumeixo la responsabilitat dels resultats del meu equip.","Compleixo el que em comprometo a fer.","Quan alguna cosa surt malament a la meva àrea, l'assumeixo."],m:["Alguns resultats simplement no són responsabilitat meva."]},
+C7:{n:"Persuasió",d:"Convenç els altres amb bons arguments.",tip:"Abans d'una reunió clau, escriu l'objecció que esperes i la teva resposta.",p:["Aconsegueixo suport per a les idees que importen.","Construeixo arguments que fan canviar d'opinió.","Sé presentar una idea segons el públic."],m:["Em costa fer canviar d'opinió els altres."]},
+C8:{n:"Aliances",d:"Construeix i fa servir una xarxa àmplia, dins i fora.",tip:"Reprèn aquest mes el contacte amb dues persones de fora de la teva organització.",p:["Construeixo relacions molt més enllà del meu equip.","Mantinc el contacte amb persones del meu camp.","Sé a qui trucar perquè alguna cosa es mogui."],m:["Fer contactes em treu temps que prefereixo dedicar a la meva feina."]},
+C9:{n:"Fa créixer els altres",d:"Desenvolupa les persones i els dona espai per créixer.",tip:"Dona a una persona un repte que la faci créixer i acordeu com la donaràs suport.",p:["Dono a les persones reptes que les fan créixer.","Trobo temps per compartir el que sé.","Ajudo les persones a veure per què importa la seva feina."],m:["Cada persona s'hauria d'ocupar del seu desenvolupament sense la meva ajuda."]},
+C10:{n:"Fa ponts",d:"Treballa bé entre cultures, orígens i punts de vista.",tip:"Pregunta a algú amb una visió molt diferent com abordaria el teu proper problema.",p:["Treballo bé amb persones d'orígens molt diferents.","Aprenc molt de qui veu les coses d'una altra manera.","Parlo quan algú és exclòs o estereotipat."],m:["Treballo millor amb persones que pensen com jo."]},
+C11:{n:"Col·laboració",d:"Aconsegueix més amb altres que en solitari.",tip:"Incorpora una persona en una feina que normalment faries sol.",p:["Reuneixo les persones al voltant d'un objectiu comú.","La meva feina millora amb les aportacions d'altres.","Busco acords en què tothom hi guanya."],m:["Treballar amb altres sol alentir-me."]},
+C12:{n:"Aprèn de l'experiència",d:"Reflexiona i aplica el que ha après a situacions noves.",tip:"En acabar cada projecte, apunta tres aprenentatges i un que aplicaràs la propera vegada.",p:["Dedico temps a pensar què m'han ensenyat les meves experiències.","Aplico el que he après a reptes nous.","Demano feedback de manera activa per continuar millorant."],m:["Gairebé mai m'aturo a pensar en el que he après."]},
+T1:{n:"Serenitat",d:"Calma i optimisme sota pressió.",p:["Mantinc la calma quan hi ha tensió.","Espero que les coses surtin bé.","Els contratemps no em duren gaire.","Mantinc l'ànim estable sota pressió.","Noto les meves emocions sense deixar que em dominin."],m:["Amb estrès, em costa controlar les meves emocions."]},
+T2:{n:"Empenta",d:"Es posa metes altes i persisteix.",p:["Em poso metes exigents a llarg termini.","Continuo endavant quan la feina es complica.","Els altres poden comptar que compliré.","Sovint faig més del que s'espera.","Em mantinc centrat en les metes a llarg termini."],m:["De vegades ajorno les tasques quan es posen molt difícils."]},
+T3:{n:"Calidesa",d:"Confia en els altres i els entén bé.",p:["Confio en les persones fins que em donen motius per no fer-ho.","Sé què motiva les persones que m'envolten.","Llegeixo bé els sentiments dels altres.","Dono per fet que els altres tenen bones intencions.","Adapto com motivo cada persona."],m:["Desconfio de les intencions dels altres fins que es demostri el contrari."]},
+T4:{n:"Curiositat",d:"Obert, explorador i còmode amb el risc.",p:["Gaudeixo amb problemes en què ni la pregunta ni la resposta són clares.","M'agrada provar coses noves, encara que altres em puguin veure fallar.","Sento curiositat pel que encara no entenc.","Sovint connecto idees que semblen no tenir relació.","Gaudeixo d'una feina que canvia constantment."],m:["Prefereixo tasques clares i estructurades a tasques obertes."]},
+T5:{n:"Veu",d:"Pren la iniciativa i diu el que pensa.",p:["Prenc el comandament de manera natural en un grup.","Dic el que penso, encara que no n'estigui segur.","Estar amb gent em dona energia.","Prenc decisions difícils encara que em critiquin.","Gaudeixo convencent altres."],m:["Prefereixo que lideri una altra persona."]},
+T6:{n:"Agència",d:"Creu que els seus actes determinen el que passa.",p:["Els meus resultats depenen més del meu esforç que de la sort.","Crec que soc jo qui dona forma a la meva carrera.","Quan alguna cosa importa, trobo la manera d'influir-hi.","Veig els contratemps com una cosa sobre la qual puc actuar.","Confio que puc amb el que vingui."],m:["Molt del que em passa depèn de la sort o del moment."]},
+M1:{n:"Junts",d:"Objectius compartits, decisions en equip, col·laboració.",p:["Assolir un objectiu compartit amb un equip.","Prendre decisions junts.","Construir relacions de feina sòlides.","Treballar entre equips com a socis.","Arribar a consensos."]},
+M2:{n:"Vida completa",d:"Ritme sostenible, creixement més enllà de la feina, temps per viure.",p:["Una carrera que deixi lloc a la família i els amics.","Créixer com a persona, no només a la feina.","Un ritme que pugui mantenir durant anys.","Interessos fora de la feina.","Una feina amb sentit abans que un sou més alt."]},
+M3:{n:"Influència",d:"Influència, reconeixement i més responsabilitat.",p:["Pujar a llocs més alts.","Ser reconegut i respectat.","Tenir veu en les grans decisions.","Prendre el comandament.","Grans recompenses per un gran acompliment."]},
+M4:{n:"Repte",d:"Reptes difícils i aconseguir l'improbable.",p:["Abordar problemes que altres creuen impossibles.","Posar-me a prova amb metes difícils.","Un entorn ràpid i exigent.","Guanyar quan la competència és forta.","Una feina variada i imprevisible."]},
+M5:{n:"Terra ferma",d:"Objectius clars, estructura i estabilitat.",p:["Objectius clars i ben definits.","Una feina estable i previsible.","Processos coherents.","Un lloc a llarg termini en una organització respectada.","Ser expert en un camp."]},
+M6:{n:"Llibertat",d:"Autonomia, regles pròpies, camí propi.",p:["Posar les meves pròpies regles.","Seguir el meu propi camí i visió.","Llibertat davant de les limitacions de l'organització.","Ser responsable de la meva pròpia feina.","Dirigir alguna cosa pròpia."]},
+D1:{n:"Decideix en la zona grisa",d:"Decideix encara que falti informació.",p:["Prenc decisions encara que falti informació.","Prefereixo decidir i ajustar que esperar.","No ajorno les decisions difícils.","Poso data a les decisions en la incertesa.","Actuo amb decisió en una crisi."],m:["En situacions poc clares, ajorno les decisions."]},
+D2:{n:"Busca altres mirades",d:"Demana opinió, també a qui no hi està d'acord.",p:["Abans de decidir, pregunto a qui no pensa com jo.","Miro una decisió des de diversos angles.","Demano consell quan no n'estic segur.","Implico les persones a qui afecta una decisió.","Contrasto la meva visió amb algú de fora."],m:["Demanar opinió sol endarrerir les decisions."]},
+D3:{n:"Sap a quin nivell decidir",d:"Sap què decidir sol i què escalar.",p:["Sé quines decisions em toquen i quines escalar.","Deixo clar qui decideix què al meu equip.","Escalo aviat quan hi ha molt en joc.","Delego les decisions en qui és més a prop de la feina.","Comprovo que les decisions es prenen al nivell adequat."],m:["Em costa saber quan escalar."]},
+D4:{n:"Qüestiona l'evidència",d:"Revisa dades, supòsits i el que diu la IA abans de refiar-se'n.",p:["Comprovo l'evidència abans de refiar-me d'una recomanació.","Qüestiono el que em dona la IA abans d'actuar.","Dic quins són els meus supòsits quan falten dades.","Busco què em faria canviar d'opinió.","Reviso decisions passades per aprendre'n."],m:["Si una eina o un informe dona una resposta clara, acostumo a seguir-la."]},
+EXP:["He liderat durant una crisi","He creat alguna cosa des de zero","He redreçat una cosa que fallava","He treballat entre diversos països o cultures","He aconseguit resultats amb persones que no depenien de mi","He liderat comandaments o un equip gran","He integrat equips després d'una fusió o adquisició","He treballat sota l'escrutini de la direcció o del públic","He canviat de funció, sector o país","He liderat un gran canvi o transformació","He fracassat en una cosa important i me n'he recuperat","He format un successor o un futur líder"]}};
+
+const UI={
+en:{tag:"Self-knowledge for leaders",name:"Talent Self-Map",tagline:"Where you've been, what you can do, how you show up, what moves you and how you decide.",exPill:"Example report",exCta:"See what you get before you start",
+lead:"There are no right answers. In each block you choose what is <b>most</b> and <b>least</b> like you, so you can't rate everything high, and your profile compares you with yourself, not with others.",
+short:"Short",shortMeta:"16 screens · about 8 minutes",shortDesc:"A quick map of all five dimensions, with your strengths, development areas and what drives you.",
+full:"Full",fullMeta:"33 screens · about 20 minutes",fullDesc:"Every facet measured more times, for a steadier profile and a fuller reading of the patterns.",start:"Start →",
+fine:"Your answers stay in this browser. This is a self-reflection tool, not a validated psychometric test.",back:"← Back",cont:"Continue →",most:"Most",least:"Least",
+dim:{X:"Where you've been",C:"What you can do",T:"How you show up",M:"What moves you",D:"How you decide"},
+xH:"Which of these have you lived?",xWhy:"Experiences that stretch us are where most leadership is learned. Tick all that apply.",
+qH:"Which is most like you, and which least?",mH:"What matters to you at work?",
+intro:{C:"Pick the statement most like you and the one least like you.",T:"Pick the card most like you and the one least like you.",M:"Pick what matters most to you at work, and what matters least.",D:"Think of a recent important decision. Pick the most and least like you."},
+exB:"<b>Example report.</b> A fictional leader, to show what you get.",own:"Start your own →",repL:v=>"Your report · "+(v==="full"?"Full":"Short")+" version",repH:"Your Talent Self-Map",repT:"Your profile compares you with yourself: it shows where you lean, not how you rank against others.",
+strH:"What you can do · your strengths",devH:"Areas to develop",patH:"Reading the pattern",tH:"How you show up",dH:"How you decide",dNote:"\"Questions the evidence\" includes how you treat data and AI output before acting on it.",
+mH2:"What moves you",mNote:"Your top two drivers are where you'll find most energy. The bottom two are worth knowing too: roles built around them may drain you.",
+xH2:"Where you've been",xOf:n=>"of "+n+" stretch experiences",xNone:"None ticked yet.",xNext:"Your next stretch",xNextP:"Experiences you haven't had yet are often the fastest way to grow.",
+again:"Start again",toFull:"Continue with the full version →",credit:"Fran Mondaca's own self-reflection model. Your answers stay in this browser. Not a validated psychometric test: use it to start a conversation about your development.",toAssess:"← All assessments",
+pat:{p1:["Curious, but careful with experiments","You enjoy new and open problems, yet you rate trying untested methods low. The step is to turn curiosity into small, safe tests with a clear question."],
+p2:["At ease with the unknown, less sure you shape it","You stay calm and keep moving in uncertainty, but you credit outcomes more to circumstances than to yourself. Notice where your actions made the difference."],
+p3:["Fast to adapt, lighter on plans","You change course easily as things move. A simple, visible plan would help others follow you."],
+p4:["Moved by shared goals, not by status","You get your energy from working with others towards something common. Roles built on visibility and hierarchy may drain you."],
+p5:["You consult widely; set a deadline","Asking for many views is a strength. Fix a date to decide so the input doesn't delay the call."],
+p6:["Experimenter with a sceptic's eye","You try new things and check the evidence. That's the core of deciding well with AI."]}},
+es:{tag:"Autoconocimiento para líderes",name:"Talent Self-Map",tagline:"Dónde has estado, qué sabes hacer, cómo te muestras, qué te mueve y cómo decides.",exPill:"Informe de ejemplo",exCta:"Mira lo que obtendrás antes de empezar",
+lead:"No hay respuestas correctas. En cada bloque eliges lo <b>más</b> y lo <b>menos</b> parecido a ti, así que no puedes puntuarlo todo alto, y tu perfil te compara contigo, no con los demás.",
+short:"Corta",shortMeta:"16 pantallas · unos 8 minutos",shortDesc:"Un mapa rápido de las cinco dimensiones, con tus fortalezas, tus áreas de desarrollo y lo que te mueve.",
+full:"Completa",fullMeta:"33 pantallas · unos 20 minutos",fullDesc:"Cada faceta medida más veces, para un perfil más estable y una lectura más completa de los patrones.",start:"Empezar →",
+fine:"Tus respuestas se quedan en este navegador. Es una herramienta de autorreflexión, no un test psicométrico validado.",back:"← Atrás",cont:"Continuar →",most:"Más",least:"Menos",
+dim:{X:"Dónde has estado",C:"Qué sabes hacer",T:"Cómo te muestras",M:"Qué te mueve",D:"Cómo decides"},
+xH:"¿Cuáles de estas has vivido?",xWhy:"Las experiencias que nos exigen son donde más se aprende a liderar. Marca todas las que apliquen.",
+qH:"¿Cuál se parece más a ti y cuál menos?",mH:"¿Qué te importa en el trabajo?",
+intro:{C:"Elige la frase que más se parece a ti y la que menos.",T:"Elige la tarjeta que más se parece a ti y la que menos.",M:"Elige lo que más te importa en el trabajo y lo que menos.",D:"Piensa en una decisión importante reciente. Elige lo más y lo menos parecido a ti."},
+exB:"<b>Informe de ejemplo.</b> Un líder ficticio, para que veas lo que obtienes.",own:"Haz el tuyo →",repL:v=>"Tu informe · versión "+(v==="full"?"completa":"corta"),repH:"Tu Talent Self-Map",repT:"Tu perfil te compara contigo: muestra hacia dónde te inclinas, no cómo te comparas con otros.",
+strH:"Qué sabes hacer · tus fortalezas",devH:"Áreas de desarrollo",patH:"Leyendo el patrón",tH:"Cómo te muestras",dH:"Cómo decides",dNote:"«Cuestiona la evidencia» incluye cómo tratas los datos y lo que dice la IA antes de actuar.",
+mH2:"Qué te mueve",mNote:"Tus dos primeros motores son donde encontrarás más energía. Los dos últimos también conviene conocerlos: los roles construidos sobre ellos pueden agotarte.",
+xH2:"Dónde has estado",xOf:n=>"de "+n+" experiencias que te exigen",xNone:"Todavía no has marcado ninguna.",xNext:"Tu próximo reto",xNextP:"Las experiencias que aún no has vivido suelen ser la forma más rápida de crecer.",
+again:"Empezar de nuevo",toFull:"Continuar con la versión completa →",credit:"Modelo de autorreflexión propio de Fran Mondaca. Tus respuestas se quedan en este navegador. No es un test psicométrico validado: úsalo para abrir una conversación sobre tu desarrollo.",toAssess:"← Todas las evaluaciones",
+pat:{p1:["Curioso, pero prudente con los experimentos","Disfrutas con problemas nuevos y abiertos, pero puntúas bajo probar métodos sin validar. El paso es convertir la curiosidad en pruebas pequeñas y seguras, con una pregunta clara."],
+p2:["Cómodo con lo desconocido, menos seguro de darle forma","Mantienes la calma y sigues avanzando en la incertidumbre, pero atribuyes los resultados más a las circunstancias que a ti. Fíjate en dónde tus actos marcaron la diferencia."],
+p3:["Rápido para adaptarte, más ligero con los planes","Cambias de rumbo con facilidad cuando las cosas se mueven. Un plan sencillo y visible ayudaría a que otros te sigan."],
+p4:["Te mueven los objetivos compartidos, no el estatus","Tu energía viene de trabajar con otros hacia algo común. Los roles basados en visibilidad y jerarquía pueden agotarte."],
+p5:["Consultas mucho; ponte una fecha","Pedir muchas opiniones es una fortaleza. Fija una fecha para decidir y que las aportaciones no retrasen la decisión."],
+p6:["Experimentador con mirada escéptica","Pruebas cosas nuevas y compruebas la evidencia. Esa es la base de decidir bien con IA."]}},
+ca:{tag:"Autoconeixement per a líders",name:"Talent Self-Map",tagline:"On has estat, què saps fer, com et mostres, què et mou i com decideixes.",exPill:"Informe d'exemple",exCta:"Mira què obtindràs abans de començar",
+lead:"No hi ha respostes correctes. A cada bloc tries el <b>més</b> i el <b>menys</b> semblant a tu, així que no ho pots puntuar tot alt, i el teu perfil et compara amb tu mateix, no amb els altres.",
+short:"Curta",shortMeta:"16 pantalles · uns 8 minuts",shortDesc:"Un mapa ràpid de les cinc dimensions, amb les teves fortaleses, les teves àrees de desenvolupament i el que et mou.",
+full:"Completa",fullMeta:"33 pantalles · uns 20 minuts",fullDesc:"Cada faceta mesurada més vegades, per a un perfil més estable i una lectura més completa dels patrons.",start:"Començar →",
+fine:"Les teves respostes es queden en aquest navegador. És una eina d'autoreflexió, no un test psicomètric validat.",back:"← Enrere",cont:"Continuar →",most:"Més",least:"Menys",
+dim:{X:"On has estat",C:"Què saps fer",T:"Com et mostres",M:"Què et mou",D:"Com decideixes"},
+xH:"Quines d'aquestes has viscut?",xWhy:"Les experiències que ens exigeixen són on més s'aprèn a liderar. Marca totes les que s'apliquin.",
+qH:"Quina s'assembla més a tu i quina menys?",mH:"Què t'importa a la feina?",
+intro:{C:"Tria la frase que més s'assembla a tu i la que menys.",T:"Tria la targeta que més s'assembla a tu i la que menys.",M:"Tria el que més t'importa a la feina i el que menys.",D:"Pensa en una decisió important recent. Tria el més i el menys semblant a tu."},
+exB:"<b>Informe d'exemple.</b> Un líder fictici, perquè vegis el que obtens.",own:"Fes el teu →",repL:v=>"El teu informe · versió "+(v==="full"?"completa":"curta"),repH:"El teu Talent Self-Map",repT:"El teu perfil et compara amb tu mateix: mostra cap on t'inclines, no com et compares amb altres.",
+strH:"Què saps fer · les teves fortaleses",devH:"Àrees de desenvolupament",patH:"Llegint el patró",tH:"Com et mostres",dH:"Com decideixes",dNote:"«Qüestiona l'evidència» inclou com tractes les dades i el que diu la IA abans d'actuar.",
+mH2:"Què et mou",mNote:"Els teus dos primers motors són on trobaràs més energia. Els dos últims també convé conèixer-los: els rols construïts sobre ells et poden esgotar.",
+xH2:"On has estat",xOf:n=>"de "+n+" experiències que t'exigeixen",xNone:"Encara no n'has marcat cap.",xNext:"El teu proper repte",xNextP:"Les experiències que encara no has viscut solen ser la manera més ràpida de créixer.",
+again:"Tornar a començar",toFull:"Continuar amb la versió completa →",credit:"Model d'autoreflexió propi de Fran Mondaca. Les teves respostes es queden en aquest navegador. No és un test psicomètric validat: fes-lo servir per obrir una conversa sobre el teu desenvolupament.",toAssess:"← Totes les avaluacions",
+pat:{p1:["Curiós, però prudent amb els experiments","Gaudeixes amb problemes nous i oberts, però puntues baix provar mètodes sense validar. El pas és convertir la curiositat en proves petites i segures, amb una pregunta clara."],
+p2:["Còmode amb el desconegut, menys segur de donar-li forma","Mantens la calma i continues avançant en la incertesa, però atribueixes els resultats més a les circumstàncies que a tu. Fixa't on els teus actes han marcat la diferència."],
+p3:["Ràpid per adaptar-te, més lleuger amb els plans","Canvies de rumb amb facilitat quan les coses es mouen. Un pla senzill i visible ajudaria que altres et seguissin."],
+p4:["Et mouen els objectius compartits, no l'estatus","La teva energia ve de treballar amb altres cap a una cosa comuna. Els rols basats en visibilitat i jerarquia et poden esgotar."],
+p5:["Consultes molt; posa't una data","Demanar moltes opinions és una fortalesa. Fixa una data per decidir i que les aportacions no endarrereixin la decisió."],
+p6:["Experimentador amb mirada escèptica","Proves coses noves i comproves l'evidència. Aquesta és la base de decidir bé amb IA."]}}};
+
+/* ---------- language ---------- */
+let lang=(new URLSearchParams(location.search).get("lang")||(()=>{try{return localStorage.getItem("lang")}catch(e){return null}})()||"en").toLowerCase(); if(!UI[lang]) lang="en";
+const EN=JSON.parse(JSON.stringify(FACETS)), EXP_EN=EXPERIENCES.map(x=>x.slice());
+function applyBank(){
+  for(const d in FACETS) for(const f in FACETS[d].items){const it=FACETS[d].items[f], e=EN[d].items[f], t=lang!=="en"&&TR[lang][f];
+    it.n=t?t.n:e.n; it.d=t?t.d:e.d; if(e.tip) it.tip=t&&t.tip?t.tip:e.tip; it.p=t?t.p:e.p; if(e.m) it.m=t&&t.m?t.m:e.m;}
+  EXPERIENCES.forEach((x,i)=>x[1]=lang!=="en"?TR[lang].EXP[i]:EXP_EN[i][1]);
+}
+const U=k=>UI[lang][k];
+/* ---------- blocks ---------- */
+function buildBlocks(){
+  const C=Object.keys(FACETS.C.items), T=Object.keys(FACETS.T.items), M=Object.keys(FACETS.M.items), D=Object.keys(FACETS.D.items);
+  const use={}; const take=(dim,f,neg)=>{const it=FACETS[dim].items[f]; use[f]=use[f]||0;
+    if(neg&&it.m&&it.m.length) return {f,dim,t:it.m[0],neg:true};
+    const t=it.p[use[f]%it.p.length]; use[f]++; return {f,dim,t,neg:false}};
+  const B={C:[],T:[],M:[],D:[]};
+  for(let b=0;b<12;b++) B.C.push([0,1,2,3].map(j=>take("C",C[(b+3*j)%12],j===b%4)));
+  for(let b=0;b<9;b++) B.T.push([0,1,2,3].map(j=>take("T",T[(2*b+j)%6],j===b%4)));
+  for(let b=0;b<5;b++) B.M.push(M.map((f,j)=>({f,dim:"M",t:FACETS.M.items[f].p[b],neg:false})).sort((a,c)=>((a.f.charCodeAt(1)*7+b*3)%11)-((c.f.charCodeAt(1)*7+b*3)%11)));
+  for(let b=0;b<6;b++) B.D.push([0,1,2,3].map(j=>take("D",D[j],j===b%4&&b>=2)));
+  return B;
+}
+applyBank(); let BL=buildBlocks();
+const PLAN={short:{C:[0,1,2,3,4,5],T:[0,1,2,3],M:[0,1],D:[0,1,2]},full:{C:[...Array(12).keys()],T:[...Array(9).keys()],M:[0,1,2,3,4],D:[0,1,2,3,4,5]}};
+const ORDER=["X","C","T","M","D"];
+const DIMNAME=new Proxy({},{get:(o,k)=>U("dim")[k]});
+
+let S={mode:null,i:0,ans:{},exp:{}}, EXAMPLE=false;
+function steps(){const p=PLAN[S.mode]; const st=[{k:"X"}]; ["C","T","M","D"].forEach(d=>p[d].forEach(b=>st.push({k:d,b}))); return st}
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function render(){
+  const app=$("#app");
+  if(!S.mode){ app.innerHTML=`
+    <p class="label"><i class="dot"></i>${U("tag")}</p>
+    <h1>${U("name")}</h1>
+    <p class="tagline">${U("tagline")}</p>
+    <button class="exs" id="ex"><span class="exs-eye"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="exs-txt"><span class="exs-tag">${U("exPill")}</span><b>${U("exCta")}</b></span><span class="exs-go">→</span></button>
+    <p class="lead">${U("lead")}</p>
+    <div class="paths">
+      <button class="path" data-mode="short"><b>${U("short")}</b><span class="meta">${U("shortMeta")}</span><p>${U("shortDesc")}</p><span class="go">${U("start")}</span></button>
+      <button class="path" data-mode="full"><b>${U("full")}</b><span class="meta">${U("fullMeta")}</span><p>${U("fullDesc")}</p><span class="go">${U("start")}</span></button>
+    </div>
+    <div class="dims">${ORDER.map(k=>`<span>${DIMNAME[k]}</span>`).join("")}</div>
+    <p class="fine">${U("fine")}</p>`;
+    app.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>{S={mode:b.dataset.mode,i:0,ans:{},exp:{}};render()});
+    $("#ex").onclick=()=>{EXAMPLE=true; S=exampleState(); render()};
+    return;}
+  const st=steps();
+  if(S.i>=st.length) return report();
+  const s=st[S.i], pct=S.i/st.length*100;
+  let h=`<div class="top"><button class="back" id="back">${U("back")}</button><span class="label">${DIMNAME[s.k]} · ${S.i+1} / ${st.length}</span></div><div class="line"><i style="width:${pct}%"></i></div>`;
+  if(s.k==="X"){
+    h+=`<h2>${U("xH")}</h2><p class="why">${U("xWhy")}</p>
+    <div class="xp">${EXPERIENCES.map(([id,t])=>`<label class="${S.exp[id]?"on":""}"><input type="checkbox" data-x="${id}" ${S.exp[id]?"checked":""}><span>${esc(t)}</span></label>`).join("")}</div>
+    <div class="nav"><button class="btn" id="next">${U("cont")}</button></div>`;
+  }else{
+    const blk=BL[s.k][s.b], key=s.k+s.b, a=S.ans[key]||{};
+    const mot=s.k==="M";
+    h+=`<h2>${mot?U("mH"):U("qH")}</h2><p class="why">${U("intro")[s.k]}</p>
+    <div class="blk"><div class="hd"><span></span><span>${U("most")}</span><span>${U("least")}</span></div>
+    ${blk.map((it,i)=>`<div class="row"><span class="st">${esc(it.t)}</span><button class="pick ${a.most===i?"on":""}" data-p="most" data-i="${i}" aria-label="Most like me">●</button><button class="pick ${a.least===i?"on":""}" data-p="least" data-i="${i}" aria-label="Least like me">●</button></div>`).join("")}</div>
+    <div class="nav"><button class="btn" id="next" ${a.most==null||a.least==null?"disabled":""}>${U("cont")}</button></div>`;
+  }
+  app.innerHTML=h;
+  $("#back").onclick=()=>{if(S.i===0){S.mode=null}else S.i--; render()};
+  app.querySelectorAll("[data-x]").forEach(c=>c.onchange=()=>{S.exp[c.dataset.x]=c.checked; c.parentNode.classList.toggle("on",c.checked)});
+  app.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{const key=s.k+s.b, a=S.ans[key]=S.ans[key]||{}, i=+b.dataset.i, p=b.dataset.p, o=p==="most"?"least":"most";
+    a[p]=i; if(a[o]===i) delete a[o]; render()});
+  const nx=$("#next"); if(nx) nx.onclick=()=>{S.i++; render(); window.scrollTo(0,0)};
+}
+
+/* ---------- scoring ---------- */
+function scores(){
+  const sum={}, n={}, st=steps();
+  st.forEach(s=>{ if(s.k==="X") return; const blk=BL[s.k][s.b], a=S.ans[s.k+s.b]||{};
+    blk.forEach((it,i)=>{ n[it.f]=(n[it.f]||0)+1; let v=0; if(a.most===i) v=it.neg?-1:1; if(a.least===i) v=it.neg?1:-1; sum[it.f]=(sum[it.f]||0)+v }) });
+  const out={}; for(const f in n) out[f]=Math.round((sum[f]+n[f])/(2*n[f])*100);
+  return out;
+}
+function rel(dim,sc){const ids=Object.keys(FACETS[dim].items).filter(f=>sc[f]!=null); return ids.map(f=>({f,v:sc[f],...FACETS[dim].items[f]})).sort((a,b)=>b.v-a.v)}
+
+function patterns(sc){
+  const P=[], hi=f=>sc[f]>=60, lo=f=>sc[f]<=40;
+  if(lo("C3")&&hi("T4")) P.push(U("pat").p1);
+  if(lo("T6")&&(hi("C2")||hi("T1"))) P.push(U("pat").p2);
+  if(lo("C4")&&hi("C2")) P.push(U("pat").p3);
+  if(hi("M1")&&lo("M3")) P.push(U("pat").p4);
+  if(hi("D2")&&lo("D1")) P.push(U("pat").p5);
+  if(hi("D4")&&hi("C3")) P.push(U("pat").p6);
+  return P.slice(0,3);
+}
+
+function report(){
+  const sc=scores(), C=rel("C",sc), T=rel("T",sc), M=rel("M",sc), D=rel("D",sc);
+  const top=C.slice(0,5), dev=C.slice(-3).reverse(), xp=EXPERIENCES.filter(([id])=>S.exp[id]), notxp=EXPERIENCES.filter(([id])=>!S.exp[id]);
+  const bar=x=>`<div class="bar"><span>${esc(x.n)}</span><i><b style="width:${x.v}%"></b></i><em>${x.v}</em></div>`;
+  const P=patterns(sc);
+  $("#app").innerHTML=`${EXAMPLE?`<p class="ex-banner">${U("exB")} <a href="#" id="own">${U("own")}</a></p>`:""}
+  <p class="label"><i class="dot"></i>${U("repL")(S.mode)}</p>
+  <h1>${U("repH")}</h1>
+  <p class="tagline">${U("repT")}</p>
+  <div class="grid2">
+    <div class="panel"><h3>${U("strH")}</h3><ol class="tops">${top.map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.d)}</span></li>`).join("")}</ol></div>
+    <div class="panel"><h3>${U("devH")}</h3><ol class="tops dev">${dev.map(x=>`<li><b>${esc(x.n)}</b><span>${esc(x.tip)}</span></li>`).join("")}</ol></div>
+  </div>
+  ${P.length?`<div class="panel"><h3>${U("patH")}</h3>${P.map(p=>`<div class="fix"><b>${esc(p[0])}</b><p>${esc(p[1])}</p></div>`).join("")}</div>`:""}
+  <div class="grid2">
+    <div class="panel"><h3>${U("tH")}</h3>${T.map(bar).join("")}</div>
+    <div class="panel"><h3>${U("dH")}</h3>${D.map(bar).join("")}<p class="note">${U("dNote")}</p></div>
+  </div>
+  <div class="panel"><h3>${U("mH2")}</h3><div class="mot">${M.map((x,i)=>`<div class="${i<2?"on":i>3?"off":""}"><b>${i+1} · ${esc(x.n)}</b><span>${esc(x.d)}</span></div>`).join("")}</div>
+    <p class="note">${U("mNote")}</p></div>
+  <div class="panel"><h3>${U("xH2")}</h3><p class="big">${xp.length} <small>${U("xOf")(EXPERIENCES.length)}</small></p>
+    <p class="note">${xp.length?esc(xp.map(x=>x[1]).join(" · ")):U("xNone")}</p>
+    ${notxp.length?`<div class="fix"><b>${U("xNext")}</b><p>${esc(notxp.slice(0,3).map(x=>x[1]).join(" · "))}. ${U("xNextP")}</p></div>`:""}</div>
+  <div class="actions"><button class="btn ghost" id="again">${U("again")}</button>${S.mode==="short"&&!EXAMPLE?`<button class="btn" id="full">${U("toFull")}</button>`:""}</div>
+  <p class="fine">${U("credit")}</p>`;
+  const own=$("#own"); if(own) own.onclick=e=>{e.preventDefault(); EXAMPLE=false; S={mode:null,i:0,ans:{},exp:{}}; render()};
+  $("#again").onclick=()=>{EXAMPLE=false; S={mode:null,i:0,ans:{},exp:{}}; render()};
+  const fu=$("#full"); if(fu) fu.onclick=()=>{S.mode="full"; const st=steps(); S.i=st.findIndex(s=>s.k!=="X"&&!S.ans[s.k+s.b]); render()};
+  window.scrollTo(0,0);
+}
+
+/* ---------- example (fictional leader) ---------- */
+function exampleState(){
+  const pref={C1:.9,C2:.85,C7:.8,C10:.78,C5:.75,C11:.7,C8:.6,C9:.6,C12:.55,C6:.5,C3:.32,C4:.28,
+    T1:.8,T5:.75,T3:.7,T2:.6,T4:.65,T6:.3,M1:.9,M2:.85,M4:.5,M6:.45,M5:.35,M3:.2,D2:.85,D4:.8,D3:.55,D1:.4};
+  const st={mode:"full",i:0,ans:{},exp:{global:1,influence:1,managers:1,merge:1,change:1,scratch:1,switch:1,scrutiny:1}};
+  S=st; steps().forEach(s=>{ if(s.k==="X") return; const blk=BL[s.k][s.b], v=blk.map(it=>{const q=pref[it.f]||.5; return it.neg?1-q:q});
+    const most=v.indexOf(Math.max(...v)), least=v.indexOf(Math.min(...v)); st.ans[s.k+s.b]={most,least:least===most?(most+1)%blk.length:least}});
+  st.i=steps().length; return st;
+}
+/* ---------- chrome: language and back link ---------- */
+function chrome(){
+  document.documentElement.lang=lang==="en"?"en-GB":lang; document.title=U("name")+" — Fran Mondaca";
+  document.querySelectorAll("[data-lang-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.langBtn===lang)));
+  const ba=document.getElementById("to-assess"); if(ba){ba.textContent=U("toAssess"); ba.href="../maturity/?lang="+lang}
+}
+document.querySelectorAll("[data-lang-btn]").forEach(b=>b.onclick=()=>{lang=b.dataset.langBtn; try{localStorage.setItem("lang",lang)}catch(e){}
+  try{const u=new URL(location.href); u.searchParams.set("lang",lang); history.replaceState(null,"",u)}catch(e){}
+  applyBank(); BL=buildBlocks(); chrome(); render()});
+chrome(); render();
+
+</script></body></html>
