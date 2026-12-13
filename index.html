@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261213-1225">
+<meta name="build" content="20261213-1335">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -188,6 +188,23 @@ body.is-profile .portrait-ask,body:not(.is-profile) .portrait-profile{opacity:0;
 
 
 .topics{margin-top:18px}
+.exp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 18px}
+@media(max-width:760px){.exp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.exp-card{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:12px 13px;cursor:pointer;transition:border-color .15s,transform .15s,background .15s}
+.exp-card:hover{border-color:var(--signal);transform:translateY(-1px)}.exp-card:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.exp-card[aria-pressed="true"]{border:2px solid var(--signal);background:var(--signal-soft);padding:11px 12px}
+.exp-ic{width:34px;height:34px;border-radius:9px;background:var(--signal-soft);color:var(--signal);display:flex;align-items:center;justify-content:center;margin-bottom:4px}.exp-card[aria-pressed="true"] .exp-ic{background:var(--surface)}
+.exp-ic svg{width:19px;height:19px}.exp-card b{font-size:14.5px;line-height:1.25}.exp-s{font-size:12.5px;color:var(--muted);line-height:1.35}
+.exp-label{color:var(--signal)}
+.all-topics{margin-top:6px}.all-topics summary{cursor:pointer;font:700 12.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);list-style:none;display:inline-flex;align-items:center;gap:4px}.all-topics summary::-webkit-details-marker{display:none}.all-topics summary::before{content:"+";font-size:15px;margin-right:4px;color:var(--signal)}.all-topics[open] summary::before{content:"−"}
+.topic-qs:empty{display:none}
+.change-topic{display:none;background:none;border:0;padding:0;margin:0 0 10px;font:700 13px var(--body);color:var(--signal);cursor:pointer}
+#view-ask.started .change-topic{display:inline-block}
+#view-ask.started.picking .exp,#view-ask.started.picking .exp-label{display:grid}#view-ask.started.picking .exp-label{display:block}#view-ask.started.picking .change-topic{display:none}
+.sugg{margin-left:auto;margin-right:10px;font:700 12px var(--body);color:var(--signal);background:var(--signal-soft);border:0;border-radius:999px;padding:5px 11px;cursor:pointer}
+.topic-current:empty{display:none}
+#view-ask.started .exp,#view-ask.started .exp-label{display:none}
+
 .topic-current{color:var(--signal)}
 .topic-qs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 22px;min-height:42px}
 .topic-qs .chip.done{opacity:.5}
@@ -460,7 +477,7 @@ body.is-home .mainnav{visibility:visible}
   <div class="ask">
     <p class="label"><span><i class="dot"></i><span data-i18n="open">Optimistic and curious senior talent leader</span></span></p>
     <h1 id="h-ask" data-i18n="h1">Hi, I'm Fran's <em>conversational profile.</em></h1>
-    <p class="promise" data-i18n="promise">Ask me anything about my professional experience: learning, talent, organisation, leadership, transformation or AI adoption. <b>Every answer comes from my real experience.</b></p>
+    <p class="promise" data-i18n="promise">Ask me anything about my professional experience. <b>Every answer comes from my real experience.</b></p>
 
     <div class="thread" id="thread" aria-live="polite"></div>
 
@@ -470,6 +487,7 @@ body.is-home .mainnav{visibility:visible}
         <textarea id="q" rows="2" maxlength="400" placeholder="Ask me anything about my work…"></textarea>
         <div class="composer-row">
           <span class="counter" id="counter">Press Enter to send</span>
+          <button class="sugg" id="sugg" type="button" hidden></button>
           <button class="send" id="send" type="submit" aria-label="Send" disabled>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10l7-7 7 7M12 3v18"/></svg>
           </button>
@@ -478,18 +496,15 @@ body.is-home .mainnav{visibility:visible}
     </form>
 
     <div class="topics" id="topics">
+      <button class="change-topic" id="change-topic" type="button" data-i18n="changeTopic">← Change topic</button>
+      <p class="label exp-label" data-i18n="startHere">Choose where to start</p>
+      <div class="exp" id="exp"></div>
       <p class="label topic-current" id="topic-current"></p>
       <div class="topic-qs" id="topic-qs"></div>
-      <p class="label" id="topics-label" data-i18n="topics">Explore by topic</p>
-      <div class="topic-pills" id="topic-pills" role="group" aria-labelledby="topics-label"></div>
+      <details class="all-topics" id="all-topics"><summary><span data-i18n="topics">Explore by topic</span><span id="topic-count"></span></summary>
+      <div class="topic-pills" id="topic-pills" role="group" aria-label="Topics"></div></details>
     </div>
 
-    <div class="quick" id="shortcuts">
-      <button class="quick-btn" type="button" data-chip="intro"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M6 21v-1a6 6 0 0 1 12 0v1"/></svg><span>Introduction</span></button>
-      <button class="quick-btn" type="button" data-chip="path"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/></svg><span>My journey</span></button>
-      <button class="quick-btn" type="button" data-chip="looking"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>What I'm looking for</span></button>
-      <button class="quick-btn" type="button" data-chip="contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Contact</span></button>
-    </div>
     <p class="copy" data-i18n="copy">© 2026 Fran Mondaca · All rights reserved. Content and design may not be reproduced without permission.</p>
   </div>
 </main>
@@ -923,10 +938,10 @@ const UI = {
      desc:"Fran Mondaca, Regional Learning, Talent & Organisation Leader. Ask me about learning, talent, organisation, leadership, transformation and AI adoption. Every answer comes from my real experience.",
      open:"Optimistic and curious senior talent leader", place:"Barcelona · Spain",
      h1:"Hi, I'm Fran's <em>conversational profile.</em>",
-     promise:"Ask me anything about my professional experience: learning, talent, organisation, leadership, transformation or AI adoption. <b>Every answer comes from my real experience.</b>",
+     promise:"Ask me anything about my professional experience. <b>Every answer comes from my real experience.</b>",
      placeholder:"Ask me anything about my work…", hint:"Press Enter to send", left:n=>n+" characters left",
      send:"Send", question:"Your question", you:"You", typing:"Fran is typing",
-     chips:{intro:"Introduction",path:"My journey",looking:"What I'm looking for",contact:"Contact"}, topics:"Explore by topic", seePath:"See my full path →",
+     chips:{intro:"Introduction",path:"My journey",looking:"What I'm looking for",contact:"Contact"}, topics:"All topics",startHere:"Choose where to start",changeTopic:"← Change topic",tryQ:"Try: ",useSugg:"Tab ↹ or tap to ask", seePath:"See my full path →",
      ask:"Ask me", profile:"Profile", linkCopied:"Link copied", copyLink:"Copy link", copy:"© 2026 Fran Mondaca · All rights reserved. Content and design may not be reproduced without permission.", homeTag:"Interactive profile", homeLead:"Choose how you'd like to get to know me.", homeAskD:"Pick a question, get a straight answer. Quick and conversational.", homeAskM:(q,t)=>t+" topics →", homeProfT:"Read profile", homeProfD:"Career, results and PhD research, all on one page.", homeProfM:"About 2 minutes →", light:"☀ Light", dark:"☾ Dark", themeLabel:"Toggle light or dark mode", langLabel:"Language",
      fallback:["I don't have a prepared answer for that one yet, and I'd rather not guess.","Try one of these questions, or ask me directly."],
      openProfile:"Open full profile →", tryMaturity:"Try the Learning Ops&Gov maturity assessment →", tryPartners:"Try the Learning Partnership Landscape →", openAssess:"Open the assessments →", openPlaybooks:"Open the playbooks →", tryCulture:"Try Corporate Learning Culture →", tryCoIntel:"Try Co-Intelligence AI Decision Making →", openHF:"Open Human First →", openAIera:"Open Change in the AI era →", openSC:"Open Strategy to Capability →", openResearch:"Open the Lab →", navAssess:"Assessments", seeStory:"Read the full story →", seeAgents:"See the AI agents →", visitStudio:"Visit the Learning Studio →", seeStudio:"Read the full story →", agentHint:"AI agents that could help here:", emailMe:"Email me →", mailSubject:"Hello Fran, from your profile site", mailBody:"Hi Fran,\n\n", readPost:"Read the LinkedIn post →", playGame:"Play the game →", email:"Email"},
@@ -934,10 +949,10 @@ const UI = {
      desc:"Fran Mondaca, Regional Learning, Talent & Organisation Leader. Pregunta'm sobre aprenentatge, talent, organització, lideratge, transformació i adopció de la IA. Cada resposta surt de la meva experiència real.",
      open:"Senior talent leader optimista i curiós", place:"Barcelona · Espanya",
      h1:"Hola, soc el <em>perfil conversacional</em> d'en Fran.",
-     promise:"Pregunta'm el que vulguis sobre la meva experiència professional: aprenentatge, talent, organització, lideratge, transformació o adopció de la IA. <b>Cada resposta surt de la meva experiència real.</b>",
+     promise:"Pregunta'm el que vulguis sobre la meva experiència professional. <b>Cada resposta surt de la meva experiència real.</b>",
      placeholder:"Pregunta'm el que vulguis sobre la meva feina…", hint:"Prem Retorn per enviar", left:n=>"Queden "+n+" caràcters",
      send:"Envia", question:"La teva pregunta", you:"Tu", typing:"En Fran està escrivint",
-     chips:{intro:"Presentació",path:"El meu camí",looking:"Què busco",contact:"Contacte"}, topics:"Explora per temes", seePath:"Mira tot el meu camí →",
+     chips:{intro:"Presentació",path:"El meu camí",looking:"Què busco",contact:"Contacte"}, topics:"Tots els temes",startHere:"Tria per on començar",changeTopic:"← Canvia de tema",tryQ:"Prova: ",useSugg:"Tab ↹ o toca per preguntar", seePath:"Mira tot el meu camí →",
      ask:"Pregunta'm", profile:"Perfil", linkCopied:"Enllaç copiat", copyLink:"Copia l'enllaç", copy:"© 2026 Fran Mondaca · Tots els drets reservats. No es permet reproduir el contingut ni el disseny sense permís.", homeTag:"Perfil interactiu", homeLead:"Tria com vols conèixer-me.", homeAskD:"Tria una pregunta i rep una resposta directa. Ràpid i conversacional.", homeAskM:(q,t)=>t+" temes →", homeProfT:"Llegeix el perfil", homeProfD:"Trajectòria, resultats i recerca doctoral, tot en una pàgina.", homeProfM:"Uns 2 minuts →", light:"☀ Clar", dark:"☾ Fosc", themeLabel:"Canvia entre mode clar i fosc", langLabel:"Idioma",
      fallback:["Encara no tinc una resposta preparada per a això, i prefereixo no endevinar.","Prova amb una d'aquestes preguntes o pregunta'm directament."],
      openProfile:"Obre el perfil complet →", tryMaturity:"Prova l'avaluació de maduresa Learning Ops&Gov →", tryPartners:"Prova el Learning Partnership Landscape →", openAssess:"Obre les avaluacions →", openPlaybooks:"Obre els playbooks →", tryCulture:"Prova Cultura corporativa d'aprenentatge →", tryCoIntel:"Prova Co-Intelligence AI Decision Making →", openHF:"Obre Human First →", openAIera:"Obre Change in the AI era →", openSC:"Obre Strategy to Capability →", openResearch:"Obre el Lab →", navAssess:"Avaluacions", seeStory:"Llegeix la història completa →", seeAgents:"Mira els agents d'IA →", visitStudio:"Visita el Learning Studio →", seeStudio:"Llegeix la història completa →", agentHint:"Agents d'IA que hi poden ajudar:", emailMe:"Envia'm un correu →", mailSubject:"Hola Fran, des del teu perfil web", mailBody:"Hola Fran,\n\n", readPost:"Llegeix el post a LinkedIn →", playGame:"Juga-hi →", email:"Correu"},
@@ -945,10 +960,10 @@ const UI = {
      desc:"Fran Mondaca, Regional Learning, Talent & Organisation Leader. Pregúntame sobre aprendizaje, talento, organización, liderazgo, transformación y adopción de IA. Cada respuesta sale de mi experiencia real.",
      open:"Senior talent leader optimista y curioso", place:"Barcelona · España",
      h1:"Hola, soy el <em>perfil conversacional</em> de Fran.",
-     promise:"Pregúntame lo que quieras sobre mi experiencia profesional: aprendizaje, talento, organización, liderazgo, transformación o adopción de IA. <b>Cada respuesta sale de mi experiencia real.</b>",
+     promise:"Pregúntame lo que quieras sobre mi experiencia profesional. <b>Cada respuesta sale de mi experiencia real.</b>",
      placeholder:"Pregúntame lo que quieras sobre mi trabajo…", hint:"Pulsa Intro para enviar", left:n=>"Quedan "+n+" caracteres",
      send:"Enviar", question:"Tu pregunta", you:"Tú", typing:"Fran está escribiendo",
-     chips:{intro:"Presentación",path:"Mi camino",looking:"Qué busco",contact:"Contacto"}, topics:"Explora por temas", seePath:"Ver todo mi camino →",
+     chips:{intro:"Presentación",path:"Mi camino",looking:"Qué busco",contact:"Contacto"}, topics:"Todos los temas",startHere:"Elige por dónde empezar",changeTopic:"← Cambiar de tema",tryQ:"Prueba: ",useSugg:"Tab ↹ o toca para preguntar", seePath:"Ver todo mi camino →",
      ask:"Pregúntame", profile:"Perfil", linkCopied:"Enlace copiado", copyLink:"Copiar enlace", copy:"© 2026 Fran Mondaca · Todos los derechos reservados. No se permite reproducir el contenido ni el diseño sin permiso.", homeTag:"Perfil interactivo", homeLead:"Elige cómo quieres conocerme.", homeAskD:"Elige una pregunta y recibe una respuesta directa. Rápido y conversacional.", homeAskM:(q,t)=>t+" temas →", homeProfT:"Lee el perfil", homeProfD:"Trayectoria, resultados e investigación doctoral, todo en una página.", homeProfM:"Unos 2 minutos →", light:"☀ Claro", dark:"☾ Oscuro", themeLabel:"Cambiar entre modo claro y oscuro", langLabel:"Idioma",
      fallback:["Todavía no tengo una respuesta preparada para eso, y prefiero no adivinar.","Prueba con una de estas preguntas o pregúntame directamente."],
      openProfile:"Abrir el perfil completo →", tryMaturity:"Prueba la evaluación de madurez Learning Ops&Gov →", tryPartners:"Prueba el Learning Partnership Landscape →", openAssess:"Abrir las evaluaciones →", openPlaybooks:"Abrir los playbooks →", tryCulture:"Prueba Cultura corporativa de aprendizaje →", tryCoIntel:"Prueba Co-Intelligence AI Decision Making →", openHF:"Abrir Human First →", openAIera:"Abrir Change in the AI era →", openSC:"Abrir Strategy to Capability →", openResearch:"Abrir el Lab →", navAssess:"Evaluaciones", seeStory:"Leer la historia completa →", seeAgents:"Ver los agentes de IA →", visitStudio:"Visita el Learning Studio →", seeStudio:"Leer la historia completa →", agentHint:"Agentes de IA que pueden ayudar aquí:", emailMe:"Escríbeme un email →", mailSubject:"Hola Fran, desde tu perfil web", mailBody:"Hola Fran,\n\n", readPost:"Leer el post en LinkedIn →", playGame:"Jugar →", email:"Email"}
@@ -1433,7 +1448,7 @@ function applyLang(){
   {const np=document.getElementById("nav-play"); if(np){np.href="playbooks/?lang="+lang}}
   {const nr=document.getElementById("nav-research"); if(nr){nr.href="research/?lang="+lang}}
   document.querySelectorAll("[data-chip]").forEach(n=>{n.querySelector("span").textContent=t.chips[n.dataset.chip]});
-  ta.placeholder=t.placeholder; send.setAttribute("aria-label",t.send); $("#q-label").textContent=t.question;
+  ta.placeholder=sugg?t.tryQ+sugg.q[lang]:t.placeholder; {const sb=$("#sugg"); if(sb) sb.textContent=t.useSugg} send.setAttribute("aria-label",t.send); $("#q-label").textContent=t.question;
   document.querySelectorAll("[data-lang-btn]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.langBtn===lang)));
   document.querySelectorAll(".l-block").forEach(b=>b.hidden=b.dataset.l!==lang);
   $("#lang-group").setAttribute("aria-label",t.langLabel); tb.setAttribute("aria-label",t.themeLabel);
@@ -1470,21 +1485,66 @@ function nextQuestions(fromDim,n){
   return out;
 }
 let lastDim="who";
+const EXP_WELCOME={"who": {"en": "Happy to introduce myself. Start with whatever helps you most:", "es": "Encantado de presentarme. Empieza por lo que más te ayude:", "ca": "Encantat de presentar-me. Comença pel que més t'ajudi:"}, "gov": {"en": "Learning governance is where I've spent most of my career: run learning like a business, govern it like a network. Start wherever is most useful for you:", "es": "La gobernanza del aprendizaje es donde he pasado gran parte de mi carrera: gestionar el aprendizaje como un negocio y gobernarlo como una red. Empieza por donde te sea más útil:", "ca": "La governança de l'aprenentatge és on he passat bona part de la meva carrera: gestionar l'aprenentatge com un negoci i governar-lo com una xarxa. Comença per on et sigui més útil:"}, "ai": {"en": "AI is changing the work itself, not just how we learn. Here's where I'd start the conversation:", "es": "La IA está cambiando el trabajo en sí, no solo cómo aprendemos. Así empezaría yo la conversación:", "ca": "La IA està canviant la feina en si, no només com aprenem. Així començaria jo la conversa:"}, "lead": {"en": "Leading teams across regions and through change is a big part of my work. Pick a starting point:", "es": "Liderar equipos entre regiones y a través del cambio es una parte importante de mi trabajo. Elige un punto de partida:", "ca": "Liderar equips entre regions i a través del canvi és una part important de la meva feina. Tria un punt de partida:"}, "ops": {"en": "Learning operations means running learning as a reliable operation, measured by the value it creates. Start here:", "es": "Las operaciones de aprendizaje consisten en hacer funcionar el aprendizaje como una operación fiable, medida por el valor que crea. Empieza aquí:", "ca": "Les operacions d'aprenentatge consisteixen a fer funcionar l'aprenentatge com una operació fiable, mesurada pel valor que crea. Comença aquí:"}, "maturity": {"en": "My Learning Operations Maturity model has five levels, and you move one at a time. Start with:", "es": "Mi modelo Learning Operations Maturity tiene cinco niveles, y se avanza de uno en uno. Empieza por:", "ca": "El meu model Learning Operations Maturity té cinc nivells, i s'avança d'un en un. Comença per:"}, "spend": {"en": "You can't govern what you can't see. Here's how I approach learning spend and partners:", "es": "No puedes gobernar lo que no ves. Así abordo el gasto en formación y los partners:", "ca": "No pots governar el que no veus. Així abordo la despesa en formació i els partners:"}, "kpis": {"en": "A few indicators, defined once, and a review that acts on exceptions. Start with:", "es": "Pocos indicadores, definidos una vez, y una revisión que actúa sobre las excepciones. Empieza por:", "ca": "Pocs indicadors, definits una vegada, i una revisió que actua sobre les excepcions. Comença per:"}, "tools": {"en": "I've built free assessments and playbooks from my own practice. Here's what's there:", "es": "He creado evaluaciones y playbooks gratuitos a partir de mi práctica. Esto es lo que hay:", "ca": "He creat avaluacions i playbooks gratuïts a partir de la meva pràctica. Això és el que hi ha:"}, "vision": {"en": "Here's where I think work, talent and learning are heading:", "es": "Así veo hacia dónde van el trabajo, el talento y el aprendizaje:", "ca": "Així veig cap on van la feina, el talent i l'aprenentatge:"}, "research": {"en": "Alongside my practice, I research AI and talent in my PhD, and I've taught at universities. Start with:", "es": "Junto a mi práctica, investigo la IA y el talento en mi doctorado, y he dado clase en universidades. Empieza por:", "ca": "Al costat de la meva pràctica, investigo la IA i el talent al meu doctorat, i he fet classe a universitats. Comença per:"}, "beyond": {"en": "Beyond the CV: what I'm proud of, the impact I've had, and life outside work. Pick one:", "es": "Más allá del CV: de qué estoy orgulloso, el impacto que he tenido y la vida fuera del trabajo. Elige uno:", "ca": "Més enllà del CV: de què estic orgullós, l'impacte que he tingut i la vida fora de la feina. Tria'n un:"}};
+let curExp=null, nAns=0, sugg=null;
+function startExp(id){
+  if(busy) return; const e=EXP.find(x=>x.id===id); if(!e) return;
+  curExp=id; nAns=0; activeExp=null; openDim=null; setSugg(null);
+  viewAsk.classList.add("started"); viewAsk.classList.remove("picking"); clearFollowups();
+  const first=QA.find(x=>x.id===e.qs[0]); if(first) lastDim=first.d;
+  bubble("assistant",[EXP_WELCOME[id][lang]]);
+  const d=el("div","shortcuts"); d.style.marginTop="0";
+  e.qs.map(q=>QA.find(x=>x.id===q)).filter(x=>x&&!asked.has(x.id)).slice(0,3).forEach(x=>{const b=el("button","chip",x.q[lang]); b.type="button"; b.onclick=()=>{d.remove(); ask(x.q[lang],x)}; d.appendChild(b)});
+  thread.appendChild(d); renderTopics();
+}
+function nextFor(n){
+  const out=[], add=x=>{if(x&&!asked.has(x.id)&&x.id!=="contact"&&!out.includes(x)&&out.length<n) out.push(x)};
+  const e=EXP.find(x=>x.id===curExp); if(e) e.qs.forEach(q=>add(QA.find(x=>x.id===q)));
+  QA.filter(x=>x.d===lastDim).forEach(add);
+  nextQuestions(lastDim,n).forEach(add);
+  return out;
+}
+function setSugg(q){
+  sugg=q||null; const sb=$("#sugg");
+  ta.placeholder=sugg?T().tryQ+sugg.q[lang]:T().placeholder;
+  if(sb){sb.hidden=!sugg; sb.textContent=T().useSugg}
+}
 function offerFollowups(){
-  const s=nextQuestions(lastDim,3); if(!s.length) return;
+  nAns++; if(nAns>=2){const n=nextFor(1); setSugg(n[0]); return}
+  setSugg(null); const s=nextFor(2); if(!s.length) return;
   const d=el("div","shortcuts"); d.style.marginTop="0";
   s.forEach(x=>{const b=el("button","chip",x.q[lang]); b.type="button"; b.dataset.q=x.id; b.onclick=()=>{d.remove(); ask(x.q[lang],x)}; d.appendChild(b)});
   thread.appendChild(d);
 }
 /* topics */
-let openDim="who";
+const EXP_ICONS={"user": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21c0-4 4-6 8-6s8 2 8 6\"/>", "gov": "<path d=\"M3 10l9-6 9 6\"/><path d=\"M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18\"/>", "ai": "<path d=\"M12 3l1.8 4.7L18 9.5l-4.2 1.8L12 16l-1.8-4.7L6 9.5l4.2-1.8z\"/><path d=\"M18 15l.8 2.2L21 18l-2.2.8L18 21l-.8-2.2L15 18l2.2-.8z\"/>", "team": "<circle cx=\"9\" cy=\"8\" r=\"3\"/><circle cx=\"17\" cy=\"9\" r=\"2.5\"/><path d=\"M3 20c0-3.3 2.7-5 6-5s6 1.7 6 5M15 15.5c3 0 6 1.3 6 4.5\"/>", "gauge": "<path d=\"M4 18a8 8 0 1 1 16 0\"/><path d=\"M12 18l4-6\"/>", "coins": "<ellipse cx=\"9\" cy=\"7\" rx=\"6\" ry=\"3\"/><path d=\"M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7\"/><path d=\"M15 11c3.3 0 6 1.3 6 3v4c0 1.7-2.7 3-6 3s-6-1.3-6-3\"/>", "chart": "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/>", "tool": "<path d=\"M4 20h16M6 16l4-10 4 6 4-4\"/>", "compass": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M15.5 8.5l-2 5-5 2 2-5z\"/>", "book": "<path d=\"M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z\"/><path d=\"M4 21V5\"/>", "heart": "<path d=\"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z\"/>"};
+const EXP=[{"id": "who", "ic": "user", "al": ["who"], "qs": ["intro", "path", "skills", "looking"], "l": {"en": "Get to know me", "es": "Conóceme", "ca": "Coneix-me"}, "s": {"en": "Who I am, in two minutes", "es": "Quién soy, en dos minutos", "ca": "Qui soc, en dos minuts"}},{"id": "gov", "ic": "gov", "al": ["gov", "governance", "partnerships", "sponsors"], "qs": ["governance", "gov-bodies", "gov-start", "ops-philosophy"], "l": {"en": "Learning governance", "es": "Gobernanza del aprendizaje", "ca": "Governança de l'aprenentatge"}, "s": {"en": "Run it like a business", "es": "Gestiónalo como un negocio", "ca": "Gestiona-la com un negoci"}},{"id": "ai", "ic": "ai", "al": ["ai", "technology", "agents", "agentic", "agentic-ai"], "qs": ["ai", "agents", "aiops-see", "aiskills"], "l": {"en": "AI in talent and learning", "es": "IA en talento y aprendizaje", "ca": "IA en talent i aprenentatge"}, "s": {"en": "Agents, adoption, decisions", "es": "Agentes, adopción, decisiones", "ca": "Agents, adopció, decisions"}},{"id": "lead", "ic": "team", "al": ["lead", "leadership", "talent", "org", "change", "od", "regional", "regions", "region", "latam", "emea", "multicountry"], "qs": ["style", "change", "scale", "leaders"], "l": {"en": "Leadership and change", "es": "Liderazgo y cambio", "ca": "Lideratge i canvi"}, "s": {"en": "Teams, regions, transformation", "es": "Equipos, regiones, transformación", "ca": "Equips, regions, transformació"}},{"id": "ops", "ic": "gauge", "al": ["ops", "operations", "learnops", "value"], "qs": ["ops-value", "learnops", "ops-profiles", "ops-reach"], "l": {"en": "Learning operations", "es": "Operaciones de aprendizaje", "ca": "Operacions d'aprenentatge"}, "s": {"en": "Value, cost and delivery", "es": "Valor, coste y entrega", "ca": "Valor, cost i lliurament"}},{"id": "maturity", "ic": "chart", "al": ["maturity"], "qs": ["mat-what", "mat-levels", "mat-aligned", "mat-evidence"], "l": {"en": "Learning Operations Maturity", "es": "Learning Operations Maturity", "ca": "Learning Operations Maturity"}, "s": {"en": "Five levels, one move at a time", "es": "Cinco niveles, paso a paso", "ca": "Cinc nivells, pas a pas"}},{"id": "spend", "ic": "coins", "al": ["spend", "partners", "suppliers"], "qs": ["sp-handle", "sp-tiers", "sp-tlc", "sp-finance"], "l": {"en": "Spend and partners", "es": "Gasto y partners", "ca": "Despesa i partners"}, "s": {"en": "Every euro in plain sight", "es": "Cada euro a la vista", "ca": "Cada euro a la vista"}},{"id": "kpis", "ic": "chart", "al": ["kpis", "indicators", "review"], "qs": ["kpi-core", "rev-what", "rev-look", "kpi-dont"], "l": {"en": "Indicators and review", "es": "Indicadores y revisión", "ca": "Indicadors i revisió"}, "s": {"en": "Act on exceptions, see everything", "es": "Actuar sobre las excepciones", "ca": "Actuar sobre les excepcions"}},{"id": "tools", "ic": "tool", "al": ["tools", "assessments", "playbooks", "evaluaciones", "avaluacions"], "qs": ["tools", "assess-learnops", "assess-landscape", "pb-runlearning"], "l": {"en": "Assessments and playbooks", "es": "Evaluaciones y playbooks", "ca": "Avaluacions i playbooks"}, "s": {"en": "Free tools to diagnose and act", "es": "Herramientas gratuitas", "ca": "Eines gratuïtes"}},{"id": "vision", "ic": "compass", "al": ["vision"], "qs": ["vision", "superworker", "stagility", "pathways"], "l": {"en": "My vision", "es": "Mi visión", "ca": "La meva visió"}, "s": {"en": "Where work and learning are going", "es": "Hacia dónde van el trabajo y el aprendizaje", "ca": "Cap on van la feina i l'aprenentatge"}},{"id": "research", "ic": "book", "al": ["edu", "education", "research", "academic", "academia", "teaching"], "qs": ["research", "education", "academic", "theses"], "l": {"en": "Research and teaching", "es": "Investigación y docencia", "ca": "Recerca i docència"}, "s": {"en": "PhD, universities and teaching", "es": "Doctorado, universidades y docencia", "ca": "Doctorat, universitats i docència"}},{"id": "beyond", "ic": "heart", "al": ["beyond", "impact", "wins", "achievements"], "qs": ["outside", "proud", "impact", "gameoflife"], "l": {"en": "Beyond the CV", "es": "Más allá del CV", "ca": "Més enllà del CV"}, "s": {"en": "Achievements, impact and life", "es": "Logros, impacto y vida", "ca": "Fites, impacte i vida"}}];
+const EXP_DEF=["who","gov","ai","lead"];
+const EXP_SETS={"default":EXP_DEF,governance:["who","gov","ai","spend"],operations:["ops","maturity","spend","kpis"],leadership:["who","lead","vision","ai"],academic:["who","research","vision","ai"]};
+let expCards=EXP_DEF.slice(), activeExp=null;
+(function(){try{const p=new URLSearchParams(location.search), st=(p.get("set")||"").toLowerCase(); if(EXP_SETS[st]){expCards=EXP_SETS[st].slice(); if(st==="governance"&&!p.get("topic")) activeExp="gov"}
+  const c=(p.get("cards")||"").toLowerCase().split(",").map(x=>x.trim()).filter(Boolean);
+  const res=c.map(x=>(EXP.find(e=>e.id===x||e.al.includes(x))||{}).id).filter(Boolean); const uniq=[...new Set(res)].slice(0,4);
+  if(uniq.length) expCards=uniq;
+  const tp=(p.get("topic")||"").toLowerCase(); if(tp){const e=EXP.find(e=>e.id===tp||e.al.includes(tp)); if(e){activeExp=e.id; if(!expCards.includes(e.id)) expCards=[e.id,...expCards].slice(0,4); else expCards=[e.id,...expCards.filter(x=>x!==e.id)]}}
+}catch(e){}})();
+function renderExp(){
+  const box=$("#exp"); if(!box) return; box.innerHTML="";
+  expCards.forEach(id=>{const e=EXP.find(x=>x.id===id); const b=el("button","exp-card"); b.type="button"; b.setAttribute("aria-pressed",String(activeExp===id));
+    b.innerHTML=`<span class="exp-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${EXP_ICONS[e.ic]}</svg></span><b></b><span class="exp-s"></span>`;
+    b.querySelector("b").textContent=e.l[lang]; b.querySelector(".exp-s").textContent=e.s[lang];
+    b.onclick=()=>startExp(id); box.appendChild(b)});
+}
+let openDim=null;
 function renderTopics(){
+  renderExp(); const tc=$("#topic-count"); if(tc) tc.textContent=" ("+DIMS.length+")";
   const pills=$("#topic-pills"), qs=$("#topic-qs"); pills.innerHTML="";
   DIMS.forEach(dm=>{const b=el("button","topic",dm.l[lang]); b.type="button"; b.setAttribute("aria-pressed",String(openDim===dm.id));
-    b.onclick=()=>{openDim=dm.id; renderTopics()}; pills.appendChild(b)});
-  const dim=DIMS.find(d=>d.id===openDim); $("#topic-current").textContent=dim?dim.l[lang]:"";
+    b.onclick=()=>{openDim=dm.id; activeExp=null; renderTopics()}; pills.appendChild(b)});
+  const dim=DIMS.find(d=>d.id===openDim), ex=EXP.find(e=>e.id===activeExp);
+  $("#topic-current").textContent=ex?ex.l[lang]:dim?dim.l[lang]:"";
   qs.innerHTML="";
-  QA.filter(x=>x.d===openDim).forEach(x=>{const b=el("button","chip"+(asked.has(x.id)?" done":""),x.q[lang]); b.type="button";
+  (ex?ex.qs.map(id=>QA.find(x=>x.id===id)).filter(Boolean):QA.filter(x=>x.d===openDim)).forEach(x=>{const b=el("button","chip"+(asked.has(x.id)?" done":""),x.q[lang]); b.type="button";
     b.dataset.q=x.id; b.onclick=()=>ask(x.q[lang],x); qs.appendChild(b)});
 }
 function clearFollowups(){thread.querySelectorAll(".shortcuts").forEach(n=>n.remove())}
@@ -1499,7 +1559,7 @@ async function showAgent(i){
   bubble("user",[Q.q(a[0])]);
   const t=typing(); await wait(700); t.remove();
   bubble("assistant",[Q.val+a[1],Q.does+a[2],Q.gap+a[3],Q.sk+a[4].join(" · ")],{actions:[{label:"seeAgents", href:"research/?lang={lang}#agents"}]});
-  offerFollowups(); renderTopics();
+  offerFollowups(); activeExp=null; openDim=null; renderTopics();
   busy=false; ta.dispatchEvent(new Event("input"));
 }
 async function ask(text, forced){
@@ -1519,14 +1579,17 @@ async function ask(text, forced){
   }else{
     bubble("assistant",T().fallback,{actions:[{label:"emailMe",fn:"mail"},{label:"LinkedIn →",href:CONTACT.linkedin}]});
   }
-  offerFollowups(); renderTopics();
+  offerFollowups(); activeExp=null; openDim=null; renderTopics();
   busy=false; ta.dispatchEvent(new Event("input"));
 }
 
 /* composer */
 ta.addEventListener("input",()=>{ta.style.height="auto"; ta.style.height=Math.min(ta.scrollHeight,180)+"px";
   send.disabled=busy||!ta.value.trim(); $("#counter").textContent=ta.value.length>300?T().left(400-ta.value.length):T().hint});
-ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault(); form.requestSubmit()}});
+ta.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault(); if(!ta.value.trim()&&sugg){const q=sugg; setSugg(null); ask(q.q[lang],q); return} form.requestSubmit()}
+  if(e.key==="Tab"&&!e.shiftKey&&!ta.value.trim()&&sugg){e.preventDefault(); const q=sugg; setSugg(null); ask(q.q[lang],q)}});
+{const sb=$("#sugg"); if(sb) sb.onclick=()=>{if(sugg){const q=sugg; setSugg(null); ask(q.q[lang],q)}}}
+{const ct=$("#change-topic"); if(ct) ct.onclick=()=>{viewAsk.classList.add("picking"); const x=$("#exp"); if(x) x.scrollIntoView({behavior:reduce.matches?"auto":"smooth",block:"center"})}}
 form.addEventListener("submit",e=>{e.preventDefault(); const v=ta.value; ta.value=""; ta.dispatchEvent(new Event("input")); ask(v)});
 document.querySelectorAll("[data-chip]").forEach(b=>b.addEventListener("click",()=>{const it=QA.find(x=>x.id===b.dataset.chip); ask(it.q[lang],it)}));
 
@@ -1863,10 +1926,11 @@ const TOPIC_ALIAS={who:"who",about:"who",regional:"regional",regions:"regional",
   const t=(new URLSearchParams(location.search).get("topic")||"").toLowerCase(), id=TOPIC_ALIAS[t]||(DIMS.some(d=>d.id===t)?t:null);
   if(!id) return;
   const i=DIMS.findIndex(d=>d.id===id); if(i>0) DIMS.unshift(DIMS.splice(i,1)[0]);
-  openDim=id; lastDim=id;
+  if(!activeExp){openDim=id;} lastDim=id;
   if(!location.hash||location.hash==="#home") history.replaceState(null,"",location.pathname+location.search+"#ask");
 }catch(e){}})();
 renderProjects(); applyLang(); render();
+if(activeExp&&location.hash==="#ask"){const a=activeExp; setTimeout(()=>startExp(a),150)}
 /* shareable links: right-click any question, or use the small link icon on answers and profile sections */
 const CANON="https://franmdkso.github.io/Profile/";
 function shareURL(params,mode){
