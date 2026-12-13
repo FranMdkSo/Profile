@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
-<script src="../gate.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="../gate.js"></script><script src="../analytics.js" defer></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Talent Self-Map — Fran Mondaca</title><meta name="description" content="Talent Self-Map: where you've been, what you can do, how you show up, what moves you and how you decide. A free self-knowledge tool for leaders by Fran Mondaca.">
 <link rel="icon" href="../favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -417,7 +417,7 @@ function report(){
 const FULL={en:{
  btn:"See the full report",back:"← Back to the summary",pdf:"Download PDF",
  nameL:"Name (optional)",roleL:"Role (optional)",namePh:"Shown only on your PDF cover",print:"Create PDF",cancel:"Cancel",
- privacy:"Your name stays on this page and in your PDF. Nothing is saved or sent.",
+ privacy:"Your name stays on this page and in your PDF. It is never saved or sent.",
  shortNote:"Based on the short version. The full version gives a more reliable picture, and you can continue with the answers you have already given.",
  toFull:"Continue with the full version",
  coverL:"Talent Self-Map",coverT:"Your Talent Self-Map",coverS:"A self-knowledge report for leaders",
@@ -515,7 +515,7 @@ const FULL={en:{
 FULL.es={
  btn:"Ver el informe completo",back:"← Volver al resumen",pdf:"Descargar PDF",
  nameL:"Nombre (opcional)",roleL:"Cargo (opcional)",namePh:"Solo aparece en la portada de tu PDF",print:"Crear PDF",cancel:"Cancelar",
- privacy:"Tu nombre se queda en esta página y en tu PDF. No se guarda ni se envía nada.",
+ privacy:"Tu nombre se queda en esta página y en tu PDF. Nunca se guarda ni se envía.",
  shortNote:"Basado en la versión corta. La versión completa da una imagen más fiable, y puedes continuar con las respuestas que ya has dado.",
  toFull:"Continuar con la versión completa",
  coverL:"Talent Self-Map",coverT:"Tu Talent Self-Map",coverS:"Un informe de autoconocimiento para líderes",
@@ -614,7 +614,7 @@ for(const k in FULL.es.fac){ if(FULL.en.fac[k].xp) FULL.es.fac[k].xp=FULL.en.fac
 FULL.ca={
  btn:"Veure l'informe complet",back:"← Tornar al resum",pdf:"Descarregar PDF",
  nameL:"Nom (opcional)",roleL:"Càrrec (opcional)",namePh:"Només surt a la portada del teu PDF",print:"Crear PDF",cancel:"Cancel·lar",
- privacy:"El teu nom es queda en aquesta pàgina i al teu PDF. No es desa ni s'envia res.",
+ privacy:"El teu nom es queda en aquesta pàgina i al teu PDF. No es desa ni s'envia mai.",
  shortNote:"Basat en la versió curta. La versió completa dona una imatge més fiable, i pots continuar amb les respostes que ja has donat.",
  toFull:"Continuar amb la versió completa",
  coverL:"Talent Self-Map",coverT:"El teu Talent Self-Map",coverS:"Un informe d'autoconeixement per a líders",
