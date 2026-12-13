@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261213-1620">
+<meta name="build" content="20261213-1950">
 <script src="../gate.js"></script>
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
@@ -224,6 +224,7 @@ details li b{color:var(--ink)}
 .choice-wrap,.path-wrap{position:relative;display:flex}
 .choice-wrap > .choice,.path-wrap > .path{flex:1}
 .card-share,.path-wrap > .share-btn{position:absolute;top:16px;right:16px;margin:0}
+#h-home .h1-share{position:static;margin-left:10px;vertical-align:middle}
 .aname .share-btn{width:34px;height:34px;vertical-align:.35em}
 #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,12px);background:var(--ink);color:var(--paper);font:600 13.5px var(--body);padding:9px 16px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50}
 #toast.on{opacity:1;transform:translate(-50%,0)}
@@ -365,7 +366,7 @@ details.others p{margin-top:8px;color:var(--muted);font-size:15.5px}
 <!-- ================= HOME ================= -->
 <main id="view-home" class="wrap" aria-labelledby="h-home">
   <p class="label"><span><i class="dot"></i><span data-i18n="homeTag2">Assessments</span></span></p>
-  <h1 id="h-home" data-i18n="homeH1x">Three questions every people leader should be able to answer.</h1>
+  <h1 id="h-home"><span data-i18n="homeH1x">Three questions every people leader should be able to answer.</span> <button class="share-btn card-share h1-share" type="button" data-share="home"></button></h1>
   <p class="home-lead" data-i18n="homeLead2"></p>
   <nav class="qs" id="home-qs" aria-label="Assessments" hidden></nav>
   <section class="fam">
@@ -394,6 +395,7 @@ details.others p{margin-top:8px;color:var(--muted);font-size:15.5px}
         <p class="trig" data-i18n="trPA"></p>
           <span class="go" data-i18n="startAssess">Start assessment →</span>
         </a>
+      <button class="share-btn card-share" type="button" data-share="partners"></button>
       <a class="then" data-pb="supplier-governance" href="../playbooks/#supplier-governance"><span data-i18n="then">Then</span>: Playbook · Supplier Governance →</a>
     </div>
     <div class="choice-wrap">
@@ -437,6 +439,7 @@ details.others p{margin-top:8px;color:var(--muted);font-size:15.5px}
         <p class="trig" data-i18n="trSM"></p>
         <span class="go" data-i18n="startAssess">Start assessment →</span>
       </a>
+      <button class="share-btn card-share" type="button" data-share="selfmap"></button>
       <a class="then" data-pb="human-first" href="../playbooks/#human-first"><span data-i18n="then">Then</span>: Playbook · Human First →</a>
     </div>
   </div>
@@ -1259,7 +1262,11 @@ async function copyLink(url){
   try{await navigator.clipboard.writeText(url)}catch(e){const a=document.createElement("textarea"); a.value=url; a.style.position="absolute"; a.style.left="-9999px"; document.body.appendChild(a); a.select(); try{document.execCommand("copy")}catch(_){} a.remove()}
   toast(t("linkCopied"));
 }
-function shareTarget(k){const [as,v]=k.split(":"); return shareURL(v?{v}:{},AS[as].wiz)}
+function shareTarget(k){const base=/github\.io$/.test(location.hostname)?location.origin+location.pathname:CANON;
+  if(k==="partners") return base+"partners/?lang="+lang;
+  if(k==="selfmap") return base.replace(/maturity\/?$/,"")+"selfmap/?lang="+lang;
+  if(k==="home") return base+"?lang="+lang;
+  const [as,v]=k.split(":"); return shareURL(v?{v}:{},AS[as].wiz)}
 function shareBtn(k){return `<button class="share-btn" type="button" data-share="${k}" title="${esc(t("copyLink"))}" aria-label="${esc(t("copyLink"))}">${LINK_SVG}</button>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-share]"); if(!b) return; e.preventDefault(); e.stopPropagation(); copyLink(shareTarget(b.dataset.share))},true);
 

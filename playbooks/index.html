@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261213-1700">
+<meta name="build" content="20261213-1950">
 <script src="../gate.js"></script>
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
@@ -147,6 +147,7 @@ a.pbc:hover{border-color:var(--signal);transform:translateY(-3px)}
 .pbc li{font-size:13px;color:var(--muted);border:1px solid var(--rule);border-radius:999px;padding:2px 9px}
 .pbc .go{margin-top:auto;font-family:var(--mono);font-size:12.5px;color:var(--signal)}
 .pbc .card-share{position:absolute;top:16px;right:16px;margin:0}
+[id^="umb"]{scroll-margin-top:96px}
 /* guide layout */
 .guide{display:grid;grid-template-columns:250px minmax(0,1fr);gap:36px;padding-block:32px 64px}
 .gnav{position:sticky;top:80px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;padding-right:4px}
@@ -575,19 +576,19 @@ let DONE={}; try{DONE=JSON.parse(localStorage.getItem("fm-pf-done")||"{}")}catch
 const saveDone=()=>{try{localStorage.setItem("fm-pf-done",JSON.stringify(DONE))}catch(e){}};
 /* ---------- landing ---------- */
 function renderHome(){
-  $("#view-home").innerHTML=`<div class="hero"><p class="label"><span><i class="dot"></i>${t("homeTag")}</span></p><h1>${esc(t("homeH1"))}</h1><p class="lead">${esc(t("homeLead"))}</p></div>
-  <section class="umb" aria-labelledby="umb2-h"><div class="umb-head"><div><p class="label">${t("umb2Tag")}</p><h2 id="umb2-h">${esc(t("umb2Name"))}</h2></div><p>${esc(t("umb2Lead"))}</p></div>
+  $("#view-home").innerHTML=`<div class="hero"><p class="label"><span><i class="dot"></i>${t("homeTag")}</span></p><h1>${esc(t("homeH1"))} ${shareBtn("home")}</h1><p class="lead">${esc(t("homeLead"))}</p></div>
+  <section class="umb" aria-labelledby="umb2-h"><div class="umb-head"><div><p class="label">${t("umb2Tag")}</p><h2 id="umb2-h">${esc(t("umb2Name"))} ${shareBtn("home/umb2-h")}</h2></div><p>${esc(t("umb2Lead"))}</p></div>
   <div class="car"><button type="button" class="car-b prev" aria-label="Previous">‹</button><div class="pbcards"><a class="pbc" href="#need-to-impact"><span class="tag">${t("available")}</span><b>${esc(t("niName"))}</b><span class="sub2">${esc(t("niSub"))}</span><p class="d">${esc(t("niDesc"))}</p><ul>${t("niPills").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><span class="go">${t("open")}</span>${shareBtn("need-to-impact","card-share")}</a>
   ${[["operational-forum","of"],["supplier-governance","sg"],["content-lifecycle","cl"]].map(([slug,k])=>`<a class="pbc" href="#${slug}"><span class="tag">${t("available")}</span><b>${esc(t(k+"Name"))}</b><span class="sub2">${esc(t(k+"Sub"))}</span><p class="d">${esc(t(k+"Desc"))}</p><ul>${t(k+"Pills").map(x=>`<li>${esc(x)}</li>`).join("")}</ul><span class="go">${t("open")}</span>${shareBtn(slug,"card-share")}</a>`).join("")}
   ${[].map(k=>`<div class="pbc soon" aria-disabled="true"><span class="tag">${t("soon")}</span><b>${esc(t(k+"Name"))}</b><p class="d">${esc(t(k+"Desc"))}</p><span class="go">${t("inDev")}</span></div>`).join("")}
   </div><button type="button" class="car-b next" aria-label="Next">›</button></div></section>
-  <section class="umb" aria-labelledby="umb-h"><div class="umb-head"><div><p class="label">${t("umbTag")}</p><h2 id="umb-h">${esc(t("umbName"))}</h2></div><p>${esc(t("umbLead"))}</p></div>
+  <section class="umb" aria-labelledby="umb-h"><div class="umb-head"><div><p class="label">${t("umbTag")}</p><h2 id="umb-h">${esc(t("umbName"))} ${shareBtn("home/umb-h")}</h2></div><p>${esc(t("umbLead"))}</p></div>
   <div class="car"><button type="button" class="car-b prev" aria-label="Previous">‹</button><div class="pbcards">${[["ai-era","ai"],["strategy-to-capability","sc"],["human-first","pf"]].map(([slug,k])=>{const o=k==="pf"?{n:PB[slug].ui[lang]&&PB[slug].ui[lang].pfName||UI[lang].pfName,s:UI[lang].pfSub,d:UI[lang].pfDesc,p:UI[lang].pfPills}:{n:t(k+"Name"),s:t(k+"Sub"),d:t(k+"Desc"),p:t(k+"Pills")};
       return `<a class="pbc" href="#${slug}"><span class="tag">${t("available")}</span><b>${esc(o.n)}</b><span class="sub2">${esc(o.s)}</span><p class="d">${esc(o.d)}</p><ul>${o.p.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><span class="go">${t("open")}</span>${shareBtn(slug,"card-share")}</a>`}).join("")}
-    ${[["st"],["cr"]].map(([k])=>`<div class="pbc soon" aria-disabled="true"><span class="tag">${t("soon")}</span><b>${esc(t(k+"Name"))}</b><span class="sub2">${esc(t(k+"Sub"))}</span><p class="d">${esc(t(k+"Desc"))}</p><span class="go">${t("inDev")}</span></div>`).join("")}
+    ${[["st"],["cr"]].map(([k])=>`<div class="pbc soon" aria-disabled="true"><span class="tag">${t("soon")}</span><b>${esc(t(k+"Name"))}</b><span class="sub2">${esc(t(k+"Sub"))}</span><p class="d">${esc(t(k+"Desc"))}</p><span class="go">${t("inDev")}</span>${shareBtn("home/umb-h","card-share")}</div>`).join("")}
   </div><button type="button" class="car-b next" aria-label="Next">›</button></div></section>
-  <section class="umb" aria-labelledby="umb3-h"><div class="umb-head"><div><p class="label">${t("umb3Tag")}</p><h2 id="umb3-h">${esc(t("umb3Name"))}</h2></div><p>${esc(t("umb3Lead"))}</p></div>
-  <div class="car"><button type="button" class="car-b prev" aria-label="Previous">‹</button><div class="pbcards">${["cb","mk","ex","sb"].map(k=>`<div class="pbc soon" aria-disabled="true"><span class="tag">${t("soon")}</span><b>${esc(t(k+"Name"))}</b><span class="sub2">${esc(t(k+"Sub"))}</span><p class="d">${esc(t(k+"Desc"))}</p><span class="go">${t("inDev")}</span></div>`).join("")}
+  <section class="umb" aria-labelledby="umb3-h"><div class="umb-head"><div><p class="label">${t("umb3Tag")}</p><h2 id="umb3-h">${esc(t("umb3Name"))} ${shareBtn("home/umb3-h")}</h2></div><p>${esc(t("umb3Lead"))}</p></div>
+  <div class="car"><button type="button" class="car-b prev" aria-label="Previous">‹</button><div class="pbcards">${["cb","mk","ex","sb"].map(k=>`<div class="pbc soon" aria-disabled="true"><span class="tag">${t("soon")}</span><b>${esc(t(k+"Name"))}</b><span class="sub2">${esc(t(k+"Sub"))}</span><p class="d">${esc(t(k+"Desc"))}</p><span class="go">${t("inDev")}</span>${shareBtn("home/umb3-h","card-share")}</div>`).join("")}
   </div><button type="button" class="car-b next" aria-label="Next">›</button></div></section><p class="copy">${t("copy")}</p>`;
 }function wireCarousels(){document.querySelectorAll(".car").forEach(c=>{const tr=c.querySelector(".pbcards"),p=c.querySelector(".prev"),n=c.querySelector(".next");
   const upd=()=>{p.disabled=tr.scrollLeft<8; n.disabled=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-8};
@@ -938,7 +939,7 @@ function route(){
   $("#view-home").hidden=guide; $("#view-guide").hidden=!guide;
   document.body.classList.toggle("is-home",!guide);
   const nm=" · "+t("pfName")+" — Fran Mondaca";
-  if(!guide){renderHome(); wireCarousels(); document.title=t("titleHome")+" — Fran Mondaca"; window.scrollTo(0,0)}
+  if(!guide){renderHome(); wireCarousels(); document.title=t("titleHome")+" — Fran Mondaca"; window.scrollTo(0,0); if(parts[1]){const el=document.getElementById(parts[1]); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),80)}}
   else if(!parts[1]) {renderIntro(); document.title=t("titleGuide")+" — Fran Mondaca"}
   else if(parts[1]==="cheat") {renderCheat(); document.title=t("cheatBtn")+nm}
   else if(CH().some(c=>c.id===parts[1])) {renderChapter(parts[1],parts[2]); document.title=CH().find(c=>c.id===parts[1]).h+nm}
