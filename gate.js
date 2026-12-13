@@ -12,7 +12,7 @@
   var hide=document.createElement("style"); hide.textContent="body{visibility:hidden!important}"; root.appendChild(hide);
   function block(){
     var lang=(P.get("lang")||"en").slice(0,2);
-    var msg={en:"This link is no longer available.",fr:"Ce lien n'est plus disponible.",es:"Este enlace ya no está disponible.",ca:"Aquest enllaç ja no està disponible.",fr:"Ce lien n’est plus disponible."};
+    var msg={en:"This link is no longer available.",fr:"Ce lien n'est plus disponible.",es:"Este enlace ya no está disponible.",ca:"Aquest enllaç ja no està disponible."};
     hide.textContent="body{visibility:hidden!important;overflow:hidden!important}#fm-gate{visibility:visible!important;position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:24px;background:#F5F2EC;color:#1C2430;font:700 20px/1.4 Georgia,serif;text-align:center}";
     function put(){var g=document.createElement("div");g.id="fm-gate";g.textContent=msg[lang]||msg.en;document.body.appendChild(g)}
     if(document.body) put(); else document.addEventListener("DOMContentLoaded",put);
