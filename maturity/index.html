@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261213-1225">
+<meta name="build" content="20261213-1240">
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
 (function(){try{var m=document.querySelector('meta[name="build"]');if(!m||!window.fetch||location.protocol==="file:")return;var b=m.content;
@@ -281,6 +281,8 @@ details.others p{margin-top:8px;color:var(--muted);font-size:15.5px}
 .nv[aria-current="page"] svg,.nv[aria-pressed="true"] svg{color:var(--signal)}
 @media (max-width:1080px){.nv span{display:none}.nv{padding:8px}}
 @media (max-width:560px){.mainnav{gap:0;margin-right:2px}.nv{padding:7px 6px}}
+.exs{display:flex;align-items:center;gap:14px;width:100%;max-width:560px;margin:14px 0 18px;padding:10px 16px 10px 10px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;background:var(--surface);border:1.5px solid var(--signal);border-radius:14px;transition:transform .15s,box-shadow .15s}.exs:hover{transform:translateY(-1px);box-shadow:0 10px 24px -16px var(--signal)}.exs:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.exs-eye{width:44px;height:44px;flex:none;border-radius:11px;background:var(--signal-soft);color:var(--signal);display:flex;align-items:center;justify-content:center}.exs-txt{flex:1;display:flex;flex-direction:column;gap:4px}.exs-tag{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 9px;border-radius:999px;background:var(--signal);color:var(--paper,#fff)}.exs-txt b{font-size:15.5px;font-weight:700}.exs-go{font-size:20px;color:var(--signal)}
 .ex-link{margin:.2rem 0 .8rem}.ex-link .more-btn{font-weight:700;color:var(--signal,#0E7C6B)}
 .ex-banner{background:#e5f4e4;border:1px solid #0E7C6B33;border-radius:10px;padding:.7rem 1rem;margin:0 0 1rem;font-size:.95rem}.ex-banner a{font-weight:700;color:#0E7C6B}
 .lox-lv{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.lox-lv span{padding:6px 10px;border:1px solid var(--rule);border-radius:999px;font-size:13.5px;color:var(--muted)}.lox-lv span.on{background:var(--signal);border-color:var(--signal);color:#fff}
@@ -559,7 +561,7 @@ orgLens:"Organisation lens",
 startTag:"Maturity assessment",startLead:"Two lenses, scored separately: how well learning <b>runs</b> (demand, cost, delivery, measurement and AI) and how well it is <b>governed</b> (decision rights, standards, money, partners, and risk and data).",
 short:"Short",shortMeta:"10 questions · about 4 minutes",shortDesc:"Your Learning Operations Maturity level, both maps and your first next moves.",
 full:"Full",fullMeta:"26 questions · about 15 minutes",fullDesc:"Every dimension, with the evidence rule, your three next moves, a starter set of indicators, an operating review template and where to start with AI.",
-start:"Start →",private:"Your answers stay in this browser.",exLink:"👁 See an example report first →",exTag:"Example report.",exNote:"A fictional organisation, to show what you get. Your own answers are untouched.",exOwn:"Start your own →",clearPrev:"Clear previous answers",
+start:"Start →",private:"Your answers stay in this browser.",exLink:"👁 See an example report first →",exPill:"Example report",exCta:"See what you get before you start",exTag:"Example report.",exNote:"A fictional organisation, to show what you get. Your own answers are untouched.",exOwn:"Start your own →",clearPrev:"Clear previous answers",
 back:"← Back",shortV:"Short version",fullV:"Full version",
 unitQ:"Which part of the organisation are you assessing?",unitWhy:"Maturity varies across a federation; scoring each unit separately shows where.",
 units:["Global centre","Region","Business","Country","Whole organisation"],
@@ -602,7 +604,7 @@ orgLens:"Lente de organización",
 startTag:"Evaluación de madurez",startLead:"Dos lentes, puntuadas por separado: lo bien que <b>funciona</b> el aprendizaje (demanda, coste, entrega, medición e IA) y lo bien que se <b>gobierna</b> (derechos de decisión, estándares, dinero, partners, y riesgo y datos).",
 short:"Corta",shortMeta:"10 preguntas · unos 4 minutos",shortDesc:"Tu nivel de Learning Operations Maturity, los dos mapas y tus primeros pasos.",
 full:"Completa",fullMeta:"26 preguntas · unos 15 minutos",fullDesc:"Todas las dimensiones, con la regla de evidencia, tus tres siguientes pasos, un conjunto inicial de indicadores, una plantilla de revisión operativa y por dónde empezar con la IA.",
-start:"Empezar →",private:"Tus respuestas se quedan en este navegador.",exLink:"👁 Mira primero un informe de ejemplo →",exTag:"Informe de ejemplo.",exNote:"Una organización ficticia, para que veas lo que obtienes. Tus respuestas no se tocan.",exOwn:"Haz el tuyo →",clearPrev:"Borrar respuestas anteriores",
+start:"Empezar →",private:"Tus respuestas se quedan en este navegador.",exLink:"👁 Mira primero un informe de ejemplo →",exPill:"Informe de ejemplo",exCta:"Mira lo que obtendrás antes de empezar",exTag:"Informe de ejemplo.",exNote:"Una organización ficticia, para que veas lo que obtienes. Tus respuestas no se tocan.",exOwn:"Haz el tuyo →",clearPrev:"Borrar respuestas anteriores",
 back:"← Atrás",shortV:"Versión corta",fullV:"Versión completa",
 unitQ:"¿Qué parte de la organización estás evaluando?",unitWhy:"La madurez varía dentro de una federación; puntuar cada unidad por separado muestra dónde.",
 units:["Centro global","Región","Negocio","País","Toda la organización"],
@@ -645,7 +647,7 @@ orgLens:"Lent d'organització",
 startTag:"Avaluació de maduresa",startLead:"Dues lents, puntuades per separat: com de bé <b>funciona</b> l'aprenentatge (demanda, cost, lliurament, mesura i IA) i com de bé es <b>governa</b> (drets de decisió, estàndards, diners, partners, i risc i dades).",
 short:"Curta",shortMeta:"10 preguntes · uns 4 minuts",shortDesc:"El teu nivell de Learning Operations Maturity, els dos mapes i els teus primers passos.",
 full:"Completa",fullMeta:"26 preguntes · uns 15 minuts",fullDesc:"Totes les dimensions, amb la regla d'evidència, els teus tres passos següents, un conjunt inicial d'indicadors, una plantilla de revisió operativa i per on començar amb la IA.",
-start:"Començar →",exLink:"👁 Mira primer un informe d'exemple →",exTag:"Informe d'exemple.",exNote:"Una organització fictícia, perquè vegis el que obtens. Les teves respostes no es toquen.",exOwn:"Fes el teu →",private:"Les teves respostes es queden en aquest navegador.",clearPrev:"Esborrar les respostes anteriors",
+start:"Començar →",exLink:"👁 Mira primer un informe d'exemple →",exPill:"Informe d'exemple",exCta:"Mira què obtindràs abans de començar",exTag:"Informe d'exemple.",exNote:"Una organització fictícia, perquè vegis el que obtens. Les teves respostes no es toquen.",exOwn:"Fes el teu →",private:"Les teves respostes es queden en aquest navegador.",clearPrev:"Esborrar les respostes anteriors",
 back:"← Enrere",shortV:"Versió curta",fullV:"Versió completa",
 unitQ:"Quina part de l'organització estàs avaluant?",unitWhy:"La maduresa varia dins d'una federació; puntuar cada unitat per separat mostra on.",
 units:["Centre global","Regió","Negoci","País","Tota l'organització"],
@@ -1251,7 +1253,7 @@ function renderStep(focus=true){
     h=`<p class="label"><span><i class="dot"></i>${t("startTag")}</span></p>
       <h1 class="aname has-share">${esc(cfg().name())}${shareBtn(A)}</h1>
       <p class="tagline big">${esc(t({learnops:"loTag",culture:"lcTag",hx:"aiTag",engagement:"esTag"}[A]))}</p>
-      <p class="ex-link"><button class="more-btn" type="button" data-act="example">${t("exLink")}</button></p>
+      <button class="exs" type="button" data-act="example"><span class="exs-eye"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="exs-txt"><span class="exs-tag">${t("exPill")}</span><b>${t("exCta")}</b></span><span class="exs-go" aria-hidden="true">→</span></button>
       <p class="lead">${X("startLead")}</p>
       <div class="paths">
         <div class="path-wrap"><button class="path" type="button" data-act="short"><b>${t("short")}</b><span class="meta">${X("shortMeta")}</span><p>${X("shortDesc")}</p><span class="go">${t("start")}</span></button>${shareBtn(A+":short")}</div>
