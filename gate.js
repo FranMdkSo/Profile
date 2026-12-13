@@ -4,6 +4,7 @@
   var SRC=document.currentScript.src;
   var P=new URLSearchParams(location.search), name=(P.get("for")||"").toLowerCase(), k=P.get("k");
   var TABS=(P.get("tabs")||"").toLowerCase().split(",").filter(Boolean);
+  TABS=TABS.map(function(t){return t==="maturity"?"assessments":t});
   if(TABS.length) onlyTabs(TABS);
   if(!name && k===null) return;
   function h(s){var x=2166136261;for(var i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)}return (x>>>0).toString(36)}
@@ -41,7 +42,7 @@
       if(rest===""||rest==="index.html") return /^#profile/.test(u.hash)?"profile":/^#ask/.test(u.hash)?"ask":"home";
       return null;
     }
-    var st=document.createElement("style"); st.textContent=".tab-hide{display:none!important}"; document.documentElement.appendChild(st);
+    var st=document.createElement("style"); st.textContent=".tab-hide{display:none!important}"+(allowed.length===1?".mainnav{display:none!important}.brand{pointer-events:none}":""); document.documentElement.appendChild(st);
     function ok(s){return s==="home"||allowed.indexOf(s)>-1}
     function fix(){
       document.querySelectorAll("a[href]").forEach(function(a){
