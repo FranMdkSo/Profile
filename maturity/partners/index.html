@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261213-2215">
+<meta name="build" content="20261219-1325">
 <script src="../../gate.js"></script><script src="../../analytics.js" defer></script>
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
@@ -168,6 +168,31 @@ h3{font-family:var(--display);font-weight:700;font-size:21px;margin:34px 0 12px}
 .nv[aria-current="page"] svg,.nv[aria-pressed="true"] svg{color:var(--signal)}
 @media (max-width:1080px){.nv span{display:none}.nv{padding:8px}}
 @media (max-width:560px){.mainnav{gap:0;margin-right:2px}.nv{padding:7px 6px}}
+/* ---------- first result in one idea ---------- */
+.hero-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head pic" "foot pic";gap:0 30px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:22px;padding:30px 32px;margin-top:18px;box-shadow:0 18px 40px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
+.hero-head{grid-area:head;align-self:end}.hero-foot{grid-area:foot;align-self:start}.hero-pic{grid-area:pic;min-width:0}
+.hero-head .label{margin:0}
+.hero-v{font-family:var(--display);font-size:clamp(32px,4.2vw,46px);font-weight:700;line-height:1.06;letter-spacing:-.01em;margin:10px 0 10px}
+.hero-d{font-size:18px;line-height:1.5;color:var(--muted);margin:0 0 20px}
+.hero-move{border-left:4px solid var(--signal);padding:2px 0 2px 16px;margin:0 0 22px}
+.hero-move .label{color:var(--signal);margin:0}
+.hero-move p{font-size:17.5px;line-height:1.5;margin:6px 0 0}
+.hero-acts{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:0}
+.more-btn{color:var(--muted);font-size:15px;text-decoration:none;border-bottom:1px solid var(--rule)}
+.more-btn:hover{color:var(--ink)}
+.hero-nums{text-align:center;font-size:13px;letter-spacing:.03em;color:var(--muted);margin:10px 0 0}
+.hq{display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr auto;gap:6px 8px}
+.hq-y{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;color:var(--muted);text-align:center}
+.hq-x{grid-column:2;font-size:13px;color:var(--muted);text-align:center}
+.hq-g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;border:1px solid var(--rule);border-radius:14px;overflow:hidden;aspect-ratio:1.15}
+.hq-c{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px;text-align:center;color:var(--muted);border:.5px solid var(--rule)}
+.hq-c b{font-family:var(--display);font-size:40px;line-height:1;color:var(--ink)}
+.hq-c span{font-size:13.5px;font-weight:600;line-height:1.25}
+.hq-c.tr.on{background:var(--signal-soft);color:var(--signal)}.hq-c.tr.on b{color:var(--signal)}
+.hq-c.bl.on{background:var(--warm-soft);color:var(--warm)}.hq-c.bl.on b{color:var(--warm)}
+.full-h{margin:44px 0 0;padding-top:22px;border-top:1px solid var(--rule)}
+.full-h h2{margin:0}
+@media (max-width:760px){.hero-r{grid-template-columns:1fr;grid-template-areas:"head" "pic" "foot";gap:20px;padding:22px 18px}.hero-d{margin:0}.hq-c b{font-size:32px}}
 </style>
 <script>/* ---------- isolated mode (?solo): hide links to the other sections, keep links inside this one ---------- */
 (function(){
@@ -452,6 +477,54 @@ function analyse(S){
   const doms={}; P.forEach(p=>((S.dom||{})[p.key]||[]).forEach(d=>doms[d]=1));
   return {P,byCat,covered,gaps,dups,risks,doms};
 }
+/* ---------- first result in one idea ---------- */
+const PV={
+ en:{heroL:"Your result in one idea",moveL:"Your first move",fullBtn:"See the full report ↓",fullH:"The full report",fullSub:"Every partner, category and alert behind the result.",
+  P:{risk:["Exposed in key areas","At least one key category relies only on partners you would review or exit.",c=>"Secure "+c+" first: renegotiate, replace or add a second partner before the next renewal."],
+   gaps:["Gaps in key areas","Some key categories have no partner at all.",c=>"Decide who covers "+c+": a partner, an internal team or a conscious choice to leave it."],
+   crowded:["Crowded portfolio","Several partners cover the same needs, which adds cost and complexity.",(c,n)=>"Consolidate "+c+": "+n+" partners cover it today. Keep the best and renegotiate the rest."],
+   core:["Strong core","Most partners deliver value and fit your strategy, with no gaps or risks in key categories.",()=>"Co-create with your strategic partners: a joint roadmap and shared impact measures."],
+   trans:["Reliable but transactional","Partners deliver, but few of them are strategic.",()=>"Choose one or two reliable suppliers to grow into strategic partners."],
+   mixed:["Mixed portfolio","Your partners are spread across all four groups, with no clear core.",()=>"Start with the partners to review or exit, and decide at each renewal."]},
+  nums:(n,c)=>n+" partners · "+c+" of 50 categories covered"},
+ es:{heroL:"Tu resultado en una idea",moveL:"Tu primer paso",fullBtn:"Ver el informe completo ↓",fullH:"El informe completo",fullSub:"Todos los partners, categorías y alertas que hay detrás del resultado.",
+  P:{risk:["Expuesto en áreas clave","Al menos una categoría clave depende solo de partners que revisarías o dejarías.",c=>"Asegura primero "+c+": renegocia, sustituye o añade un segundo partner antes de la próxima renovación."],
+   gaps:["Huecos en áreas clave","Algunas categorías clave no tienen ningún partner.",c=>"Decide quién cubre "+c+": un partner, un equipo interno o la decisión consciente de dejarlo."],
+   crowded:["Ecosistema saturado","Varios partners cubren las mismas necesidades, lo que suma coste y complejidad.",(c,n)=>"Consolida "+c+": hoy lo cubren "+n+" partners. Quédate con el mejor y renegocia el resto."],
+   core:["Núcleo sólido","La mayoría de partners aporta valor y encaja con tu estrategia, sin huecos ni riesgos en categorías clave.",()=>"Co-crea con tus socios estratégicos: una hoja de ruta conjunta y medidas de impacto compartidas."],
+   trans:["Fiable pero transaccional","Los partners cumplen, pero pocos son estratégicos.",()=>"Elige uno o dos proveedores fiables para convertirlos en socios estratégicos."],
+   mixed:["Ecosistema mixto","Tus partners se reparten entre los cuatro grupos, sin un núcleo claro.",()=>"Empieza por los partners a revisar o dejar, y decide en cada renovación."]},
+  nums:(n,c)=>n+" partners · "+c+" de 50 categorías cubiertas"},
+ ca:{heroL:"El teu resultat en una idea",moveL:"El teu primer pas",fullBtn:"Veure l'informe complet ↓",fullH:"L'informe complet",fullSub:"Tots els partners, categories i alertes que hi ha darrere del resultat.",
+  P:{risk:["Exposat en àrees clau","Com a mínim una categoria clau depèn només de partners que revisaries o deixaries.",c=>"Assegura primer "+c+": renegocia, substitueix o afegeix un segon partner abans de la propera renovació."],
+   gaps:["Buits en àrees clau","Algunes categories clau no tenen cap partner.",c=>"Decideix qui cobreix "+c+": un partner, un equip intern o la decisió conscient de deixar-ho."],
+   crowded:["Ecosistema saturat","Diversos partners cobreixen les mateixes necessitats, cosa que suma cost i complexitat.",(c,n)=>"Consolida "+c+": avui el cobreixen "+n+" partners. Queda't amb el millor i renegocia la resta."],
+   core:["Nucli sòlid","La majoria de partners aporta valor i encaixa amb la teva estratègia, sense buits ni riscos en categories clau.",()=>"Cocrea amb els teus socis estratègics: un full de ruta conjunt i mesures d'impacte compartides."],
+   trans:["Fiable però transaccional","Els partners compleixen, però pocs són estratègics.",()=>"Tria un o dos proveïdors fiables per convertir-los en socis estratègics."],
+   mixed:["Ecosistema mixt","Els teus partners es reparteixen entre els quatre grups, sense un nucli clar.",()=>"Comença pels partners a revisar o deixar, i decideix a cada renovació."]},
+  nums:(n,c)=>n+" partners · "+c+" de 50 categories cobertes"}};
+function heroVerdict(A){
+  const V=PV[lang].P, n=A.P.length, cnt=k=>A.P.filter(p=>p.q===k).length, Q=c=>lang==="en"?"“"+catName(c)+"”":"«"+catName(c)+"»";
+  if(A.risks.length) return [V.risk,V.risk[2](Q(A.risks[0]))];
+  if(A.gaps.length) return [V.gaps,V.gaps[2](A.gaps.slice(0,2).map(Q).join(lang==="en"?" and ":lang==="es"?" y ":" i "))];
+  if(A.dups.length>=2){const c=A.dups.slice().sort((a,b)=>A.byCat[b].length-A.byCat[a].length)[0]; return [V.crowded,V.crowded[2](Q(c),A.byCat[c].length)]}
+  if(cnt("tr")>=n*.4) return [V.core,V.core[2]()];
+  if(cnt("br")>=n*.5) return [V.trans,V.trans[2]()];
+  return [V.mixed,V.mixed[2]()];
+}
+function heroHTML(A){
+  const t=T(), H=PV[lang], [v,move]=heroVerdict(A), cnt=k=>A.P.filter(p=>p.q===k).length;
+  const cell=k=>`<div class="hq-c ${k}${cnt(k)?" on":""}"><b>${cnt(k)}</b><span>${esc(QUAD[k][lang][0])}</span></div>`;
+  return `<section class="hero-r" aria-labelledby="hero-v"><div class="hero-head"><p class="label">${esc(H.heroL)}</p>
+    <h2 class="hero-v" id="hero-v">${esc(v[0])}</h2><p class="hero-d">${esc(v[1])}</p></div>
+    <div class="hero-pic"><div class="hq" role="img" aria-label="${esc(t.quad)}: ${["tr","br","tl","bl"].map(k=>esc(QUAD[k][lang][0])+" "+cnt(k)).join(", ")}">
+      <span class="hq-y">${esc(t.yFit)}</span><div class="hq-g">${cell("tl")}${cell("tr")}${cell("bl")}${cell("br")}</div><span class="hq-x">${esc(t.xVal)}</span></div>
+      <p class="hero-nums">${esc(H.nums(A.P.length,A.covered.length))}</p></div>
+    <div class="hero-foot"><div class="hero-move"><span class="label">${esc(H.moveL)}</span><p>${esc(move)}</p></div>
+    <p class="hero-acts"><a class="btn p" href="../../playbooks/?lang=${lang}#supplier-governance">Playbook · Supplier Governance →</a><a class="more-btn" href="#results" data-tofull>${esc(H.fullBtn)}</a></p></div></section>
+    <div class="full-h" id="full-report"><h2>${esc(H.fullH)}</h2><p class="hint">${esc(H.fullSub)}</p></div>`;
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-tofull]"); if(!a) return; e.preventDefault(); const el=document.getElementById("full-report"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})});
 function renderResults(){
   const t=T(), S=SHARED||ST, A=analyse(S);
   if(!A.P.length&&!SHARED){location.hash=partners().length?"#rate0":"#map0"; return}
@@ -467,6 +540,7 @@ function renderResults(){
     ...A.risks.map(c=>`<div class="al d"><span>●</span><span>${t.riskA(esc(catName(c)),esc(A.byCat[c].map(p=>p.name).join(", ")))}</span></div>`)];
   app.innerHTML=`<div class="fade">${SHARED&&SHARED!==ST?`<p class="al ok" style="display:block">${SHARED===EXAMPLE?"":t.sharedView} <a href="#map0" id="own">${t.makeOwn} →</a></p>`:""}
    <p class="label"><i class="dot"></i>${t.resTag}</p><h1>${t.resH1}</h1>
+   ${heroHTML(A)}
    <div class="kp"><div><b>${A.P.length}</b><span>${t.kAssessed}</span></div><div><b>${A.covered.length} / 50</b><span>${t.kCovered}</span></div><div><b>${A.gaps.length}</b><span>${t.kGaps}</span></div><div><b>${A.dups.length}</b><span>${t.kDup}</span></div></div>
    <div class="two"><div class="card quad"><h2 style="font-size:19px;margin-bottom:8px">${t.quad}</h2>${quadSVG(A.P,t)}</div><div class="card acts"><h2 style="font-size:19px;margin-bottom:12px">${t.acts}</h2>${["tr","br","tl","bl"].map(grp).join("")}</div></div>
    <h3>${t.coverage}</h3><p class="hint" style="margin:-6px 0 8px">${t.coverHint}</p>${fams}

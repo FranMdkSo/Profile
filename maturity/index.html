@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="build" content="20261218-1555">
+<meta name="build" content="20261219-1325">
 <script src="../gate.js"></script><script src="../analytics.js" defer></script>
 <script>
 /* always show the latest published version: if the server has a newer build than this cached copy, reload once */
@@ -346,6 +346,27 @@ section.why{font-family:var(--body);font-style:normal;color:var(--ink);font-size
 .cy-r.flag{color:var(--ink)}.cy-r.flag::before{background:#C7782A}
 .cy-r.warn2{color:var(--warm);font-weight:600}.cy-r.warn2::before{background:var(--warm)}
 @media (max-width:760px){.cyc-t thead{display:none}.cyc-t tr{display:block;border-top:1px solid var(--rule);padding:10px 0}.cyc-t td{display:block;border:0;padding:3px 0}}
+/* ---------- first result in one idea ---------- */
+.hero-r{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"head pic" "foot pic";gap:0 30px;align-items:center;background:var(--surface);border:1px solid var(--rule);border-radius:22px;padding:30px 32px;margin-top:22px;box-shadow:0 18px 40px -30px color-mix(in srgb,var(--ink) 45%,transparent)}
+.hero-v{font-family:var(--display);font-size:clamp(34px,4.4vw,50px);font-weight:800;line-height:1.04;letter-spacing:-.01em;margin:8px 0 10px;color:var(--ink)}
+.hero-d{font-size:18px;line-height:1.5;color:var(--muted);margin:0 0 20px}
+.hero-move{border-left:4px solid var(--signal);padding:2px 0 2px 16px;margin:0 0 22px}
+.hero-move .label{color:var(--signal)}
+.hero-move p{font-size:17.5px;line-height:1.5;margin:6px 0 0;color:var(--ink)}
+.hero-acts{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;margin:0}
+.hero-head{grid-area:head;align-self:end}.hero-foot{grid-area:foot;align-self:start}.hero-pic{grid-area:pic;min-width:0}
+.hero-matrix svg{max-width:400px}
+.hero-nums{text-align:center;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--muted);margin:10px 0 0}
+.hero-fit{display:grid;gap:16px}
+.hf-row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;align-items:center}
+.hf-n{font-weight:700;font-size:15px;white-space:nowrap}
+.hf-ends{margin-top:-6px}
+.hero-fit .dfit-ends{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.hero-fit .dfit-ends span:nth-child(2){text-align:center}.hero-fit .dfit-ends span:last-child{text-align:right}
+.full-h{margin:44px 0 0;padding-top:22px;border-top:1px solid var(--rule)}
+.full-h h2{font-size:26px;margin:0}.full-h .sub{margin:4px 0 0}
+.tiles.t2{grid-template-columns:1fr 1fr}
+.two.one{grid-template-columns:1fr}
+@media (max-width:760px){.hero-r{grid-template-columns:1fr;grid-template-areas:"head" "pic" "foot";gap:20px;padding:22px 18px}.hero-d{margin:0}.hero-fit .dfit-ends{font-size:10px}.hf-row{grid-template-columns:96px minmax(0,1fr)}}
 </style>
 <script>/* ---------- isolated mode (?solo): hide links to the other sections, keep links inside this one ---------- */
 (function(){
@@ -1133,6 +1154,21 @@ let lang="en";
 try{const s=localStorage.getItem("lang"); if(s&&UI[s]) lang=s}catch(e){}
 try{const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase().slice(0,2); if(UI[q]){lang=q; localStorage.setItem("lang",q)}}catch(e){}
 const t=k=>UI[lang][k];
+/* first result in one idea: verdict, one picture, first move; the full report follows */
+Object.assign(UI.en,{heroL:"Your result in one idea",moveL:"Your first move",fullBtn:"See the full report ↓",fullH:"The full report",fullSub:"Every score, gap and detail behind the result."});
+Object.assign(UI.es,{heroL:"Tu resultado en una idea",moveL:"Tu primer paso",fullBtn:"Ver el informe completo ↓",fullH:"El informe completo",fullSub:"Todas las puntuaciones, brechas y detalles que hay detrás del resultado."});
+Object.assign(UI.ca,{heroL:"El teu resultat en una idea",moveL:"El teu primer pas",fullBtn:"Veure l'informe complet ↓",fullH:"L'informe complet",fullSub:"Totes les puntuacions, bretxes i detalls que hi ha darrere del resultat."});
+const HERO_PB={learnops:["need-to-impact","LearningOps from Need to Impact"],hx:["operational-forum","Running the Operational Forum"]};
+function heroHTML(o){
+  const pb=HERO_PB[A];
+  return `<section class="hero-r" aria-labelledby="hero-v"><div class="hero-head"><p class="label">${esc(t("heroL"))}</p>
+    <h2 class="hero-v" id="hero-v">${esc(o.verdict)}</h2><p class="hero-d">${esc(o.desc)}</p></div>
+    <div class="hero-pic">${o.pic}${o.nums?`<p class="hero-nums">${o.nums}</p>`:""}</div>
+    <div class="hero-foot">${o.move?`<div class="hero-move"><span class="label">${esc(t("moveL"))}</span><p>${esc(o.move)}</p></div>`:""}
+    <p class="hero-acts">${pb?`<a class="btn" href="../playbooks/?lang=${lang}#${pb[0]}">Playbook · ${esc(pb[1])} →</a>`:""}<a class="more-btn" href="#full-report" data-tofull>${esc(t("fullBtn"))}</a></p></div></section>
+    <div class="full-h" id="full-report"><h2>${esc(t("fullH"))}</h2><p class="sub">${esc(t("fullSub"))}</p></div>`;
+}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-tofull]"); if(!a) return; e.preventDefault(); const el=document.getElementById("full-report"); if(el) el.scrollIntoView({behavior:"smooth",block:"start"})});
 const c=k=>(A==="engagement"?EGUI:CUI)[lang][k];
 const h=k=>DMUI[lang][k];
 
@@ -1539,10 +1575,14 @@ function renderDM(){
     <h1 class="has-share">${esc(U.resH1)}${shareBtn(A)}</h1>
     <p class="tagline big">${esc(t("aiTag"))}</p>
     ${miss.length?`<p class="warn">${t("miss")(miss.length,all.length)} <a href="#${C.wiz}" data-resume>${t("finish")}</a>.</p>`:""}
-    <div class="tiles">
+    ${heroHTML({verdict:P?P[0]:t("notEnough"),desc:P?P[1]:U.notEnoughD,move:P?P[2]:"",
+      pic:`<div class="hero-fit">${fitIds.map(id=>{const k=DM_FIT[id], f=ids().includes(id)?dmFit(id):null;
+        return `<div class="hf-row"><span class="hf-n"><i class="dt dt${k}" aria-hidden="true"></i>${esc(U.types[k])}</span><div class="dfit-track" role="img" aria-label="${esc(U.types[k])}: ${esc(f==null?U.fitNA:U.fitL[f+2])}"><span class="z"></span>${f!=null?`<i style="left:${50+f*20}%"></i>`:""}</div></div>`}).join("")}
+        <div class="hf-row hf-ends" aria-hidden="true"><span></span><div class="dfit-ends"><span>${esc(U.fitEnds[0])}</span><span>${esc(U.fitEnds[1])}</span><span>${esc(U.fitEnds[2])}</span></div></div></div>`,
+      nums:idx?`${esc(U.idx1)} ${f1(idx)} / 5 · ${fitDone.length?esc(U.fitOf(nFit,fitDone.length)):""}`:""})}
+    <div class="tiles t2">
       <div class="panel tile"><span class="label">${esc(U.idx1)}</span><div class="num">${idx?f1(idx)+"<small> / 5</small>":"–"}</div><div class="lvl">${esc(lvName("A",idx))}</div></div>
       <div class="panel tile"><span class="label">${esc(U.fitTile)}</span><div class="num">${fitDone.length?nFit+"<small> / "+fitDone.length+"</small>":"–"}</div><div class="lvl">${fitDone.length?esc(U.fitOf(nFit,fitDone.length)):""}</div></div>
-      <div class="panel tile profile"><span class="label">${t("profileL")}</span><h3>${esc(P?P[0]:t("notEnough"))}</h3><p>${esc(P?P[1]:U.notEnoughD)}</p></div>
     </div>`;
   /* Decision fit */
   o+=`<div class="panel dfit"><h2>${esc(U.fitH)}</h2><p class="sub">${esc(U.fitSub)}</p>
@@ -1552,7 +1592,6 @@ function renderDM(){
       return `<div class="dfit-row"><div class="dfit-n"><b><i class="dt dt${k}" aria-hidden="true"></i>${esc(U.types[k])}</b><small>${esc(U.typeEx[k])}</small></div>
         <div class="dfit-track" role="img" aria-label="${esc(U.types[k])}: ${esc(verdict)}" data-l="${esc(U.fitEnds[0])}" data-r="${esc(U.fitEnds[2])}"><span class="z"></span>${f!=null?`<i style="left:${50+f*20}%"></i>`:""}</div>
         <div class="dfit-v"><span class="dchip ${cls}">${esc(verdict)}</span>${act?`<p>${esc(act)}</p>`:""}</div></div>`}).join("")}
-    ${P?`<div class="fix"><b>${t("fixFirst")}</b><p>${esc(P[2])}</p></div>`:""}
     <p class="note">${esc(U.fitSrc)}</p></div>`;
   /* by part */
   o+=`<div class="panel"><h2>${esc(U.barsH)}</h2><p class="sub">${esc(U.barsSub)}</p><div class="bars">${C.lenses.map(l=>{const xs=all.filter(d=>d.lens===l); return xs.length?bar(C.lensName(l),avg(xs.filter(d=>raw(d.id)).map(d=>eff(d.id)))):""}).join("")}</div>
@@ -1613,18 +1652,20 @@ function renderResults(){
   const x=avg(L1.map(d=>eff(d.id))), y=avg(L2.map(d=>eff(d.id)));
   const miss=all.filter(d=>!raw(d.id));
   const who=cu?(S().role!=null?" · "+c("roles")[S().role]:""):(full&&S().unit!=null?" · "+t("units")[S().unit]:"");
-  const P=x&&y?C.prof(profileKey(x,y)):null;
+  const P=x&&y?C.prof(profileKey(x,y)):null, lo=A==="learnops";
   let h=(EXV&&EXV.k===A?`<p class="ex-banner"><b>${t("exTag")}</b> ${t("exNote")} <a href="#${cfg().wiz}" data-exit-ex>${t("exOwn")}</a></p>`:"")+`<p class="label"><span><i class="dot"></i>${t("results")} · ${full?t("fullV"):t("shortV")}${esc(who)}</span></p>
     <h1 class="has-share">${esc(X("resH1"))}${shareBtn(A)}</h1>
     <p class="tagline big">${esc(t({learnops:"loTag",culture:"lcTag",hx:"aiTag",engagement:"esTag"}[A]))}</p>
     ${miss.length?`<p class="warn">${t("miss")(miss.length,all.length)} <a href="#${C.wiz}" data-resume>${t("finish")}</a>.</p>`:""}
-    <div class="tiles">
+    ${lo?heroHTML({verdict:P?P[0]:t("notEnough"),desc:P?P[1]:t("notEnoughD"),move:P?P[2]:"",pic:`<div class="matrix hero-matrix">${matrixSVG(x,y)}</div>`,
+      nums:x&&y?`${esc(C.lensName(l1))} ${f1(x)} · ${esc(C.lensName(l2))} ${f1(y)}`:""}):""}
+    <div class="tiles${lo?" t2":""}">
       <div class="panel tile"><span class="label">${esc(X("idx1"))}</span><div class="num">${x?f1(x)+"<small> / 5</small>":"–"}</div><div class="lvl">${esc(lvName(l1,x))}</div></div>
       <div class="panel tile"><span class="label">${esc(X("idx2"))}</span><div class="num">${y?f1(y)+"<small> / 5</small>":"–"}</div><div class="lvl">${esc(lvName(l2,y))}</div></div>
-      <div class="panel tile profile"><span class="label">${t("profileL")}</span><h3>${esc(P?P[0]:t("notEnough"))}</h3><p>${esc(P?P[1]:t("notEnoughD"))}</p></div>
+      ${lo?"":`<div class="panel tile profile"><span class="label">${t("profileL")}</span><h3>${esc(P?P[0]:t("notEnough"))}</h3><p>${esc(P?P[1]:t("notEnoughD"))}</p></div>`}
     </div>
-    <div class="two">
-      <div class="panel matrix"><h2>${t("matrixH")}</h2><p class="sub">${t("matrixSub")}</p>${matrixSVG(x,y)}${P?`<div class="fix"><b>${t("fixFirst")}</b><p>${esc(P[2])}</p></div>`:""}</div>
+    <div class="two${lo?" one":""}">
+      ${lo?"":`<div class="panel matrix"><h2>${t("matrixH")}</h2><p class="sub">${t("matrixSub")}</p>${matrixSVG(x,y)}${P?`<div class="fix"><b>${t("fixFirst")}</b><p>${esc(P[2])}</p></div>`:""}</div>`}
       <div class="panel">`;
   if(eg){
     const A3=["A1","A2","A3"].filter(i=>ids().includes(i)), E=all.filter(d=>d.lens==="E");
